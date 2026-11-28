@@ -1,0 +1,117 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=位域
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=位域.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=0
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|0|1
+#END_MAIN_PROPERTIES#
+
+
+[FF_APPSTART_START]
+type MyType
+    as integer flag0 : 1, flag1 : 1
+    foo : 7 as integer
+end type
+
+type MyTypeRegular
+    as integer flag0, flag1
+    foo as integer
+end type
+
+'' 位域只能使用指定的比特量的结构，
+'' 相比常规的结构这样的结构会占用更少的内存字节
+print "sizeof(MyType) = "; sizeof(MyType)
+print "sizeof(MyTypeRegular) = "; sizeof(MyTypeRegular)
+
+dim as MyType x
+
+'' 你可以使用位的位域举行真/假标志
+x.flag0 = 1
+x.flag1 = 1
+
+If x.flag0 And x.flag1 Then
+    Print "both flags set!"
+ElseIf x.flag0 Then
+    Print "only flag 0 set"
+ElseIf x.flag1 Then
+    Print "only flag 1 set"
+Else
+    Print "no flag set"
+End If
+
+'' 随着更多的比特位域可以存储更大的数字
+x.foo = 123
+Print x.foo
+
+'' 虽然，如果数量太大，它将被切断
+x.foo = 1234
+Print 1234, Bin(1234, 32)
+Print x.foo, Bin(x.foo, 32)
+Sleep  
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

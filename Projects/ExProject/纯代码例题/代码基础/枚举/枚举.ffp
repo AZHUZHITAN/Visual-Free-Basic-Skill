@@ -1,0 +1,113 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=枚举
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=枚举.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=1
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|0|12
+#END_MAIN_PROPERTIES#
+
+
+[FF_APPSTART_START]
+''
+'' 枚举声明整型常数的简单方法：
+'' (除非显式分配，第一个将是零，下面的只是递增)
+''
+    Enum
+        A
+        B
+        C
+        D = 123
+        E
+    End Enum
+
+    Print A, B, C, D, E
+
+''
+'' 使用它们来表示选项是很常见的：
+''
+    Enum
+        SAY_HELLO
+        SAY_HI
+        SAY_BYE
+        SAY_SEEYOU
+    End Enum
+
+    Sub saySomething( ByVal what As Integer )
+        Select Case what
+        Case SAY_HELLO, SAY_HI
+            Print "hello"
+        Case SAY_BYE, SAY_SEEYOU
+            Print "bye"
+        End Select
+    End Sub
+
+    saySomething( SAY_HELLO )
+    saySomething( SAY_BYE )
+Sleep  
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

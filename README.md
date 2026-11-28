@@ -1,16 +1,8 @@
 # VisualFreeBasic Skill Doc
 
-[中文](#中文说明) · [下载 Download](#下载-download) · [License / 授权](#license--授权)
+[中文](#中文说明) · [License / 授权](#license--授权)
 
 > An offline, self-contained Visual FreeBasic (VFB) knowledge skill for WorkBuddy — distilled from the official VFB help manual, the FreeBasic 1.10.1 language reference, 75 VFB control packages, project templates, and 33+ sample projects. Ask VFB questions without opening a single original file.
-
-
-## 下载 Download
-
-从 [Releases v1.0](https://github.com/AZHUZHITAN/Visual-Free-Basic-Skill/releases/tag/v1.0) 下载：
-
-- [visualfreebasic-skill-doc-full.zip（78 MB，完整离线包，推荐）](https://github.com/AZHUZHITAN/Visual-Free-Basic-Skill/releases/download/v1.0/visualfreebasic-skill-doc-full.zip)
-- [visualfreebasic-skill-doc.zip（208 KB，纯知识文档版）](https://github.com/AZHUZHITAN/Visual-Free-Basic-Skill/releases/download/v1.0/visualfreebasic-skill-doc.zip)
 
 ## What's inside
 

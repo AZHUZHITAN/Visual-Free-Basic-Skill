@@ -1,0 +1,7 @@
+﻿FreeBASIC Compiler - Version 1.10.1 (2023-12-24), built for win32 (32bit)
+Copyright (C) 2004-2023 The FreeBASIC development team.
+开始编译时间:2026-07-25 16:54:22 , 解析代码:1.5秒 , 编译代码:1.3秒 , 总用时间:2.8秒 , 使用 Print 语句 : 1
+目标：win32, 686, 32bit
+后端：gas
+编译：CODEGEN_07e63zv8_MAIN.bas -o CODEGEN_07e63zv8_MAIN.asm (主模块)
+CODEGEN_07e63zv8_Form1_FORM.inc(714) error 42: 变量未声明，aaa 在 'aaa'

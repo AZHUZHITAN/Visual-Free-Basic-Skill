@@ -1,0 +1,124 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=常数
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=常数.exe
+ImageManager=
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=5
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|0|3
+#END_MAIN_PROPERTIES#
+
+
+
+
+
+
+[FF_APPSTART_START]
+''
+'' 可以用const声明常数。常量可以是整数，浮点数或字符串。
+''
+
+const PI = 3.14159
+const HELLOWORLD = "Hello, world!"
+const N = 5 * 10
+
+print PI, HELLOWORLD, N
+
+''编译器可以自动从上面给出的表达式中确定数据类型，但也可以显式地指定数据类型：
+const M as integer = N * 10
+
+
+''
+''作为一种替代方法，使用预处理宏编译文本替换也可以
+''
+
+#define hai "Hello from FB!"
+Print hai
+
+
+''
+'' 常量也可以在另一个上下文中显示：
+''
+'' CONST 限定符可用于类型以将它们标记为只读，
+'' 更多的编译时类型安全（“不变的”）。编译器不会允许赋值给一个被标记为const的变量。
+''
+
+Dim variable As Const Integer Const Ptr = 0
+
+Function foo( param As Const Integer ) As Const Integer
+    Function = param
+End Function
+
+Type MyType
+    As Integer i
+    Declare Const Sub foo( ) '' 常量方法：此引用将是 CONST
+End Type
+ Sleep  
+
+
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

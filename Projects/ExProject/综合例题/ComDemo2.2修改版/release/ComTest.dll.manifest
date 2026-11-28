@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"><description>CopyRight by yjgyjgg</description><file name="ComTest.dll"><typelib tlbid="{160C3EEF-6296-4D0C-BA50-77FCFA00B6E8}" version="1.0" helpdir="" resourceid="0" flags="HASDISKIMAGE"/><comClass clsid="{920DCEED-B3DD-4110-8F2F-981A554E07F4}" threadingModel="Both" tlbid="{160C3EEF-6296-4D0C-BA50-77FCFA00B6E8}" progid="ComTest.cCom"/></file></assembly>

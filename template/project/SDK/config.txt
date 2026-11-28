@@ -1,0 +1,4 @@
+SDK框架
+2
+a201.:[_ZJ[_]_Vn]_VnZn+a*4aTbFaU^P\P^P\LaX+a*5U]_aVYY\PZF\P]_+a*4[_aN[_^PVn^PVn`i+h1.<UcUA3TTT[dFdG3UZXnbsbt4[VUk]JW^4^FUm_sWa4`oUibdW_
+windows操作系统下的标准窗口UI框架，所有在WIn系统中使用的框架，最底层都是使用这个框架，这是框架的基础框架。因为全程使用系统API，不需要任何支持库，生产的EXE文件非常小，而且支持任何版本的windows操作系统。

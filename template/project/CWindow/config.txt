@@ -1,0 +1,4 @@
+CWindow框架
+2
+a201.:[_ZJ[_]_Vn]_VnZn+a*4aTbFaU^P\P^P\LaX+a*5U]_aVYY\PZF\P]_+a*4[_aN[_^PVn^PVn`i+h1.<UcUA3TTT[dFdG3UZXnbsbt4[VUk]JW^4^FUm_sWa4`oUibdW_
+JoséRoca创建的FreeBASIC很棒的Windows框架。数百个与Windows编程相关的函数和类。这是必须具备的编程工具。这是牛人老外写的非常详细的用于WIn系统的库，对应库文件为 AFX ，函数名称一般开头都带 AFX。同时还制作了众多WIn系统中使用的类对象，这些统称为： WinFBX

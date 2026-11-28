@@ -1,0 +1,4 @@
+LCUI框架(XML窗口)
+2
+a201.:[_ZJ[_]_Vn]_VnZn+a*4aTbFaU^P\P^P\LaX+a*5U]_aVYY\PZF\P]_+a*4[_aN[_^PVn^PVn`i+h1.<UcUA3TTT[dFdG3UZXnbsbt4[VUk]JW^4^FUm_sWa4`oUibdW_
+LCUI 是一个用 C 语言编写的用于构建图形用户界面的库。它的定位是探索和实践新的用户界面开发方式，以体积小、易于使用、提供便捷的开发工具为特点，帮助开发者快速开发带有图形用户界面的桌面端应用程序。类似网页创建的窗口页面。 网站：https://lcui.org/

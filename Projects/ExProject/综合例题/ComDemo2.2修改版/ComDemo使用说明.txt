@@ -1,0 +1,9 @@
+1、COM.inc为库，不需修改（如想自己封装随意）
+	其中的VB类为COM调用的通用类，CIUknown及CIDispatch为事件接收类
+	VB中的CreateObject及GetObject用法基本和VB6一致
+	CreateObjectFromLib为动态调用组件方法
+2、库名.inc可使用TLB View手动生成，如觉得不错可建议芳芳集成在IDE中，并可直接导入工程中（一般不需修改，除变量类型错误问题）
+3、事件"库名_ObjectEvent"是由TLB Viewer自动生成，里面的事件回调函数已声名,只需加回调函数即可（变量类型可能错误，需手动改写，发现错误请同时修改TLB Viewer中类型转换函数，以便以后不出错，也同时联系本人修改，谢谢合作）
+4、vb6弄出的ocx不知道为什么那么多[restricted] void Missing419();……把函数弄到最后去了，等明白人研究吧
+补充说明：
+此例子仅简单实现如何快速调用COM组件及事件，可能发生BUG地方在于variant变量类型转换，特别是TLB Viwer中未识别的参数类型，如发现某类型未实现可自行加入，如联系本人加入，本源码全部开放，供大家交流使用。

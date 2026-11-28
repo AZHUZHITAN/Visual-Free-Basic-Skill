@@ -1,0 +1,114 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=查询2
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=查询2.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=1
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|0|5
+#END_MAIN_PROPERTIES#
+
+
+
+[FF_APPSTART_START]
+
+#define _CVAR_DEBUG_ 1
+#include "windows.bi"
+#include "Afx/CWmiDisp.inc"
+#include Once "afx/CWindow.inc" 'WinFBX 库，是WIN系统增强基础库，使用窗口和控件必须要用到它。
+
+Using Afx
+
+' // Connect to WMI using a moniker
+' // Note: $ is used to avoid the pedantic warning of the compiler about escape characters
+Dim pServices As CWmiServices = $"winmgmts:{impersonationLevel=impersonate}!\\.\root\cimv2"
+If pServices.ServicesPtr = Null Then End
+
+' // Execute a query
+Dim hr As HRESULT = pServices.ExecQuery("SELECT * FROM Win32_Printer")
+If hr <> S_OK Then Print AfxWmiGetErrorCodeText(hr) : Sleep : End
+
+' // Get the number of objects retrieved
+Dim nCount As Long = pServices.ObjectsCount
+Print "Number of objects: ", nCount
+If nCount = 0 Then Print "No objects found" : Sleep : End
+
+' // Enumerate the objects
+For i As Long = 0 To nCount - 1
+   Print "--- Index " & Str(i) & " ---"
+   ' // Get a collection of named properties
+   If pServices.GetNamedProperties(i) = S_OK Then
+      Print pServices.PropValue("Caption")
+      Print pServices.PropValue("Capabilities")
+   End If
+Next
+
+Print
+Print "Press any key..."
+Sleep
+
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

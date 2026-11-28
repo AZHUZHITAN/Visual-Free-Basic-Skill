@@ -1,0 +1,80 @@
+﻿#VisualFreeBasic_Project#  Version=6.0.0
+NumObjects=6
+ProjectName=ListView自绘
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+ShowConsole=0
+MultiLanguage=0
+OmitInformation=0
+StartupIcon=
+UseWinXPthemes=1
+StrUnicode=0
+UseAdminPriv=0
+DeleteGeneratedCode=0
+Namespace=0
+AutoAdd64=0
+APIversion=0
+AddCompOps=
+LastRunFilename=ListView自绘.exe
+Major=3
+Minor=1
+Revision=9
+Build=561
+FileMajor=3
+FileMinor=1
+FileRevision=9
+FileBuild=4251
+AutoIncrement=1
+DefaultCompiler=32
+Comments=我是注释
+CompanyName=我是公司名称
+FileDescription=我是文件描述
+LegalCopyrights=我是版权
+LegalTrademarks=我是商标
+ProductName=我是产品名称
+
+[Objects]
+Resource=ico.ico|0|0||Yes|
+Form=.\forms\Form1.frm|132|7232|Startup|Yes|
+Module=.\modules\Module1.inc|0|0||Yes|
+
+TopTab=.\modules\Module1.inc|False|0|0|0
+TopTab=.\forms\Form1.frm|True|1|132|7232
+#END_MAIN_PROPERTIES#
+[FF_APPSTART_START]
+#define UNICODE                 '表示WIN的API默认使用 W系列，宽字符处理，如果删除影响到一些控件对中文不友好的问题
+#lang "FB"                      '表示为标准FB格式
+
+#include Once "windows.bi"      'WIN系统基础库，主要是WIN系统常用的API，不使用API可以不包含它。
+#include Once "win/shlobj.bi"   'WIN系统对象库，shell32.dll的头文件，主要涉及shell及通用对话框等。
+#include Once "afx/CWindow.inc" 'WinFBX 库，是WIN系统增强基础库，使用窗口和控件必须要用到它。
+#include Once "vbcompat.bi"     '一些兼容VB的语句和常数，不包含就会无法使用它们了。
+#include Once "fbthread.bi"     'VisualFreeBasic线程语句支持库，要用线程语句，就必须包含。
+[FF_APPSTART_END]
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg as Msg ) as Long
+
+
+   ' 如果这个函数返回 FALSE（零），那么FireFly 消息泵的处理将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+   Function = False    '如果你需要绕过 FireFly 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]

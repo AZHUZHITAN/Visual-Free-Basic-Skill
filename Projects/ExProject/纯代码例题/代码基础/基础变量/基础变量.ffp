@@ -1,0 +1,120 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=基础变量
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=基础变量.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=0
+AutoIncrement=0
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|0|2
+#END_MAIN_PROPERTIES#
+
+
+
+[FF_APPSTART_START]
+#include Once "afx/CWindow.inc" 'WinFBX 库，是WIN系统增强基础库，使用窗口和控件必须要用到它。
+
+
+dim b as byte
+dim sh as short
+dim i as integer
+dim l as long
+dim ll as longint
+b  = -128
+sh = -32768
+i  = -2147483648u
+l  = -2147483648u
+ll = -9223372036854775808ull
+print b, sh, i, l, ll
+
+b  =  127
+sh =  32767
+i  =  2147483647
+l  =  2147483647
+ll =  9223372036854775807ll
+Print b, sh, i, l, ll
+
+Dim ub As UByte
+Dim ush As UShort
+Dim ui As UInteger
+Dim ul As ULong
+Dim ull As ULongInt
+ub  = 255
+ush = 65535
+ui  = 4294967295u
+ul  = 4294967295u
+ull = 18446744073709551615ull
+Print ub, ush, ui, ul, ull
+
+Print 1.1f, 1.1e+1f, 1.1e-1f, 2.2, 2.2d
+
+Print "---"
+Print !"hello\nworld"
+Print "---"
+Print WStr("hello")
+Sleep  
+
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

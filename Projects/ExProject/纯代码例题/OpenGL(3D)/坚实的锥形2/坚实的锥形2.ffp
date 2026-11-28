@@ -1,0 +1,440 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=坚实的锥形2
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=0
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=坚实的锥形2.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=0
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|0|13
+#END_MAIN_PROPERTIES#
+
+
+[FF_APPSTART_START]
+
+' ########################################################################################
+' Microsoft Windows
+' File: CW_GL_SolidCone2.bas
+' Compiler: FreeBasic 32 & 64 bit
+' Adapted in 2017 by Jos?Roca. Freeware. Use at your own risk.
+' THIS CODE AND INFORMATION IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER
+' EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF
+' MERCHANTABILITY AND/OR FITNESS FOR A PARTICULAR PURPOSE.
+' ########################################################################################
+
+#define UNICODE
+#include Once "afx/CWindow.inc" 'WinFBX 库，是WIN系统增强基础库，使用窗口和控件必须要用到它。
+#include Once "Afx/AfxGlut.inc"
+Using Afx
+
+Const GL_WINDOWWIDTH   = 600               ' Window width
+Const GL_WINDOWHEIGHT  = 400               ' Window height
+Const GL_WindowCaption = "Glut - 3-D cones"   ' Window caption
+
+Declare Function WinMain (ByVal hInstance As HINSTANCE, _
+                          ByVal hPrevInstance As HINSTANCE, _
+                          ByVal szCmdLine As ZString Ptr, _
+                          ByVal nCmdShow As Long) As Long
+
+   End WinMain(GetModuleHandleW(Null), Null, Command(), SW_NORMAL)
+
+' // Forward declaration
+Declare Function WndProc (ByVal hWnd As hWnd, ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam) As LRESULT
+
+' =======================================================================================
+' OpenGL class
+' =======================================================================================
+Type COGL
+
+   Private:
+      m_hDC As hDC      ' // Device context handle
+      m_hRC As HGLRC    ' // Rendering context handle
+      m_hwnd As hWnd    ' // Window handle
+
+      light_ambient(3) As Single  = { 0.0, 0.0, 0.0, 1.0 }
+      light_diffuse(3) As Single  = { 1.0, 1.0, 1.0, 1.0 }
+      light_specular(3) As Single = { 1.0, 1.0, 1.0, 1.0 }
+      light_position(3) As Single = { 1.0, 1.0, 1.0, 0.0 }
+
+   Public:
+      Declare Constructor (ByVal hWnd As hWnd, ByVal nBitsPerPel As Long = 32, ByVal cDepthBits As Long = 24)
+      Declare Destructor
+      Declare Sub SetupScene (ByVal nWidth As Long, ByVal nHeight As Long)
+      Declare Sub ResizeScene (ByVal nWidth As Long, ByVal nHeight As Long)
+      Declare Sub RenderScene
+      Declare Sub ProcessKeystrokes (ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam)
+      Declare Sub ProcessMouse (ByVal uMsg As UINT, ByVal wKeyState As DWord, ByVal x As Long, ByVal y As Long)
+
+End Type
+' =======================================================================================
+
+' ========================================================================================
+' COGL constructor
+' ========================================================================================
+Constructor COGL (ByVal hWnd As hWnd, ByVal nBitsPerPel As Long = 32, ByVal cDepthBits As Long = 24)
+
+   Do   ' // Using a fake loop to avoid the use of GOTO or nested IFs/END IFs
+
+      ' // Get the device context
+      If hWnd = Null Then Exit Do
+      m_hwnd = hWnd
+      m_hDC = GetDC(m_hwnd)
+      If m_hDC = Null Then Exit Do
+
+      ' // Pixel format
+      Dim pfd As PIXELFORMATDESCRIPTOR
+      pfd.nSize      = SizeOf(PIXELFORMATDESCRIPTOR)
+      pfd.nVersion   = 1
+      pfd.dwFlags    = PFD_DRAW_TO_WINDOW Or PFD_SUPPORT_OPENGL Or PFD_DOUBLEBUFFER
+      pfd.iPixelType = PFD_TYPE_RGBA
+      pfd.cColorBits = nBitsPerPel
+      pfd.cDepthBits = cDepthBits
+
+      ' // Find a matching pixel format
+      Dim pf As Long = ChoosePixelFormat(m_hDC, @pfd)
+      If pf = 0 Then
+         MessageBoxW hWnd, "Can't find a suitable pixel format", _
+                     "Error", MB_OK Or MB_ICONEXCLAMATION
+         Exit Do
+      End If
+
+      ' // Set the pixel format
+      If SetPixelFormat(m_hDC, pf, @pfd) = False Then
+         MessageBoxW hWnd, "Can't set the pixel format", _
+                     "Error", MB_OK Or MB_ICONEXCLAMATION
+         Exit Do
+      End If
+
+      ' // Create a new OpenGL rendering context
+      m_hRC = wglCreateContext(m_hDC)
+      If m_hRC = Null Then
+         MessageBoxW hWnd, "Can't create an OpenGL rendering context", _
+                     "Error", MB_OK Or MB_ICONEXCLAMATION
+         Exit Do
+      End If
+
+      ' // Make it current
+      If wglMakeCurrent(m_hDC, m_hRC) = False Then
+         MessageBoxW hWnd, "Can't activate the OpenGL rendering context", _
+                     "Error", MB_OK Or MB_ICONEXCLAMATION
+         Exit Do
+      End If
+
+      ' // Exit the fake loop
+      Exit Do
+   Loop
+
+End Constructor
+' ========================================================================================
+
+' ========================================================================================
+' COGL Destructor
+' ========================================================================================
+Destructor COGL
+   ' // Release the device and rendering contexts
+   wglMakeCurrent m_hDC, Null
+   ' // Make the rendering context no longer current
+   wglDeleteContext m_hRC
+   ' // Release the device context
+   ReleaseDC m_hwnd, m_hDC
+End Destructor
+' ========================================================================================
+
+' =======================================================================================
+' All the setup goes here
+' =======================================================================================
+Sub COGL.SetupScene (ByVal nWidth As Long, ByVal nHeight As Long)
+
+   glLightfv(GL_LIGHT0, GL_AMBIENT, @light_ambient(0))
+   glLightfv(GL_LIGHT0, GL_DIFFUSE, @light_diffuse(0))
+   glLightfv(GL_LIGHT0, GL_SPECULAR, @light_specular(0))
+   glLightfv(GL_LIGHT0, GL_POSITION, @light_position(0))
+
+   glEnable(GL_LIGHTING)
+   glEnable(GL_LIGHT0)
+   glEnable(GL_DEPTH_TEST)
+
+End Sub
+' =======================================================================================
+
+' =======================================================================================
+' Resize the scene
+' =======================================================================================
+Sub COGL.ResizeScene (ByVal nWidth As Long, ByVal nHeight As Long)
+
+   If nHeight = 0 Then nHeight = 1
+   glViewport(0, 0, nWidth, nHeight)
+   glMatrixMode(GL_PROJECTION)
+   glLoadIdentity
+   If nWidth <= nHeight Then
+      glOrtho(-2.5, 2.5, -2.5*nHeight/nWidth, _
+               2.5*nHeight/nWidth, -10.0, 10.0)
+   ELSE
+      glOrtho(-2.5*nWidth/nHeight, _
+               2.5*nWidth/nHeight, -2.5, 2.5, -10.0, 10.0)
+   END IF
+   glMatrixMode(GL_MODELVIEW)
+   glLoadIdentity
+
+END SUB
+' =======================================================================================
+
+' =======================================================================================
+' Draw the scene
+' =======================================================================================
+SUB COGL.RenderScene
+
+   glClear(GL_COLOR_BUFFER_BIT OR GL_DEPTH_BUFFER_BIT)
+   glPushMatrix
+   glRotatef(20.0, 1.0, 0.0, 0.0)
+   glPushMatrix
+   glTranslatef(-0.75, 0.5, 0.0)
+   glRotatef(90.0, 1.0, 0.0, 0.0)
+   AfxGlutSolidTorus(0.275, 0.85, 15, 15)
+   glPopMatrix
+
+   glPushMatrix
+   glTranslatef(-0.75, -0.5, 0.0)
+   glRotatef(270.0, 1.0, 0.0, 0.0)
+   AfxGlutSolidCone(1.0, 2.0, 15, 15)
+   glPopMatrix
+
+   glPushMatrix
+   glTranslatef(0.75, 0.0, -1.0)
+   AfxGlutSolidSphere(1.0, 15, 15)
+   glPopMatrix
+
+   glPopMatrix
+   glFlush
+
+   ' // Exchange the front and back buffers
+   SwapBuffers m_hdc
+
+End Sub
+' =======================================================================================
+
+' =======================================================================================
+' Processes keystrokes
+' Parameters:
+' * uMsg = The Windows message
+' * wParam = Additional message information.
+' * lParam = Additional message information.
+' The contents of the wParam and lParam parameters depend on the value of the uMsg parameter. 
+' =======================================================================================
+Sub COGL.ProcessKeystrokes (ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam)
+
+   Select Case uMsg
+      Case WM_KEYDOWN   ' // A nonsystem key has been pressed
+         Select Case LoWord(wParam)
+            Case VK_ESCAPE
+               ' // Send a message to close the application
+               SendMessageW m_hwnd, WM_CLOSE, 0, 0
+         End Select
+   End Select
+
+End Sub
+' =======================================================================================
+
+' =======================================================================================
+' Processes mouse clicks and movement
+' Parameters:
+' * wMsg      = Windows message
+' * wKeyState = Indicates whether various virtual keys are down.
+'               MK_CONTROL    The CTRL key is down.
+'               MK_LBUTTON    The left mouse button is down.
+'               MK_MBUTTON    The middle mouse button is down.
+'               MK_RBUTTON    The right mouse button is down.
+'               MK_SHIFT      The SHIFT key is down.
+'               MK_XBUTTON1   Windows 2000/XP: The first X button is down.
+'               MK_XBUTTON2   Windows 2000/XP: The second X button is down.
+' * x         = x-coordinate of the cursor
+' * y         = y-coordinate of the cursor
+' =======================================================================================
+SUB COGL.ProcessMouse (BYVAL uMsg AS UINT, BYVAL wKeyState AS DWORD, BYVAL x AS LONG, BYVAL y AS LONG)
+
+   SELECT CASE uMsg
+
+      CASE WM_LBUTTONDOWN   ' // Left mouse button pressed
+         ' // Put your code here
+
+      CASE WM_LBUTTONUP   ' // Left mouse button releases
+         ' // Put your code here
+
+      CASE WM_MOUSEMOVE   ' // Mouse has been moved
+         ' // Put your code here
+
+      End Select
+
+End Sub
+' =======================================================================================
+
+' ========================================================================================
+' Main
+' ========================================================================================
+Function WinMain (ByVal hInstance As HINSTANCE, _
+                  ByVal hPrevInstance As HINSTANCE, _
+                  ByVal szCmdLine As ZString Ptr, _
+                  ByVal nCmdShow As Long) As Long
+
+   ' // Set process DPI aware
+   ' // The recommended way is to use a manifest file
+   AfxSetProcessDPIAware
+
+   ' // Creates the main window
+   Dim pWindow As CWindow
+   ' -or- DIM pWindow AS CWindow = "MyClassName" (use the name that you wish)
+   ' // Create the window
+   Dim hwndMain As hWnd = pWindow.Create(Null, GL_WindowCaption, @WndProc)
+   ' // Don't erase the background
+   pWindow.ClassStyle = CS_DBLCLKS
+   ' // Use a black brush
+   pWindow.Brush = CreateSolidBrush(BGR(0, 0, 0))
+   ' // Sizes the window by setting the wanted width and height of its client area
+   pWindow.SetClientSize(GL_WINDOWWIDTH, GL_WINDOWHEIGHT)
+   ' // Centers the window
+   pWindow.Center
+
+   ' // Show the window
+   ShowWindow hwndMain, nCmdShow
+   UpdateWindow hwndMain
+ 
+   ' // Message loop
+   Dim uMsg As tagMsg
+   While GetMessageW(@uMsg, Null, 0, 0)
+      TranslateMessage @uMsg
+      DispatchMessageW @uMsg
+   Wend
+
+   Function = uMsg.wParam
+
+END FUNCTION
+' ========================================================================================
+
+' ========================================================================================
+' Main window procedure
+' ========================================================================================
+Function WndProc (ByVal hWnd As hWnd, ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam) As LRESULT
+
+   Static pCOGL As COGL Ptr   ' // Pointer to the COGL class
+
+   Select Case uMsg
+
+      Case WM_SYSCOMMAND
+         ' // Disable the Windows screensaver
+         If (wParam And &hFFF0) = SC_SCREENSAVE Then Exit Function
+         ' // Close the window
+         If (wParam And &hFFF0) = SC_CLOSE Then
+            SendMessageW hWnd, WM_CLOSE, 0, 0
+            Exit Function
+         End If
+
+      Case WM_CREATE
+         ' // Initialize the new OpenGL window
+         pCOGL = NEW COGL(hWnd)
+         ' // Retrieve the coordinates of the window's client area
+         Dim rc As RECT
+         GetClientRect hWnd, @rc
+         ' // Set up the scene
+         pCOGL->SetupScene rc.Right - rc.Left, rc.Bottom - rc.Top
+         ' // Set the timer (using a timer to trigger redrawing allows a smoother rendering)
+         SetTimer(hWnd, 1, 0, Null)
+         Exit Function
+
+       Case WM_DESTROY
+         ' // Kill the timer
+         KillTimer(hWnd, 1)
+         ' // Delete the COGL class
+         Delete pCOGL
+         ' // Ends the application by sending a WM_QUIT message
+         PostQuitMessage(0)
+         Exit Function
+
+      Case WM_TIMER
+         ' // Render the scene
+         pCOGL->RenderScene
+         Exit Function
+
+      Case WM_SIZE
+         pCOGL->ResizeScene LoWord(lParam), HiWord(lParam)
+         Exit Function
+
+      Case WM_KEYDOWN
+         ' // Process keystrokes
+         pCOGL->ProcessKeystrokes uMsg, wParam, lParam
+         Exit Function
+
+      Case WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE
+         ' // Process mouse movements
+         pCOGL->ProcessMouse uMsg, wParam, LoWord(lParam), HiWord(lParam)
+
+   End Select
+
+   ' // Default processing of Windows messages
+   Function = DefWindowProcW(hWnd, uMsg, wParam, lParam)
+
+End Function
+' ========================================================================================
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

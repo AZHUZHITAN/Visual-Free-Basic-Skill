@@ -1,0 +1,154 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=指针
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=指针.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=0
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|0|5
+#END_MAIN_PROPERTIES#
+
+
+[FF_APPSTART_START]
+''
+'' 变量指针：
+''
+    Dim As Integer i = 5
+    Dim As Integer Ptr p
+
+    p = @i
+    Print i, *p
+
+''
+''程序指针：
+''
+    Sub sayHi( )
+        Print "hi"
+    End Sub
+
+    sayHi( )
+
+    Dim psayhi As Sub( ) = @sayhi
+    psayhi( )
+
+
+    Function add( byval a as integer, byval b as integer ) as integer
+        Return a + b
+    End Function
+
+    Print add( 1, 2 )
+
+    Type AddFn As Function( ByVal As Integer, ByVal As Integer ) As Integer
+    Dim padd As AddFn = @add
+    Print padd( 1, 2 )
+
+''
+'' 指针索引（与数组非常相似）：
+''
+    '' 为3个整数分配内存
+    p = CAllocate( SizeOf(Integer) * 3 )
+
+    p[0] = 123
+    p[1] = 456
+    p[2] = 789
+    Print p[0], p[1], p[2]
+
+    Deallocate( p )
+
+''
+'' 以前的 peek():
+''
+    Dim As Any Ptr address
+    Dim As Byte dat(0 To 3) = { 123, 123, 123, 123 }
+    Dim As Integer j = 12345
+
+    address = @dat(0)
+    Print Peek( address )
+
+    address = @j
+    Print Peek( Integer, address )
+
+''
+'' 指针 to UDTs:
+''
+    Type MyVector
+        As Integer x, y, z
+    End Type
+
+    Dim As MyVector v
+    Dim As MyVector Ptr pv = @v
+    pv->x = 1
+    pv->y = 2
+    pv->z = 3
+
+    Print pv->x, pv->y, pv->z
+    Print (*pv).x, (*pv).y, (*pv).z
+    With *pv
+        Print .x, .y, .z
+    End With
+sleep
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

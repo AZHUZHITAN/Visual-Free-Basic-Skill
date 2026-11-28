@@ -1,0 +1,4 @@
+﻿VisualFreeBasic框架
+1
+f201.:WKcVXbbcYs`NaU_^bZ_Xc`^kd\^Rcq]wcf\ocr[BaP^n^a^K\K_T[B_sYr`^XdaaY\_e[L\fUB\XTr]NTp]mSj^mZO]ZXr`NWRcH+h101.:Wi[w2Xw\`Za\uZB_i2[T]pZo\_YT[a2YT[OYS[BYSZh2ZpZg[CZe[X\E2[X[`[XY^[XY^0YSY^0YSXY0[gXX0[hWH0WjWH+f111.:\cWI\cZc]N]BZZ_`[L_D\J^Q_s]Va[]AbLZk`TZAasYFaDWI_gWI]vWH^]WI]dWI]dWU]ZXS]IXS]cXS^PXP^vXR_fXT_uYZ_DY_^`Yb]oYc]QYa]QYl]NZP]OZh]lZi^KZd_OZf_iZg`A[S_f[i_W\D^m\M^E\\^K[U^MWq^NWI+a101.:VD[lVp[qVqVUbJVVbJ[rbwZvbwU`VDUa+a*5C_KVp_KVq`eWd`dWSa\VDa]+h*4[ga\2\_aI]M`m^r`e0bI`e0bI`E0bw_m0bva]
+VisualFreeBasic内置的框架，隐藏在VFB软件操作之中，VFB负责维护和自动处理，用户不需要了解框架，也不需要写代码处理，一切都交给VFB。底层使用W9框架，底层代码采用模板形式和源码方式保存在软件中，可以更新和增强。

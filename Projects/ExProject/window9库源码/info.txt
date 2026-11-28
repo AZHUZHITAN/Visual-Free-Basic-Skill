@@ -1,0 +1,35 @@
+﻿跨平台UI库
+http://users.freebasic-portal.de/freebasicru/index.html 
+
+VFB 修改： 只修改 WIn版
+----------------------
+OpenWindow  添加一个参数，最后面，自定义窗口类名。
+   Declare Function OpenWindow(ByRef sName As USTRING, _
+   ByVal x As Integer, ByVal y As Integer, _
+   ByVal w As Integer, ByVal h As Integer, _
+   Byval Style As Integer=WS_OVERLAPPEDWINDOW Or WS_VISIBLE Or WS_TABSTOPENABLE, _
+   Byval ExStyle As Integer=0, _
+   Byval User_data_Sub As Any Ptr = 0, _
+   ByVal hParentHwnd As HWND = 0, ClassName As Wstring  = "") As HWND
+增加类名后，里面创建所有的控件判断类名  If InStr(sz , "CLASSCLASS_") AndAlso GetParent(hwParent) = 0 Then  全部失效
+需要全部控件创建代码都需要改：
+-----------------------------
+OpenWindow 不支持一个窗口重复打开，它的理念是每次打开一个窗口类会增加一个。
+添加一个 Function List.findNode(ByVal sValue As USTRING) As ListNode Ptr  用来查找重复的类
+查到重复类，就不去重新向系统注册类
+-----------------------------
+OpenWindow  创建的窗口不支持双击事件，在创建的类添加  CS_DBLCLKS 
+-----------------------------
+Windowcolor 函数，替换背景色，没销毁旧句柄，造成GDI句柄泄漏，添加函数
+   Dim nn As HBRUSH = getClassLongPtr(hWin, GCLP_HBRBACKGROUND)
+   If nn Then DeleteObject nn
+-----------------------------
+CenterWindow 最后参数添加一个父窗口，相对父窗口居中
+-----------------------------
+ResizeWindow 修改窗口大小，当这个窗口是子窗口或控件时会发生错误，添加一行
+MapWindowPoints HWND_DESKTOP, GetParent(WindowID), Cast(LPPOINT, Varptr(FWRECT)), 2
+--------------------------------
+window9.bi 里增加了好多个必须的函数
+MsgBox 的参数顺序和VFB 的是不一样的，因此修改了取消 window9.bi 里取消引用库，用了重载 MsgBox Overload 实现和兼容各种参数。
+--------------------------------
+ExplorerListGadget 控件中显示的日期是反的，修改成中国格式

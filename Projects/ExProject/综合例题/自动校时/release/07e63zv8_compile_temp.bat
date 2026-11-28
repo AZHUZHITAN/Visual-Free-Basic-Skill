@@ -1,0 +1,1 @@
+"K:\VISUAL~1.0(\Compile\FREEBA~1.0\fbc32.exe" -i "K:\VISUAL~1.0(\Control" -i "K:\VISUAL~1.0(\Libs" -p "K:\VISUAL~1.0(\Libs\inc\lib\win32" -x "自动校时.exe" CODEGEN_07e63zv8_MAIN.bas -s gui -v 07e63zv8_RESOURCE.rc > 07e63zv8_compile_log.txt 2>&1

@@ -1,0 +1,4057 @@
+<!DOCTYPE html><html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual FreeBasic（VFB）技能文档</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #24292f; background: #ffffff; line-height: 1.75; }
+#sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; overflow-y: auto; background: #f6f8fa; border-right: 1px solid #d0d7de; padding: 16px 12px; font-size: 13px; }
+#sidebar .title { font-weight: bold; font-size: 14px; margin-bottom: 10px; color: #1f2328; }
+#sidebar a { display: block; color: #57606a; text-decoration: none; padding: 3px 6px; border-radius: 4px; }
+#sidebar a:hover { background: #e7ebef; color: #0969da; }
+#sidebar a.nav-h1 { font-weight: bold; color: #1f2328; margin-top: 8px; }
+#sidebar a.nav-h2 { padding-left: 20px; }
+#content { margin-left: 280px; padding: 40px 56px; max-width: 980px; }
+h1 { border-bottom: 2px solid #d0d7de; padding-bottom: 8px; margin-top: 48px; }
+h1:first-of-type { margin-top: 0; }
+h2 { border-bottom: 1px solid #d8dee4; padding-bottom: 6px; margin-top: 36px; }
+h3 { margin-top: 28px; }
+code { background: #f0f2f4; padding: 2px 5px; border-radius: 4px; font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: 0.9em; }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+th, td { border: 1px solid #d0d7de; padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr:nth-child(even) td { background: #fafbfc; }
+blockquote { margin: 12px 0; padding: 6px 16px; border-left: 4px solid #0969da; background: #f0f6ff; color: #3b434b; }
+blockquote table { font-size: 13px; }
+hr { border: none; border-top: 1px solid #d0d7de; margin: 32px 0; }
+@media (max-width: 900px) { #sidebar { display: none; } #content { margin-left: 0; padding: 24px; } }
+</style>
+</head>
+<body>
+<nav id="sidebar">
+  <div class="title">Visual FreeBasic（VFB）技能文档 · 目录</div>
+<a class="nav-h1" href="#visual-freebasicvfb">Visual FreeBasic（VFB）技能文档</a>
+<a class="nav-h2" href="#_1">总目录</a>
+<a class="nav-h2" href="#_2">推荐学习路线</a>
+<a class="nav-h2" href="#_3">使用前必读的五条红线（新手最易踩坑）</a>
+<a class="nav-h1" href="#vfb-ide-visualfreebasicchm">VFB IDE 与控件知识（提炼自 VisualFreeBasic.chm）</a>
+<a class="nav-h2" href="#vfb-ide">第一节：VFB IDE 使用指南</a>
+<a class="nav-h2" href="#_4">第二节：事件模型与代码结构</a>
+<a class="nav-h2" href="#_5">第三节：控件速查表</a>
+<a class="nav-h2" href="#api">第四节：常用扩展函数与 API 要点</a>
+<a class="nav-h2" href="#_6">第五节：其他值得注意的知识点</a>
+<a class="nav-h1" href="#freebasic-fb-manual-1101">FreeBasic 语言语法要点（提炼自 FB-manual-1.10.1）</a>
+<a class="nav-h2" href="#1">1. 数据类型</a>
+<a class="nav-h2" href="#2">2. 变量、常量、作用域</a>
+<a class="nav-h2" href="#3">3. 运算符</a>
+<a class="nav-h2" href="#4">4. 流程控制</a>
+<a class="nav-h2" href="#5">5. 过程</a>
+<a class="nav-h2" href="#6-udt">6. 用户自定义类型（UDT）</a>
+<a class="nav-h2" href="#7">7. 指针与内存</a>
+<a class="nav-h2" href="#8">8. 数组</a>
+<a class="nav-h2" href="#9">9. 字符串</a>
+<a class="nav-h2" href="#10">10. 文件操作</a>
+<a class="nav-h2" href="#11_1">11. 预处理器</a>
+<a class="nav-h2" href="#12_1">12. 模块化</a>
+<a class="nav-h2" href="#13">13. 错误处理</a>
+<a class="nav-h2" href="#14-fbc">14. 编译器选项（fbc）</a>
+<a class="nav-h2" href="#15_1">15. 其他：数学 / 日期 / 控制台 / 图形 / 线程</a>
+<a class="nav-h2" href="#_7">附：常用标准库函数速查表</a>
+<a class="nav-h1" href="#control-template">控件包体系与模板机制（提炼自 Control/ 与 template/）</a>
+<a class="nav-h2" href="#_16">第一节：控件包全景清单与分类</a>
+<a class="nav-h2" href="#_17">第二节：控件包文件结构与配置格式</a>
+<a class="nav-h2" href="#button">第三节：控件类源码组织方式（以 Button 等为例）</a>
+<a class="nav-h2" href="#frm">第四节：.frm 窗体文件格式剖析</a>
+<a class="nav-h2" href="#templateproject">第五节：template/project 各框架用途</a>
+<a class="nav-h2" href="#_18">第六节：自制控件步骤指南</a>
+<a class="nav-h1" href="#window9-projects-window9">典型示例与 Window9 库（提炼自 Projects/ 与 window9 库）</a>
+<a class="nav-h2" href="#_20">第一节 综合例题项目总览</a>
+<a class="nav-h2" href="#_21">第二节 六个代表项目深度解析</a>
+<a class="nav-h2" href="#_22">第三节 纯代码例题分类概览</a>
+<a class="nav-h2" href="#window9">第四节 Window9 库使用指南</a>
+<a class="nav-h2" href="#vfb">第五节 VFB 常用技巧清单</a>
+</nav>
+<div id="content">
+<h1 id="visual-freebasicvfb">Visual FreeBasic（VFB）技能文档</h1>
+<blockquote>
+<p><strong>离线参考手册</strong> · 生成日期：2026-11-28
+本文档由对以下原始资料的系统分析提炼而成，<strong>脱离原始文件后仍可独立阅读与参考</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>原始资料</th>
+<th>内容</th>
+<th>提炼位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VisualFreeBasic.chm</code>（VFB 帮助，7000+ 条目）</td>
+<td>IDE 使用、控件参考、事件机制、扩展函数</td>
+<td>第一篇</td>
+</tr>
+<tr>
+<td><code>FB-manual-1.10.1-html</code>（FreeBasic 1.10.1 官方手册，1057 页）</td>
+<td>语言语法、标准库、编译器选项</td>
+<td>第二篇</td>
+</tr>
+<tr>
+<td><code>Control/</code>（75 个控件包）+ <code>template/</code>（模板）</td>
+<td>控件包体系、配置格式、自制控件方法</td>
+<td>第三篇</td>
+</tr>
+<tr>
+<td><code>Projects/</code>（33 个综合例题 + 纯代码例题）与 <code>window9.chm</code>（613 个函数）</td>
+<td>典型示例、常用技巧、Window9 库</td>
+<td>第四篇</td>
+</tr>
+</tbody>
+</table>
+<p>文中所有代码示例与配置片段均忠实摘录或转写自原始资料，关键出处以括号标注。</p>
+</blockquote>
+<hr />
+<h2 id="_1">总目录</h2>
+<ul>
+<li><strong>第一篇 VFB IDE 与控件知识</strong> —— IDE 工作流程、事件模型、控件速查表、扩展函数要点</li>
+<li><strong>第二篇 FreeBasic 语言语法要点</strong> —— 数据类型、流程控制、过程、UDT/类、指针、数组、字符串、文件、预处理、错误处理、编译器选项、标准库函数速查</li>
+<li><strong>第三篇 控件包体系与模板机制</strong> —— 控件包全景、配置文件格式、控件类源码组织、.frm 窗体文件格式、自制控件指南</li>
+<li><strong>第四篇 典型示例与 Window9 库</strong> —— 综合例题深度解析、纯代码例题概览、Window9 库函数速查、VFB 常用技巧清单</li>
+</ul>
+<h2 id="_2">推荐学习路线</h2>
+<ol>
+<li><strong>零基础入门</strong>：第一篇 1.1–1.2（VFB 是什么、基本流程四步：新建工程 → 拖放控件 → 编写事件代码 → 编译生产软件）→ 第二篇 1–4 章（数据类型、变量、运算符、流程控制）→ 第四篇 2.1"基础方法例题"。</li>
+<li><strong>开发第一个 GUI 程序</strong>：第一篇 1.3 窗体设计与 2.x 事件模型 → 第一篇 3.x 控件速查表（先掌握 Form/Button/TextBox/ComboBox/ListBox）→ 第四篇 2.6"ListView 自绘例题"。</li>
+<li><strong>进阶</strong>：第二篇 6 章（UDT/类/继承）与 7 章（指针/内存）→ 第三篇（理解控件包机制，学习自制控件）→ 第四篇 2.2–2.5（SQLite、miniblink 混合界面、DLL 开发）。</li>
+<li><strong>专项查阅</strong>：随时使用各篇的"速查表"（控件速查、标准库函数速查、Window9 函数速查）。</li>
+</ol>
+<h2 id="_3">使用前必读的五条红线（新手最易踩坑）</h2>
+<ol>
+<li><strong>字符编码体系</strong>：VFB 中 String/zString（A 字符）与 wString/CWStr（W 字符）是两套体系；CWStr 是"万能字符变量"，但 FB 内部语句会把它当 String 处理，需加 <code>**</code> 前缀；SQLite3 控件内部全 UTF8，查询结果必须 <code>Utf8toStr()</code> 转换（第一篇 1.6、第四篇 2.2）。</li>
+<li><strong>Integer 宽度随平台变化</strong>：32 位平台 32 位、64 位平台 64 位；涉及二进制文件布局或跨平台时必须用固定宽度的 Long/LongInt（第二篇 1 章）。</li>
+<li><strong>复用窗口必须重新绑定句柄</strong>：复用窗口后必须先 <code>xx.hWndForm = hWndForm</code> 再操作控件；代码调整控件位置必须套 <code>AfxScaleX/AfxScaleY</code> 适配 DPI（第一篇 1.1）。</li>
+<li><strong>控件包编码规则</strong>：配置文件（Settings.ini/Attribute.ini/Event.ini）用 Unicode，控件类源码（Cls*.inc）必须是 ANSI——编码错了控件直接失效（第三篇 2 章）。</li>
+<li><strong>DLL 导出名禁用中文</strong>：DLL 文件名和导出名一律用英文，函数加 <code>Export</code> 才导出（第四篇 2.4）。</li>
+</ol>
+<hr />
+<h1 id="vfb-ide-visualfreebasicchm">VFB IDE 与控件知识（提炼自 VisualFreeBasic.chm）</h1>
+<blockquote>
+<p>来源：<code>VisualFreeBasic.chm</code> 反编译 HTML（提取目录 <code>.workbuddy/chm_extract/vfb/</code>）。
+本文档所有内容均忠实转述自实际读取的页面（页面文件名在括号中标注）。
+注：CHM 目录中部分条目（TextBox/CheckBox/Option/Timer/TabControl/RichEdit/StatusBar/ToolBar/UpDown/Slider/ProgressBar/DateTimePicker/MonthCalendar/IpControl/TrayIco/SQLite Custom 等）链接到 <code>$$unsavedpage*.htm</code>，这些文件在提取结果中缺失，故以"仿VB6的窗口和控件类（Class_*.htm）"页面及其他相关页面补充说明。
+CHM 中未找到 Scintilla 与 VEH（Vectored Exception Handler）独立章节；OpenGL/MySQL 仅为 FreeBASIC 外部库索引页（ExtLibOpenGL.html、ExtLibmysql.html）。</p>
+</blockquote>
+<hr />
+<h2 id="vfb-ide">第一节：VFB IDE 使用指南</h2>
+<h3 id="11-vfb-vfbindexhtmvfb5guideforusehtm">1.1 VFB 是什么（vfbindex.htm、VFB5Guideforuse.htm）</h3>
+<ul>
+<li>VisualFreeBasic5（VFB）是"类似 VisualBasic6 的 FreeBasic 语言集成开发环境"，语法规则与 VB6 高度相似，同时具有 C 语言的功能，支持面向对象，可开发 32/64 位软件、DLL、LIB 库。</li>
+<li>主要功能：</li>
+<li>可视化编辑窗口和控件，提供各种控件使用；</li>
+<li>组织窗口和控件生成代码，包括事件处理；</li>
+<li>让 FreeBasic 支持中文函数名称、中文变量名和中文控件名称；</li>
+<li>提供一整套代码提示、自动补全及代码说明提示；</li>
+<li>自动组织资源文件，图标、图像、任意文件可加入资源；</li>
+<li>内嵌帮助、函数库等。</li>
+<li>VFB5 工作流程：</li>
+<li>将工程文件的代码预处理，生成临时代码文件；</li>
+<li>调用 FreeBasic 编译器编译临时代码文件；</li>
+<li>发生编译错误时自动分析出工程中代码出错位置并跳转。</li>
+<li>输出文件夹里的临时代码文件包含全套 WIN SDK 编程流程，全部源码呈现，可随时检查核心代码。</li>
+<li>绿色软件：解压即用，无需运行库，生成的 EXE 独立运行。</li>
+</ul>
+<h3 id="12-basicprocesshtmbasicoperationhtm">1.2 基本流程与基本操作（Basicprocess.htm、basicOperation.htm）</h3>
+<ul>
+<li>基本流程四步：<strong>新建工程 → 拖放控件 → 编写事件代码 → 生产软件（编译）</strong>。</li>
+<li>常用操作：</li>
+<li>双击标签切换窗口和代码编辑；右键点击出操作菜单；</li>
+<li>事件选择面板；随时切换 32 位 / 64 位编译；</li>
+<li>双击属性名可切换中英文显示。</li>
+<li>代码提示操作：按 F1~F12 键直接选择前 12 名候选上屏；按 TAB 键上第 1 个；有选择提示时可按回车、空格、<code>().-</code> 等键上屏。</li>
+<li>对象化操作约定：</li>
+</ul>
+<pre><code class="language-freebasic">Form1.Show            '创建且显示出这个窗口
+Me.xxx                '用 Me 来代替当前窗口名称
+Command1.xxx          '当前窗口里的控件，可省略窗口名，直接打名称
+Form1.Command1.xxx    '其它地方需要打完整窗口名加控件名
+</code></pre>
+<ul>
+<li>复用窗口（同一窗口开多个实例）时，在事件里必须先指定句柄再操作控件：</li>
+</ul>
+<pre><code class="language-freebasic">Command1.hWndForm = hWndForm   '先设置句柄
+Me.hWndForm = hWndForm
+</code></pre>
+<ul>
+<li>编译出错时双击错误信息可跳到出错行；资源错误、EXE 无法写入等非代码错误需自行甄别。</li>
+</ul>
+<h3 id="13-cuanjixianscuankohtm">1.3 创建和显示窗体（cuanjixianscuanko.htm）</h3>
+<ul>
+<li>创建：【工程】菜单 →【新增窗口】→ 选择模板。</li>
+<li>显示：<code>Form1.Show</code>。参数：<code>Form1.Show 父窗口, 模态, 用户数据</code>（xxForm.htm）。</li>
+<li>主从关系：<code>Form2.Show Form1.hWnd</code> 使 F2 永远在 F1 之前。</li>
+<li>例题：<code>Dim aa As HWND = Form2.Show(Form1.hWnd)</code>，aa 返回新创建窗口的句柄。</li>
+<li>模态窗口：<code>Form2.Show Form1.hWnd,True</code>，代码暂停等待 F2 关闭后才执行下一行。</li>
+<li>传值给窗口事件：<code>Form2.Show Form1.hWnd,False,999</code>，值出现在 <code>Shown</code> / <code>WM_Create</code> 事件的 <code>UserData</code> 参数中：</li>
+</ul>
+<pre><code class="language-freebasic">Sub Form2_Shown(hWndForm As hWnd, UserData As Integer)
+Sub Form2_WM_Create(hWndForm As hWnd, UserData As Integer)
+</code></pre>
+<ul>
+<li>关闭窗口：<code>Form1.Close</code>（自己窗口模块内用 <code>Me.Close</code>）。</li>
+<li>复用窗口需在编辑时把窗口"多开"属性设为允许；每个事件都有 <code>hWndForm</code> 变量，操作前必须先设置：</li>
+</ul>
+<pre><code class="language-freebasic">Me.hWndForm = hWndForm
+Label1.hWndForm = hWndForm
+Form2.Text1.hWndForm = hWndForm
+</code></pre>
+<h3 id="14-gongchenshuxihtm">1.4 工程属性（gongchenshuxi.htm）</h3>
+<p>关键选项：</p>
+<ul>
+<li><strong>启动窗口</strong>：打开软件后默认加载显示的窗口；可选不启动、DLL 或静态库。</li>
+<li><strong>删除编译生成的临时文件</strong>：编译成功后自动删除中间文件（失败时不删，便于查错）。</li>
+<li><strong>启用 XP 主题支持</strong>：控件外观随系统主题显示，不选则显示 WIN98 样式。</li>
+<li><strong>获取管理员权限</strong>：Win7+ 高权限运行（可读写注册表），图标带盾牌。</li>
+<li><strong>启用支持 GDI+</strong>：窗口控件绘画必需，无窗口软件可去掉以减小体积。</li>
+<li><strong>显示控制台窗口</strong>：附带控制台用于 <code>Print</code> 调试输出。</li>
+<li><strong>调试模式（嵌入调试信息）</strong>：EXE 变大，可用源码调试软件调试；显示的源码是 IDE 生成的临时编译文件而非工程源码。</li>
+<li><strong>嵌入用户函数和过程的编号</strong>：每个用户函数开头插入编号并生成对应表；软件崩溃时用 OD、CE 等查汇编头部编号即可定位函数。</li>
+<li><strong>Unicode 模式（文字为 WString 类型）</strong>：决定代码中引号内字符是 ANSI（A字符）还是 UNICODE（W字符）。系统 API 字符相关函数分 A/W 后缀，不加后缀默认按 W 处理（如 <code>GetWindowText</code> → <code>GetWindowTextW</code>）。VFB 自带源码库始终为 ANSI 类型。</li>
+<li><strong>多国语言</strong>：窗口和控件文字属性自动生成多国语言文档。</li>
+<li><strong>字符集和代码页</strong>：简体中文默认字符集 <code>ANSI_CHARSET</code>、代码页 936。代码中可修改：</li>
+<li><code>String_CharSet</code>：设置字体时的字符集（默认 <code>DEFAULT_CHARSET</code>）；</li>
+<li><code>ansiStr_CodePage</code>：A/W 字符转换时的 A 字符代码页（默认 0）；设置语句：<code>Setup_ansiStr_CodePage(代码值)</code>。</li>
+</ul>
+<h3 id="15-zifuleixinhtm">1.5 字符类型（zifuleixin.htm）——重点</h3>
+<ul>
+<li>VFB 字符类型：<code>String</code>（A字符变长）、<code>zString * n</code>（A字符定长）、<code>wString * n</code>（W字符定长）、<code>CWStr</code>（扩展库类，W字符变长——FB 无内置变长 W 字符）。</li>
+<li>内存结构：A字符 1 个英文 1 字节、1 个中文 2 字节；W字符一律 2 字节。<code>String</code> 内部是 zString 指针+长度，<code>StrPtr</code> 返回真正的字符数据地址。</li>
+<li><code>zString * n</code> 定长：赋值超 n-1 长度只赋 n-1 个字符（最后 1 位必须是 <code>chr(0)</code>）；处理速度比变长快。</li>
+<li><code>wString * n</code>：预分配 n*2 字节；需字符数 +1（结尾 <code>wchr(0)</code>）。</li>
+<li><code>CWStr</code> 是"万能字符变量"：任何类型赋值进来自动转 W 字符保存；输出时按接收方是 A/W 字符自动转换；接收方是任意指针时永远给 W 字符内容的指针。FB 内部语句（Left/Mid/InStr/Val 等）会把它当 String（A字符）处理，需在变量名前加 <code>**</code> 或用 <code>.wstr</code> 保持 W 字符：<code>print Mid(**w,1,2)</code>。</li>
+<li>A/W 互相赋值时系统按工程属性里的代码页自动转换编码。</li>
+<li>代码中引号内的字符类型取决于工程属性的 Unicode 模式（默认 A字符，勾选后 W字符）。</li>
+<li>A 模式下使用 W 字符的三种方法：转义 <code>!"\u0065中文"</code>（含 <code>\u</code> 则整体按 W 字符编译）；API 参数是宽字符时直接写 <code>"中文"</code>；<code>Wchr(xx)</code>。</li>
+<li>转义字符串：格式 <code>!"abcd"</code>（感叹号前缀），如 <code>!"\r\n"</code> 换行、<code>!"\nnn"</code> ASCII 十进制字符（3 位）。</li>
+<li>API 默认 W：<code>PostMessage</code> 编译器自动处理为 <code>PostMessageW</code>（依据【特殊函数】→【起始模块】中的 <code>#define UNICODE</code>）。</li>
+<li>VFB 函数库中控件相关及 <code>AFX***</code> 开头函数的字符参数和返回都是 CWStr。</li>
+<li><strong>String 也是字节数组</strong>：可当 <code>byte()</code> 用，<code>a[0]</code> 直接读写 byte（用中括号 <code>[ ]</code>）；FB 函数没有数组返回功能，可用 String 变相返回任何数据。</li>
+</ul>
+<h3 id="16-ziyuanguanlihtm">1.6 图像管理（资源管理）（ziyuanguanli.htm）</h3>
+<ul>
+<li>图像管理器本质是资源管理器，可放任意文件，打包进 EXE。</li>
+<li>资源"名称"由 IDE 自动产生，不允许用户修改；每种格式由不同 Windows API 直接读取。</li>
+<li>代码读取：</li>
+</ul>
+<pre><code class="language-freebasic">'从资源里加载图标
+LoadIcon(app.hInstance,&quot;IMAGE_xxxx&quot;)
+'从资源里加载图像
+LoadImage(app.hInstance,&quot;IMAGE_xxxx&quot;, IMAGE_ICON, 0, 0, LR_SHARED)
+'从资源里加载原始数据到 String 变量（原始数据加载，不是字符串加载）
+a = GetResourceStr(资源名称)
+</code></pre>
+<ul>
+<li>控件属性中包含图标/图片的，双击选择文件即可绑定，控件自动使用，无需写代码。</li>
+</ul>
+<h3 id="17-menuedithtm">1.7 菜单编辑器（MenuEdit.htm）</h3>
+<ul>
+<li>名称（菜单项目名）是全工程通用的标识，不可与系统命令、语句及工程中变量、函数同名，否则编译报错（编辑器不检查，编译时才报）。</li>
+<li>图标：从图像管理库选择，显示在菜单最左边（XP 支持不佳，之后系统完美支持）。</li>
+<li>自绘：需自己写代码画菜单项目，双击菜单选择自绘事件。</li>
+<li>上下调整改变同级顺序；左右调整层级（左调升到父目录，右调成为上一项的子菜单）。</li>
+<li>"Select" 按钮复制用于菜单事件的 Select 代码。</li>
+<li>代码控制菜单示例：<code>TopMenu1.Check(菜单项目名) = True</code>。</li>
+</ul>
+<h3 id="18-dll-dll_shenminghtm">1.8 DLL 声明和生成（DLL_ShenMing.htm）</h3>
+<p>调用其它 DLL：</p>
+<ul>
+<li>静态调用（强烈要求在【特殊函数】的【程序起始模块】里声明）：</li>
+</ul>
+<pre><code class="language-freebasic">Declare Function 函数名 Lib &quot;dll文件&quot; Alias &quot;DLL中的函数名&quot;(ByVal eID As Integer) As Integer
+</code></pre>
+<ul>
+<li>"dll文件"不含扩展名 .dll。</li>
+<li>VFB 默认 DLL 带符号（<code>DLL中的函数名@4</code>，全部大写；@4 与参数个数有关）。<strong>VFB 调用 VFB 写的 DLL 不需要加符号（@4）</strong>；标准 C 的 DLL 需套 <code>Extern "C"</code>（函数名区分大小写、不带 @4）：</li>
+</ul>
+<pre><code class="language-freebasic">Extern &quot;C&quot;
+Declare Function 函数名 Lib &quot;dll文件&quot; Alias &quot;DLL中的函数名&quot;(ByVal eID As Integer) As Integer
+End Extern
+</code></pre>
+<ul>
+<li>动态调用（核心代码）：</li>
+</ul>
+<pre><code class="language-freebasic">Dim As Any Ptr library = DyLibLoad(&quot;DLL文件名&quot;)   '不能带 .DLL
+Dim AddNumbers As Function(ByVal As Integer, ByVal As Integer) As Integer
+AddNumbers = DyLibSymbol(library, &quot;ADD2&quot;)          '必须全部大写
+a = AddNumbers(b,c)
+DyLibFree(library)   'DLL 还在工作时卸载会让软件崩溃
+</code></pre>
+<p>生成 DLL：</p>
+<ul>
+<li>输出函数在函数名后加 <code>Export</code>：<code>Function aaa(ByVal b As Long) As long Export</code>；其它软件声明时加符号 <code>Alias "AAA@4"</code>，函数名全部变大写。</li>
+<li>生成标准 C 的 DLL：<code>Extern "C"</code> 块必须放在【特殊函数】的【程序起始模块】中。</li>
+<li>减小 DLL 体积：不用 GDI+ 就在工程属性取消；在起始模块注销不用的引用（如 <code>#include Once "afx/CWindow.inc"</code>），编译报错就恢复。</li>
+</ul>
+<h3 id="19-6432-64bit32bitsoftwarehtm">1.9 编写 64/32 位通用软件（64bit32bitsoftware.htm）</h3>
+<ul>
+<li>运行时判断：<code>if len(UInteger)=4 then 32 else 64</code>。</li>
+<li>编译期判断：</li>
+</ul>
+<pre><code class="language-freebasic">#IfDef __FB_64BIT__
+  '...64 位要运行的代码，32 位时会被丢弃
+#Else
+  '...32 位要运行的代码，64 位时会被丢弃
+#endif
+</code></pre>
+<ul>
+<li>通用变量类型：<code>Integer</code> 32 位时等同于 Long、64 位时等同于 LongInt；<code>UInteger</code> 同理；其它数值类型不变。</li>
+</ul>
+<h3 id="110-guojihuahtmlanguageshtm">1.10 软件国际化（GuoJiHua.htm、Languages.htm）</h3>
+<p>国际化操作要点：</p>
+<ol>
+<li>工程属性选择 Unicode 模式（推荐）；</li>
+<li>代码页设为 936（默认，随系统自动则为 0）；</li>
+<li>内置 FB 语句必须更换为支持 A/W 的扩展函数（摘录）：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>FB 语句</th>
+<th>更换为</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open</td>
+<td>GetFileStr / SaveFileStr</td>
+<td>等读写</td>
+</tr>
+<tr>
+<td>Dir</td>
+<td>DirW / GetDIR</td>
+<td>返回单文件 / 读取所有文件</td>
+</tr>
+<tr>
+<td>Command</td>
+<td>AfxCommand</td>
+<td>获取命令行</td>
+</tr>
+<tr>
+<td>CurDir</td>
+<td>AfxCurDir</td>
+<td>返回当前目录</td>
+</tr>
+<tr>
+<td>ChDir</td>
+<td>AfxChDir</td>
+<td>更改当前驱动器和目录</td>
+</tr>
+<tr>
+<td>FileExists</td>
+<td>AfxFileExists</td>
+<td>文件是否存在</td>
+</tr>
+<tr>
+<td>Kill</td>
+<td>AfxKill</td>
+<td>删除文件</td>
+</tr>
+<tr>
+<td>MkDir / RmDir</td>
+<td>AfxMkDir / AfxRmDir</td>
+<td>创建/删除文件夹</td>
+</tr>
+<tr>
+<td>FileCopy</td>
+<td>AfxFileCopy</td>
+<td>复制文件</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>AfxName</td>
+<td>文件更名</td>
+</tr>
+<tr>
+<td>FileDateTime / FileLen</td>
+<td>AfxFileDateTime / AfxFileLen</td>
+<td>文件时间/长度</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>OpenFileExe</td>
+<td>打开文件</td>
+</tr>
+</tbody>
+</table>
+<p>另有 AfxGetClipboardText / AfxSetClipboardText、FF_OpenFileDialog / FF_SaveFileDialog、AfxMoveFile、AfxFolderExists、AfxGetFileVersion 等。</p>
+<p>多国语言机制（Languages.htm）：</p>
+<ul>
+<li><code>vfb_LoadLanguage(app.path &amp; "Languages.txt")</code>：加载语言文件，需最先执行（放在 <code>FF_WINMAIN</code> 入口函数中）。</li>
+<li><code>vfb_LangString("文字")</code>：平时写代码直接套此函数，VFB 编译时把"文字"处理为 64 位无符号整数 nKey（文字的 MD5 值，重编译不变）并生成语言文档；参数只能是字符，不可表达式；<code>{CRLF}</code> 表示回行。</li>
+<li>工程属性勾选"多国语言"后，控件文本设置自动加 <code>vfb_LangString()</code>（Caption、ComboBox 列表、菜单、工具栏按钮文字和提示、状态栏、TabControl 文字、ListView 标头等；TextBox 文本未自动处理）。</li>
+</ul>
+<h3 id="111-dpihighscorescreenhtm">1.11 支持高分屏 DPI（highscorescreen.htm）</h3>
+<ul>
+<li>VFB5 已自动支持高 DPI；但<strong>用代码调整控件位置大小时必须用转换函数</strong>：</li>
+</ul>
+<pre><code class="language-freebasic">me.move afxScaleX(100), afxScaleY(100)
+</code></pre>
+<ul>
+<li>所有位置大小数值按 100% DPI（96 像素）写，套 <code>AfxScaleX / AfxScaleY</code>；逆向转换（其它 DPI 值转回 100% DPI 值）用 <code>AfxUnscaleX / AfxUnscaleY</code>。</li>
+<li>虚拟控件自动感知 DPI，无需处理（VFB5kongjie.htm）。</li>
+</ul>
+<h3 id="112-freebasicbiaofreebasicmosihtm">1.12 标准FreeBasic模式（biaoFreeBasicmosi.htm）</h3>
+<ul>
+<li>新建工程时有 [标准FreeBasic] 模式：VFB 不对代码加工处理，直接编译，兼容纯代码时期的代码和 FreeBasic 网站下载的代码（.BAS 扩展名可直接打开编译）。</li>
+<li>该模式下函数库不可用、不处理函数定义，适合资深用户；写很纯的 DLL（几个函数）时生成的 DLL 文件非常小。</li>
+</ul>
+<h3 id="113-zdinyikongjhtm">1.13 自定义控件（zdinyikongj.htm）</h3>
+<ul>
+<li>所有控件都可任意定制和增减。软件【Control】文件夹里每个控件需要个 DLL 处理，DLL 源码在其文件夹内，用 VFB 打开编辑。</li>
+<li>文件组成：DLL 处理文件、事件配置、属性配置、控件类源码。</li>
+<li>DLL 负责：编辑时创建控件、修改控件属性，编译时处理成编译临时文件。</li>
+<li>已有 30 多个例题可参考。</li>
+</ul>
+<h3 id="114-pluginshtm">1.14 插件机制（Plugins.htm）</h3>
+<ul>
+<li>将插件 DLL 复制到 VFB 的 <code>Plugins</code> 文件夹，重开 VFB 即可。官方插件含源码在 <code>Plugins\Code</code>。</li>
+<li>插件 DLL 不要求 VFB 编写，任何语言写的标准 DLL 带标准输出函数即可。输出接口（VFB 默认接口函数名全大写带 @ 符号；VFB 编写无需考虑）：</li>
+<li><code>Sub initialization()</code>：VFB 启动加载插件时调用（初始化）。</li>
+<li><code>Function MenuCommand(wID As Long) As Long</code>：点击 VFB 菜单后调用，返回非零则优先度低的插件和 VFB 不再执行。</li>
+<li><code>Function CompileStart(ProFile As String, nFile As String) As Long</code>：编译前调用，返回非零停止编译。</li>
+<li><code>Function CompileEnd(ProFile As String, nFile As String) As Long</code>：编译后调用，返回非零停止后续执行。</li>
+<li>VFB 还输出一批内部函数指针给插件/控件 DLL 使用（GetColorText、IsMultiLanguage、OpenHelp、GetMainWinHandle、GetProRunFileEx 等，详见 Plugins.htm）。</li>
+</ul>
+<h3 id="115-tiaosihtmsuxitshtmymtianshtmbianyifansihtm">1.15 调试与编译（tiaosi.htm、suxits.htm、ymtians.htm、bianyifansi.htm）</h3>
+<ul>
+<li>VFB 无 VB6 式"边修改边调试"；最常用方式为输出内容调试（注重结果）：</li>
+<li><code>Print [expressionlist]</code>：输出到控制台窗口（需在工程属性选上控制台窗口）；</li>
+<li><code>PrintA(nText As String)</code>：输出到 VFB 底部的调试日志显示区（推荐）；</li>
+<li><code>PrintB(nIndex_As_Long, nText_As_String)</code>、<code>PrintJ(nPtr, nSize, nType)</code>。</li>
+<li>源码方式调试：菜单【工程】【调试模式EXE且调试】，EXE 附带调试信息并启动源码调试器；此时显示的源码是 VFB 输出文件夹里的编译源码，不是工程源码；带调试模式编译的 EXE 大很多。</li>
+<li>编译方式（工具栏最后选择，分 32/64 位）：</li>
+<li>正常工程【窗口】；</li>
+<li>【Windows DLL】工程；</li>
+<li>【静态库】工程；</li>
+<li>带控制台 EXE；</li>
+<li>调试模式 EXE；</li>
+<li>插入行号 EXE（崩溃时用汇编调试方便定位源码）；</li>
+<li>纯净模式 EXE（抛弃 VFB 一切代码，只编译【FF_AppStart】模块，VFB 不处理代码）；</li>
+<li>纯净+调试模式 EXE；</li>
+<li>纯净模式 DLL；</li>
+<li>纯净模式 LIB。</li>
+</ul>
+<h3 id="116-hansucanxuanhtm">1.16 函数的参数选择（hansucanxuan.htm）</h3>
+<ul>
+<li>自定义函数可在注解里定义参数可选值提示：在函数注解里用 <code>{1.数据1 说明 2.数据2 说明 ...}</code> 格式，<code>{}</code> 包裹全部，英文小数点分割，第一个数字表示第几个参数；输入函数后打"，"即出选择提示。</li>
+</ul>
+<hr />
+<h2 id="_4">第二节：事件模型与代码结构</h2>
+<h3 id="21-xxformhtm">2.1 控件三大类（xxForm.htm）</h3>
+<ul>
+<li><strong>真实控件</strong>：具有单独窗口句柄的，WIN 系统内置控件或 VFB 提供控件（如 Button、TextBox、ListBox 等）。</li>
+<li><strong>虚拟控件</strong>：没有单独窗口，直接画在窗口上；主要特征是事件只有几个鼠标事件（如 Label、Line、Shape 等）。虚拟控件自动感知 DPI，位置大小直接用 100%DPI 数值。</li>
+<li><strong>功能控件</strong>：不在窗口上显示，包装特定功能、后台工作（如 Timer、SQLite、WinInet 等）。</li>
+</ul>
+<h3 id="22-vfb5kongjiehtmxxformhtm">2.2 事件机制总述（VFB5kongjie.htm、xxForm.htm）</h3>
+<ul>
+<li>属性可在 VFB 属性窗口里直接修改；事件是"主动或被动发生了某件事情，需要我们写代码解决"。</li>
+<li>双击控件或窗口就来到事件函数里，在导航区选择各种事件。</li>
+<li>Form 窗口基于 WinFBX 核心扩展库的 <strong>CWindow</strong> 类创建，因此 <code>Form1.CWindowPtr-&gt;xxx</code> 可直接用 CWindow 类所有操作；所有控件也由 CWindow 创建。</li>
+<li><strong>以 <code>WM_***</code> 开头的事件都是 WIN 系统消息名</strong>，凡是 WIN 操作系统、任何语言通用；事件后面有注释说明。</li>
+<li>其它名称的事件是 VisualFreeBasic 加的特殊事件（如 Shown、FormPaint）。</li>
+</ul>
+<h3 id="23">2.3 事件函数命名规则（从多处页面实例归纳）</h3>
+<ul>
+<li>窗口自身事件：<code>窗口名_事件名</code>，例如 <code>Sub Form2_Shown(...)</code>、<code>Sub Form2_WM_Create(...)</code>。</li>
+<li>控件事件：<code>窗口名_控件名_事件名</code>，例如 <code>Function Form1_ListView1_OwnerDraw(...)</code>、<code>Function FORM1_PICTURE1_WM_PAINT(...)</code>。</li>
+<li><code>WM_</code> 消息事件直接用 Windows 消息名作为事件名（WM_Create、WM_PAINT、WM_Command 等）。</li>
+<li>Custom 事件接收<strong>全部消息</strong>，参数为 <code>(hWndForm, wMsg, wParam, lParam)</code>。</li>
+</ul>
+<h3 id="24">2.4 关键事件详解</h3>
+<ul>
+<li><strong>Shown 事件</strong>（Form_Shown.htm）：</li>
+</ul>
+<pre><code class="language-freebasic">Shown(hWndForm As hWnd, UserData As Integer)  '窗口完全显示后
+</code></pre>
+<p>UserData 来自显示窗口最后一个参数（<code>Form1.Show 0,0,UserData</code>）。时间顺序：<code>WM_Create</code>（窗口刚创建、未显示）早于 Shown；更早的是"自定义消息事件里的 WM_Create 消息"（此时还未创建控件和初始赋值）。</p>
+<ul>
+<li><strong>FormPaint 事件</strong>（Form_FormPaint.htm）：</li>
+</ul>
+<pre><code class="language-freebasic">FormPaintStart(hWndForm As hWnd, gg As yGDI, nBackColor As Long) As LResult
+'重绘开始：刚画好背景色、还没画虚拟控件，用 gg 来画。返回非0将直接结束画画
+FormPaintEnd(hWndForm As hWnd, gg As yGDI, nBackColor As Long)
+'重绘最后：已经画好虚拟控件，用 gg 来画
+</code></pre>
+<p>想在窗口中画点什么就用这 2 个事件；所有虚拟控件也在这个流程中按底层到顶层顺序绘制；虚拟控件有绘画接口（如 <code>Label1.Drawing</code>），库文件里可修改控件类的绘画代码实现定制。</p>
+<ul>
+<li><strong>Custom 事件</strong>（Form_Custom.htm）：</li>
+</ul>
+<pre><code class="language-freebasic">Custom(hWndForm As hWnd, wMsg As UInteger, wParam As wParam, lParam As lParam) As LResult
+'自定义消息（全部消息），在其它事件后处理，返回非0，终止系统处理此消息
+</code></pre>
+<p>它是 VFB 内置事件的一切源头：内置事件先发生，再到自定义事件。可以返回 True"吃掉消息"。需要特殊事件就在这里处理。</p>
+<ul>
+<li><strong>OwnerDraw 自绘事件</strong>（OwnerDraw_Button.htm，Button/ComboBox/ListBox 通用模式）：
+  控件的自绘属性需设为允许，然后在事件里写代码：</li>
+</ul>
+<pre><code class="language-freebasic">_OwnerDraw(hWndForm As hWnd, hWndControl As hWnd, lpdis As DRAWITEMSTRUCT) As LResult
+'lpdis.hDC 画画DC；lpdis.rcItem 画画范围；lpdis.itemAction 绘图操作；
+'lpdis.itemState 视觉状态
+Dim gg As yGDI = yGDI(lpdis-&gt;hDC, 0, lpdis.rcItem.Left, lpdis.rcItem.top, _
+    lpdis.rcItem.Right - lpdis.rcItem.Left, lpdis.rcItem.bottom - lpdis.rcItem.top)
+'画时按坐标左上角为 0,0 算
+Dim As Long ww = AfxUnscaleX(rc.Right - rc.Left), hh = AfxUnscaleX(rc.bottom - rc.top)
+'用 AfxUnscaleX 获取 DPI 100% 时宽高，画图按 DPI 100% 画即可
+'判断绘制类型：if lpdis.itemAction And ODA_DRAWENTIRE Then   '需要绘制整个控件
+</code></pre>
+<ul>
+<li><strong>WM_MeasureItem 事件</strong>（WM_MeasureItem.htm）：</li>
+</ul>
+<pre><code class="language-freebasic">WM_MeasureItem(hWndForm As hWnd, lPmis As MEASUREITEMSTRUCT Ptr) As LResult
+</code></pre>
+<p>创建组合框/列表框/列表视图/菜单后，系统询问每项大小（像素）；控件设置【可变行高度】时每项询问 1 次，否则只问 1 次。修改 <code>lPmis-&gt;itemWidth</code>、<code>lPmis-&gt;itemHeight</code> 并返回 TRUE 才生效。</p>
+<ul>
+<li><strong>TreeView TVN_SelChangeD 事件</strong>（TVN_SelChangeD.htm）：</li>
+</ul>
+<pre><code class="language-freebasic">**_TVN_SelChangeD(hWndForm As hWnd, hWndControl As hWnd, pNMTV As NM_TREEVIEW)
+'pNMTV.action: =0 代码操作选择  =1 鼠标点击后选择  =2 按键盘后选择
+'pNMTV.itemNew.hItem 当前选中项目句柄；pNMTV.itemOld 上次选择；pNMTV.ptDrag 鼠标客户坐标
+</code></pre>
+<h3 id="25-listviewownerdrawhtm">2.5 完整自绘示例（ListViewOwnerDraw.htm 原文核心）</h3>
+<pre><code class="language-freebasic">Function Form1_ListView1_OwnerDraw(hWndForm As hWnd, hWndControl As hWnd, lpdis As DRAWITEMSTRUCT) As LResult
+'自绘控件（需要设计时选择自绘属性）
+    Select Case lpdis.itemAction
+    Case ODA_DRAWENTIRE, ODA_SELECT   '要绘画消息
+        Dim ki As Long = lpdis.itemID
+        Dim rc As Rect = lpdis.rcItem
+        If ki = -1 Then Return 0      '如果列表为空 =-1
+        Dim gg As yGDI = yGDI(lpdis.hDC, 0, rc.Left, rc.top, rc.Right - rc.Left + 1, rc.bottom - rc.top + 1)
+        Dim As Long w = AfxUnscaleX(rc.Right - rc.Left + 1), h = AfxUnscaleX(rc.bottom - rc.top + 1)
+        gg.Pen 0, 0
+        gg.Brush GetSysColor(COLOR_WINDOW)
+        gg.DrawFrame 0, 0, w, h
+        If (lpdis-&gt;itemState And ODS_SELECTED) = 0 Then
+            gg.SetColor GetSysColor(COLOR_WINDOWTEXT)      '未选中
+        Else
+            gg.Pen 1, GetSysColor(COLOR_HIGHLIGHT)         '选中状态
+            gg.Brush GetSysColor(COLOR_HIGHLIGHT)
+            gg.DrawFrame 0, 0, w, h - 1
+            gg.SetColor GetSysColor(COLOR_HIGHLIGHTTEXT)
+        End If
+        Dim duiqi As ULong, Lvi As Long, x As Long, sText As CWSTR
+        For Lvi = 0 To ListView1.ColumnCount - 1
+            sText = ListView1.GetItemText(ki, Lvi)
+            Select Case ListView1.ColumnAlignment(Lvi)
+            Case LVCFMT_CENTER : duiqi = DT_CENTER
+            Case LVCFMT_LEFT   : duiqi = DT_LEFT
+            Case LVCFMT_RIGHT  : duiqi = DT_RIGHT
+            End Select
+            Dim cw As Long = ListView1.ColumnWidth(Lvi)
+            gg.DrawTextS x + 2, 0, cw - 4, h, sText, duiqi Or DT_SINGLELINE Or DT_VCENTER Or DT_NOPREFIX
+            x += cw
+        Next
+        Function = True   '告诉系统，表示自己画了，不需要系统处理
+    End Select
+End Function
+</code></pre>
+<h3 id="26-ygdi-gdihtm">2.6 yGDI 绘图类与自绘防闪（gdi.htm）</h3>
+<ul>
+<li>FreeBasic 自带画图语句不支持特定窗口画图，须用 Windows GDI/GDI+；VFB 引入 yGDI 类简化操作，库文件里可查看全部源码并修改。</li>
+<li>GDI 四元素：笔（线条）、刷（填充）、字、图；颜色为 32 位数值：GDI 用 3 字节 <code>BGR(r,g,b)</code>（16进制 0BGR），GDI+ 用 4 字节含透明度 <code>RGBA(r,g,b,a)</code>（16进制 ARGB，A=0 全透明、255 不透明）。</li>
+<li>3 种使用方法：</li>
+</ul>
+<pre><code class="language-freebasic">'1，自绘事件里
+Function FORM1_PICTURE1_WM_PAINT(...)
+    Dim gg As yGDI = yGDI(窗口或控件句柄, 底色, True)
+    Function = True   '最后一行，必须的
+'2，直接画画：Dim gg As yGDI = 窗口或控件句柄
+'3，接管DC： Dim gg As yGDI = 某DC
+</code></pre>
+<ul>
+<li>特点：自带绘图缓冲（画完自动输出，不闪屏）；同时初始化 GDI 和 GDI+ 可混合使用；自动感知系统 DPI（按 100%DPI 数值写代码）；其它 API 直接用 <code>gg.m_Dc</code>（内存DC）。</li>
+<li><strong>自绘防闪技巧</strong>：在 <code>_CUSTOM</code> 事件里加：</li>
+</ul>
+<pre><code class="language-freebasic">Select Case wMsg
+Case WM_ERASEBKGND
+    Return True   '防止擦除背景，不加这个会闪的
+End Select
+</code></pre>
+<hr />
+<h2 id="_5">第三节：控件速查表</h2>
+<blockquote>
+<p>缺失页面的控件（原 CHM 链接损坏）标注"（页面缺失，以下据 Class_<em>.htm/相关页面）"。Class_</em> 页面原文为："暂时无附加说明，打控件名后打小数点就可以看成员和成员说明了。"——即成员说明内置于 IDE 代码提示中。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>控件名</th>
+<th>用途</th>
+<th>关键属性</th>
+<th>关键方法</th>
+<th>关键事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Form 窗口（xxForm.htm）</td>
+<td>主窗口/子窗口，基于 CWindow 创建</td>
+<td>Name、ClassStyle、ClassName、WinStyle、Style、Icon、Layout</td>
+<td><code>Show [父窗口,模态,用户数据]</code>、<code>Close</code>、<code>CWindowPtr-&gt;xxx</code>（CWindow 类操作）、<code>hWnd</code></td>
+<td>Shown、WM_Create、WM_消息系列、FormPaintStart/End、Custom、WM_ERASEBKGND 处理</td>
+</tr>
+<tr>
+<td>Button（xxButton.htm）</td>
+<td>按钮供用户单击输入</td>
+<td>自绘属性（允许自绘）</td>
+<td>控件名.成员（代码提示可见）</td>
+<td>Click、OwnerDraw(<code>_OwnerDraw</code>)</td>
+</tr>
+<tr>
+<td>Label 标签（xxLabel.htm）</td>
+<td>显示文本，虚拟控件（直接画在窗口上）</td>
+<td>位置大小按 100%DPI 数值（自动感知DPI）</td>
+<td>Drawing（绘画接口，可改控件类绘画代码）</td>
+<td>少量鼠标事件（虚拟控件特征）</td>
+</tr>
+<tr>
+<td>Shape 形状（xxShape.htm）</td>
+<td>显示形状图形，虚拟控件</td>
+<td>同上</td>
+<td>—</td>
+<td>少量鼠标事件</td>
+</tr>
+<tr>
+<td>Line 线条（Line_.htm）</td>
+<td>画线条，虚拟控件</td>
+<td>同上</td>
+<td>—</td>
+<td>少量鼠标事件</td>
+</tr>
+<tr>
+<td>Image 图像（Image_.htm）</td>
+<td>显示图像，虚拟控件；先在图像管理新增图像再引用</td>
+<td>图像来源（图像管理库）</td>
+<td>—</td>
+<td>少量鼠标事件</td>
+</tr>
+<tr>
+<td>Frame 框架（Frame_.htm）</td>
+<td>画框分组控件、美化界面，虚拟控件</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Picture 画板（Picture_.htm）</td>
+<td>"万能控件，可以创造出任意控件，是所有控件的底板"</td>
+<td>—</td>
+<td>配合 yGDI 绘画</td>
+<td>WM_PAINT（自绘事件里 <code>Function = True</code> 结尾）</td>
+</tr>
+<tr>
+<td>TextBox 文本（页面缺失，Class_TextBox.htm）</td>
+<td>文本输入</td>
+<td>—</td>
+<td>控件名打小数点看成员（IDE 代码提示）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CheckBox 多选（页面缺失）</td>
+<td>多选框</td>
+<td>—</td>
+<td>同上</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Option 单选（页面缺失，Class_OptionButton.htm）</td>
+<td>单选框</td>
+<td>—</td>
+<td>同上</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ComboBox 下拉列表框（ComboBox_.htm）</td>
+<td>下拉列表（页面正文空，仅存 OwnerDraw/WM_MeasureItem 子页）</td>
+<td>自绘、可变行高度</td>
+<td>OwnerDraw、WM_MeasureItem 事件</td>
+<td>自绘事件</td>
+</tr>
+<tr>
+<td>ListBox 列表框（ListBox_.htm）</td>
+<td>显示列表，"用途非常广泛"，可自绘制造丰富控件</td>
+<td>自绘、可变行高度</td>
+<td>—</td>
+<td>WM_MeasureItem、OwnerDraw</td>
+</tr>
+<tr>
+<td>ImageList 图像列表（ImageList_.htm）</td>
+<td>供 ListView/TreeView/TabControl 使用的图像集合</td>
+<td>图像属性（VFB 里直接加图像）</td>
+<td><code>GethImageList</code>、<code>GetIcon(索引)</code>、<code>Draw(Dc,索引,X,Y)</code>；绑定示例：<code>ListView1.ImageList(LVSIL_SMALL)=ImageList1.GethImageList</code>、<code>TreeView1.ImageNormal=ImageList1.GethImageList</code>；<code>ImageList1.AddItem 文字,附加,图像索引</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>ListView 列表视图（ListView_xx.htm）</td>
+<td>列表视图</td>
+<td>自绘、虚拟表（数据存数组自己画，加速）</td>
+<td>AddItem、GetItemText、ColumnCount、ColumnAlignment、ColumnWidth</td>
+<td>OwnerDraw 自绘（见第二节示例）</td>
+</tr>
+<tr>
+<td>TreeView 目录树视图（TreeView.htm）</td>
+<td>"二叉树列表控件"</td>
+<td>—</td>
+<td>GetRoot、GetChild、GetNextSiblin；遍历/保存恢复项目见 Traverseallitems.htm、Saverestoreallitems.htm</td>
+<td>TVN_SelChangeD</td>
+</tr>
+<tr>
+<td>Timer 定时器（页面缺失，Class_Timer.htm）</td>
+<td>功能控件，后台定时</td>
+<td>—</td>
+<td>同上（代码提示）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RichEdit 富文本（页面缺失，Class_RichEdit.htm）</td>
+<td>富文本编辑</td>
+<td>—</td>
+<td>同上；PopMenu 弹出菜单见 RichEdit_youjiecaid.htm</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TabControl 多标签（页面缺失，Class_TabControl.htm）</td>
+<td>多标签页</td>
+<td>—</td>
+<td>同上</td>
+<td>—</td>
+</tr>
+<tr>
+<td>UpDown/Slider/ProgressBar/DateTimePicker/MonthCalendar/IpControl（页面缺失，各 Class_*.htm）</td>
+<td>上下调节/滑块/进度条/日期时间/月日历/IP输入</td>
+<td>—</td>
+<td>同上</td>
+<td>—</td>
+</tr>
+<tr>
+<td>HScroll / VScroll（页面缺失，Class_HScroll/Class_VScroll.htm）</td>
+<td>左右/上下滚动条</td>
+<td>—</td>
+<td>同上</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Menu 菜单（Menu.htm）</td>
+<td>窗口菜单（顶层）与弹出菜单两种，操作方法和事件相同</td>
+<td>菜单项目名（常量，对应菜单命令ID）</td>
+<td><code>Check(菜单项目名)=True</code>、<code>Enabled(菜单项目名)=True</code>、<code>Text(菜单项目名)="文本"</code>、<code>GetItemhMenu</code>；弹出菜单 <code>PopupMenu1.PopupMenu</code>（仅弹出菜单控件可用代码弹出）；<code>AddMenu</code></td>
+<td>菜单点击（WM_Command）、自绘（menuzihui.htm）</td>
+</tr>
+<tr>
+<td>StatusBar 状态栏（页面缺失，Class_StatusBar.htm）</td>
+<td>状态栏</td>
+<td>—</td>
+<td>同上</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ToolBar 工具栏（页面缺失）</td>
+<td>工具栏</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>WebBrowser IE浏览器（WebBrowser_IE.htm）</td>
+<td>嵌入 IE 内核浏览器，"配合服务器，做全平台通用的软件"；无需带运行库（系统自带）</td>
+<td>—</td>
+<td><code>Navigate "网址"</code>、<code>WriteHtml(cws)</code>（直接赋值源码）、<code>WaitForPageLoad(超时秒)</code>、GoBack/GoHome/GoForward、GetBodyInnerHtml/GetElementValueById 等 Afx 系列</td>
+<td>WebBrowser 事件（DocumentComplete、BeforeNavigate2、NavigateComplete2、NewWindow2 等，见 WebBrowserEvents.htm）；帮助里事件参数是指针，实际已转换为普通变量</td>
+</tr>
+<tr>
+<td>Miniblink 谷歌浏览器（Miniblink.htm）</td>
+<td>谷歌内核浏览器控件，"基本功能已经控件化，特殊操作需要看API操作"（页面主体为 wke/js API 类型定义）</td>
+<td>wkeWindowType（POPUP/TRANSPARENT/CONTROL）、wkeProxyType 代理</td>
+<td>wke API（jsValue、jsData、wkePostBodyElements 等）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>WinInet 网络（WinInet_.htm）</td>
+<td>网络通信：打开网页、获取 HTML 源码、下载文件；目前只支持 Get 和 Post</td>
+<td>—</td>
+<td><code>HttpGet(URL,...)</code>（同步，返回原始数据，适合小文件，界面线程调用会假死）、<code>HttpPost</code>、<code>HttpGetThread</code>、<code>HttpPostThread</code>（线程方式）</td>
+<td>Headers、DownloadBegin/Complete、FileDownload、InternetStatus（dwContext 非 0 才有事件）</td>
+</tr>
+<tr>
+<td>SQLite3 数据库（SQLite_s.htm）</td>
+<td>"世界上部署最广的 SQL 数据库引擎"，比 ADO 快；<strong>内部全部 UTF8 编码，查询字符串需转换</strong>（CWSTRtoUTF8/StrToUtf8 与 UTF8toCWSTR/Utf8toStr）；命令与字段名不区分大小写，字符串值区分</td>
+<td>Mode（Sqlite_Mode.htm）</td>
+<td><code>Open(文件名[,密码])</code>（AES256 加密；密码错读取为空）、<code>Find(表,条件,rs()[,排序,页,每页行,字段])</code> 返回二维数组（rs(0,x) 为字段名）、<code>FindOne</code>（一行，一维数组）、<code>Insert/AddItem(表,"字段='值'")</code> 返回新ID、<code>Update</code>、<code>DeleteItem</code>、<code>Count</code>、<code>Exec</code>（执行SQL）、<code>CreateTable/AddField/CreateIndex</code>、<code>Transaction</code>、<code>SetKey</code>、<code>Vacuum</code>、<code>INIgetKey/INIsetKey</code>、<code>ErrMsg</code></td>
+<td>FindRs 回调（ExecCallBack_.htm）：每行每字段触发一次，pi 记录号、ci 字段号、nData 数据指针（UTF8 需 <code>Utf8toStr(*nData)</code> 转换）、返回 0 继续并复制到 rs()、返回 1 继续但自行处理、返回 2 退出</td>
+</tr>
+<tr>
+<td>WinHook 钩子（WinHook_.htm）</td>
+<td>Windows 系统钩子控件：拖控件、选择事件即启用；关闭包含钩子控件的窗口后钩子自动卸载</td>
+<td>—</td>
+<td><code>WinHook1.sHook(钩子类型)</code>（WH_KEYBOARD/WH_MOUSE/WH_CBT/WH_SHELL 等14种）；重启：<code>WinHook1.sHook(类型)=SetWindowsHookEx(类型,@事件函数名,null,全局或本软件)</code>——本软件用 <code>GetCurrentThreadId</code>，全系统用 0</td>
+<td>选择的事件即钩子回调</td>
+</tr>
+<tr>
+<td>Custom 自定义（页面缺失 $$unsavedpage24）</td>
+<td>自定义功能控件</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TrayIco 托盘图标（页面缺失 $$unsavedpage25）</td>
+<td>托盘图标</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>yGDI 绘图类（gdi.htm，严格说是类库）</td>
+<td>封装 GDI/GDI+ 绘画</td>
+<td>m_Dc（内存DC，供其它API）</td>
+<td>Pen/Brush/DrawLine/DrawFrame/DrawEllipse/DrawString/DrawText/DrawCopyImg/LoadImg 等系列；GDI+ 系列为 Gp* 前缀函数</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="windowstyleshtmextendedwindowstyleshtm">窗口样式要点（WindowStyles.htm、ExtendedWindowStyles.htm）</h3>
+<ul>
+<li>窗口样式是内核设置的一部分，新手可无需理会；窗口创建完成后除非另有说明不能修改。</li>
+<li>常用 WS_* 常量（WS_BORDER、WS_CAPTION、WS_CHILD、WS_POPUP、WS_SIZEBOX/THICKFRAME、WS_SYSMENU、WS_MINIMIZEBOX/MAXIMIZEBOX、WS_HSCROLL、WS_TABSTOP、WS_OVERLAPPEDWINDOW 组合等）与扩展样式 EX_* 在两个页面中为标准 Windows 值表，此处不展开。</li>
+</ul>
+<h3 id="layout-layouthtm">Layout 控件布局锚定（Layout.htm）</h3>
+<ul>
+<li>值含义：0 不锚定、1 调整宽度、2 跟随右边、3 跟随水平中、4 调整高度、5 宽度和高度、6 右边和高度、7 跟随底部、8 底部和宽度、9 右边和底部、10 水平中底部、11 垂直中间、12 垂直中右部、13 跟随中心。常量形如 <code>AFX_ANCHOR_WIDTH=1</code>、<code>AFX_ANCHOR_BOTTOM_RIGHT=9</code>、<code>AFX_ANCHOR_CENTER=13</code>。</li>
+</ul>
+<hr />
+<h2 id="api">第四节：常用扩展函数与 API 要点</h2>
+<h3 id="41-winafxhtm">4.1 扩展库函数（winafx.htm，"窗口与进程"分类摘录）</h3>
+<p>VFB 的 Afx 扩展函数库按类别组织（该页面为"窗口与进程"类），常用函数（原文注释摘录）：</p>
+<ul>
+<li>窗口样式/句柄类：<code>AfxAddWindowExStyle</code>（添加新扩展样式）、<code>AfxAddWindowStyle</code>、<code>AfxGetWindowStyle</code>、<code>AfxGetWindowExStyle</code>、<code>AfxGetFormHandle</code>（由任意控件句柄找顶级/MDI子窗口句柄）、<code>AfxGetControlHandle</code>（控件ID取句柄）、<code>AfxGetWindowClassName</code>、<code>AfxGetTopLevelParent</code>、<code>AfxGetTopLevelWindow</code>。</li>
+<li>尺寸位置类：<code>AfxGetWindowRect</code>、<code>AfxGetWindowClientHeight/Width</code>、<code>AfxGetWindowWidth/Height</code>、<code>AfxGetWindowLocation</code>、<code>AfxGetWorkAreaWidth/Height/Rect</code>、<code>AfxCenterWindow</code>（窗口居中/设定父）、<code>AfxHiMetricToPixelsX/Y</code>。</li>
+<li>DPI 类：<code>AfxIsDPIResolutionAtLeast</code>、<code>AfxIsProcessDPIAware</code>、<code>AfxLogPixelsX/Y</code>（每逻辑英寸像素数）。</li>
+<li>消息/前台类：<code>AfxMsg</code>（应用程序模式消息框，显示反馈和错误）、<code>AfxDoEvents</code>（进程等待 Windows 消息）、<code>AfxForceSetForegroundWindow</code>、<code>AfxForceVisibleDisplay</code>。</li>
+<li>字体类：<code>AfxModifyFontFaceName</code>、<code>AfxModifyFontHeight</code>、<code>AfxModifyFontSettings</code>。</li>
+<li>进程类：<code>AfxGetPathFromProcessId</code>、<code>AfxGetPathFromWindowHandle</code>、<code>AfxGethWndFromPID</code>。</li>
+<li>对话框类：<code>AfxChooseColorDialog</code>（颜色选择对话框）。</li>
+</ul>
+<p>（另见 GuoJiHua.htm 的文件/目录/剪贴板/对话框类：AfxFileExists、AfxKill、AfxMkDir、AfxFileCopy、AfxMoveFile、AfxName、AfxFolderExists、AfxFileDateTime、AfxFileLen、AfxCommand、AfxCurDir、AfxChDir、AfxGetClipboardText、AfxSetClipboardText、FF_OpenFileDialog、FF_SaveFileDialog、OpenFileExe、GetFileStr、SaveFileStr、DirW、GetDIR 等。）</p>
+<h3 id="42-apicanyongapihtmform-api">4.2 常用 API（canyongAPI.htm，Form 窗口 → 常用API）</h3>
+<p>页面开头给出最常用 API：</p>
+<pre><code class="language-freebasic">GetParent          '获取父窗口
+SetParent          '指定窗口新父窗口
+FindWindowEx(t,0,&quot;类名&quot;,&quot;窗口名&quot;)   '查找窗口
+GetCurrentProcessId '获取自己进程ID
+GetCurrentThreadId  '获取当前线程ID
+GetCurrentThread    '获取当前线程句柄
+SetProp             '为窗口增加一个数据
+GetProp             '读取窗口增加的一个数据
+RemoveProp          '用完后，消除窗口数据
+UpdateWindow        '更新窗口
+InvalidateRect(sHWnd, Null, 1)  '刷新显示
+</code></pre>
+<p>随后为 MSDN 窗口 API 清单（AdjustWindowRect、AnimateWindow、BringWindowToTop、CreateWindowEx、DestroyWindow、EnumChildWindows/EnumWindows、GetClientRect、GetForegroundWindow、GetWindowRect、GetWindowText、IsWindow、IsWindowVisible、IsZoomed、MoveWindow、SetForegroundWindow、SetLayeredWindowAttributes、SetWindowPos、SetWindowText、ShowWindow 等）。</p>
+<h3 id="43-api-winapihonghtm">4.3 窗口 API 宏（winAPIhong.htm）</h3>
+<ul>
+<li><code>GET_X_LPARAM / GET_Y_LPARAM</code>：从 LPARAM 检索带符号 x/y 坐标。</li>
+<li><code>HIWORD / LOWORD / HIBYTE / LOBYTE</code>：取高低字/字节。</li>
+<li><code>MAKELONG / MAKEWPARAM / MAKELPARAM / MAKELRESULT / MAKEWORD</code>：拼接消息参数值。</li>
+</ul>
+<h3 id="44-freebasic">4.4 外部库（FreeBASIC 索引页）</h3>
+<ul>
+<li><strong>OpenGL</strong>（ExtLibOpenGL.html）：跨平台 3D 图形库；Windows 上客户端 API 在 opengl32.dll 中；FreeBASIC 内置图形库也有 OpenGL 模式（<code>Fb.Gfx_Opengl</code>）；标题 <code>GL/gl.bi</code>。</li>
+<li><strong>MySQL</strong>（ExtLibmysql.html）：数据库引擎，头文件 <code>mysql/mysql.bi</code>。</li>
+</ul>
+<hr />
+<h2 id="_6">第五节：其他值得注意的知识点</h2>
+<ol>
+<li><strong>调试输出</strong>（suxits.htm、tiaosi.htm）：<code>Print</code> 输出到控制台（需工程属性勾选控制台窗口）；<code>PrintA()</code> 输出到 VFB 底部调试日志显示区（推荐）；<code>PrintB</code>/<code>PrintJ</code> 处理索引/指针数据。</li>
+<li><strong>崩溃定位技巧</strong>（gongchenshuxi.htm、bianyifansi.htm）：勾选"嵌入用户函数和过程的编号"或用"插入行号 EXE"编译，软件崩溃后用 OD、CE 打开汇编查看函数头部编号对照对应表即可定位函数。</li>
+<li><strong>WinHook 钩子注意事项</strong>（WinHook_.htm）：未选的事件不启动钩子；关闭包含钩子控件的窗口后钩子自动卸载；中途卸载用 <code>UnhookWindowsHookEx WinHook1.sHook(钩子类型)</code>；本软件钩子须传 <code>GetCurrentThreadId</code>，全系统钩子传 0。</li>
+<li><strong>GDI 自绘防闪烁</strong>（gdi.htm）：在 <code>_CUSTOM</code> 事件中对 <code>WM_ERASEBKGND</code> 返回 True 阻止擦除背景。</li>
+<li><strong>TreeView 遍历</strong>（Traverseallitems.htm）：提供递归法（<code>GetAllTreeView(TreeView1.GetRoot)</code>，经 GetChild/GetNextSiblin 递归）和单过程法（用目录层次表 Ltv() 数组回溯）两种完整代码。</li>
+<li><strong>SQLite 编码陷阱</strong>（SQLite_s.htm、SQLite3Find.htm、ExecCallBack_.htm）：SQLite3 内部全部 UTF8，查询结果必须 <code>Utf8toStr</code>/<code>UTF8toCWSTR</code> 转换；数字字段已转为 10 进制文本（<code>val(*nData)</code> 取值）；Find 与 FindOne 不要共用同一个 rs() 变量（二维/一维维数不同，出错不报错，很难发现）。</li>
+<li><strong>WebBrowser 显示网页的三种方法</strong>（WebBrowser_IE.htm）：直接网址 Navigate；网页源码存临时文件再导航（配合 <code>WaitForPageLoad</code>）；<code>WriteHtml</code> 直接赋值源码。注意事件参数在帮助中是指针而实际已转换为普通变量。</li>
+<li><strong>复用窗口操作必读</strong>（cuanjixianscuanko.htm、basicOperation.htm）：多开窗口后操作任何控件前必须先 <code>xx.hWndForm = hWndForm</code>，否则操作的是哪个实例不确定。</li>
+<li><strong>CHM 中未找到的内容</strong>：Scintilla 控件、VEH（向量化异常处理）在此 CHM 中没有独立章节/页面（hhc 全文检索无结果）；如需这些主题应参考 WinFBX/FreeBASIC 其他资料。SQLite3 控件的"Custom 自定义"页与 TrayIco 托盘图标页链接的 <code>$$unsavedpage*.htm</code> 文件在提取结果中缺失。</li>
+<li><strong>仿真 VB6 类</strong>（fanVBkongjhtm.htm 系列，VFB4教程章节）：提供 Class_Form、Class_Picture、Class_Menu、Class_Label、Class_CommandButton、Class_TextBox、Class_ComboBox、Class_ListBox、Class_Timer、Class_TabControl、Class_RichEdit、Class_ListView、Class_TreeView、Class_StatusBar、sqlite3 类等仿 VB6 对象，便于 VB6 用户过渡；页面说明"打 ME. 就是表示当前窗口"，成员详情靠 IDE 代码提示。</li>
+</ol>
+<hr />
+<h1 id="freebasic-fb-manual-1101">FreeBasic 语言语法要点（提炼自 FB-manual-1.10.1）</h1>
+<blockquote>
+<p>依据 FreeBASIC 1.10.1 官方语法手册（HTML 版）提炼。除特别说明外，语法以默认方言 <code>-lang fb</code> 为准；
+涉及 <code>-lang qb</code> / <code>-lang fblite</code> 的差异以"注"标出。代码示例为仿手册风格自写，均按 <code>-lang fb</code> 语法编写。</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 数据类型</h2>
+<h3 id="11">1.1 整数类型</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>宽度</th>
+<th>范围</th>
+<th>字面量后缀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Byte / UByte</td>
+<td>8 位</td>
+<td>-128~127 / 0~255</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Short / UShort</td>
+<td>16 位</td>
+<td>-32768~32767 / 0~65535</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Long / ULong</td>
+<td>32 位</td>
+<td>-2147483648~2147483647 / 0~4294967295</td>
+<td><code>&amp;</code> <code>l</code> / <code>ul</code></td>
+</tr>
+<tr>
+<td><strong>Integer / UInteger</strong></td>
+<td><strong>32 或 64 位</strong>（随平台，等于 SizeOf(Any Ptr)）</td>
+<td>32 位同 Long；64 位同 LongInt</td>
+<td><code>%</code> / <code>u</code></td>
+</tr>
+<tr>
+<td>LongInt / ULongInt</td>
+<td>64 位</td>
+<td>-9223372036854775808~9223372036854775807 / 0~18446744073709551615</td>
+<td><code>ll</code> / <code>ull</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Integer 在 32 位平台为 32 位，在 64 位平台为 64 位</strong>；<code>-lang qb</code> 方言下 Integer 恒为 16 位。</li>
+<li>可显式指定位宽：<code>Integer&lt;8|16|32|64&gt;</code>，分别映射为 Byte/Short/Long/LongInt（UInteger 同理）。</li>
+<li>整数字面量默认类型为 Integer；十六进制 <code>&amp;H</code>、八进制 <code>&amp;O</code>、二进制 <code>&amp;B</code>。</li>
+</ul>
+<h3 id="12">1.2 浮点类型</h3>
+<ul>
+<li><code>Single</code>：32 位，约 6~7 位有效数字，范围约 ±1.401298E-45 ~ ±3.402823E+38。</li>
+<li><code>Double</code>：64 位，约 15 位有效数字，范围约 ±4.940656458412465E-324 ~ ±1.797693134862316E+308。</li>
+<li>带小数点的字面量默认为 Double；后缀 <code>!</code>/<code>f</code> 为 Single，<code>#</code>/<code>d</code> 为 Double。</li>
+</ul>
+<h3 id="13-boolean">1.3 Boolean</h3>
+<ul>
+<li>存放 True/False；内部是"1 bit 整数（存于一个 Byte）"，默认值 False。</li>
+<li>整数隐式转 Boolean：0 为 False，非 0 均为 True（非 ±1 时有警告）；Boolean 转整数：False→0，True→<strong>-1</strong>。</li>
+<li><code>Not</code> 是按位取反：<code>Not 0 = -1</code>（与 C 的 <code>!</code> 不同）。</li>
+</ul>
+<h3 id="14">1.4 字符串类型</h3>
+<ul>
+<li><code>String</code>：变长字符串（0~2GB），带隐藏描述符（指针+长度+分配量）；<code>VarPtr</code> 返回描述符地址，<code>StrPtr</code> 返回数据地址。</li>
+<li><code>String * N</code>：定长字符串；<strong>实际占 N+1 字节</strong>（末尾多一个兼容 C 的 NULL），未用部分填 0；写文件/UDT 布局时注意与 QB 不兼容。</li>
+<li><code>ZString</code>：C 风格以 NUL 结尾的字符串，无描述符；<code>Len</code> 返回内容长度，<code>SizeOf</code> 返回分配大小（定长时）。</li>
+<li><code>WString</code>：宽字符 NUL 结尾字符串；Windows 下 UCS-2（每字符 2 字节），Linux 下 UCS-4（4 字节），DOS 不支持 Unicode。</li>
+<li>源文件可为带 BOM 的 UTF-8/UTF-16/UTF-32，推荐无 BOM 的 ASCII/UTF-8。</li>
+</ul>
+<h3 id="15">1.5 指针与修饰符</h3>
+<ul>
+<li><code>T Ptr</code>（或 <code>T Pointer</code>）声明指针；<code>Const</code> 限定只读；<code>Unsigned</code> 指定无符号别名。</li>
+<li><code>Object</code>：内建基类，提供 RTTI（vtable 指针），支持 <code>Is</code> 运算符与 Virtual/Abstract 方法。</li>
+<li><code>SizeOf(x)</code> 返回类型/变量字节数（对定长串返回分配大小，对变长串返回描述符大小；对数组返回单元素大小）；<code>Len(x)</code> 返回字符串内容长度或数值类型宽度。</li>
+</ul>
+<pre><code class="language-basic">Dim i As Integer          '' 32 或 64 位
+Dim d As Double
+Dim b As Boolean = True
+Dim s As String = &quot;hi&quot;
+Dim z As ZString * 16     '' 定长 NUL 结尾
+Dim p As Integer Ptr = @i
+Print SizeOf(i), Len(s), *p
+</code></pre>
+<hr />
+<h2 id="2">2. 变量、常量、作用域</h2>
+<h3 id="21-dim">2.1 Dim 声明</h3>
+<pre><code class="language-basic">Dim [Shared] name As DataType [= expr | = Any]
+Dim As DataType name1, name2          '' 同类型批量声明
+Dim arr(0 To 9) As Integer            '' 定长数组（常量界）
+Dim arr(1 To 2, 1 To 5) As Integer =&gt; {{1,2,3,4,5},{1,2,3,4,5}}  '' 带初始化
+Dim dyn() As Integer                  '' 变长（动态）数组
+Dim u As MyType = (1, 2)              '' UDT 初始化（括号列表）
+</code></pre>
+<ul>
+<li>变量声明后才能使用（<code>-lang fb</code>）；<code>qb/fblite</code> 方言允许隐式声明，默认类型可由 <code>DefInt</code>/<code>DefSng</code> 等按首字母指定。</li>
+<li>初始化器 <code>= Any</code> 表示不初始化（内容为随机值），可省去默认清零开销。</li>
+<li>所有变量（含数组、UDT）默认自动初始化为 0/False/空串。</li>
+<li>模块级/定长/全局变量的初始化值必须是常量表达式。</li>
+<li><code>qb/fblite</code> 方言支持类型后缀 <code>$ % # ! &amp;</code>；<code>-lang fb</code> 禁止后缀。</li>
+</ul>
+<h3 id="22-var-const-enum">2.2 Var / Const / Enum</h3>
+<ul>
+<li><code>Var name = expr</code>：类型由初始化表达式推断（仅 <code>-lang fb</code>）；<code>Var ByRef r = v</code> 声明引用。</li>
+<li><code>Const name [As DataType] = value</code>：常量，类型可推断；常量字符串实为 <code>ZString</code>；不可指定 <code>String * n</code>。</li>
+<li><code>Enum ... End Enum</code>：枚举，首个成员默认 0，后续 +1；用 <code>typename.member</code> 访问；<code>Explicit</code> 强制限定名访问；枚举实例大小为 Integer。</li>
+</ul>
+<pre><code class="language-basic">Var n = 123            '' Integer
+Var s = &quot;abc&quot;          '' String
+Var p = @n             '' Integer Ptr
+Const PI As Double = 3.14159265358979
+Enum Color : Red = 1 : Green : Blue : End Enum
+Dim c As Color = Color.Green
+</code></pre>
+<h3 id="23_1">2.3 作用域</h3>
+<ul>
+<li>四类作用域：<strong>Local</strong>（默认，块/过程内）、<strong>Shared</strong>（<code>Dim Shared</code>，模块级变量对过程可见）、<strong>Common</strong>（跨模块共享，需各模块同名声明）、<strong>Common Shared</strong>。</li>
+<li><code>Static x As Integer</code>：静态变量，程序启动即分配、只初始化一次（仅限常量初值），在多次/递归调用间保留值；用于过程定义级则全部局部变量静态。</li>
+<li><code>Scope ... End Scope</code>：显式作用域块（<code>-lang fb</code>），块内可重新 Dim 遮蔽外层同名变量。</li>
+<li>在块内访问被遮蔽的全局符号：加一或两个点前缀 <code>.Sym</code> / <code>..Sym</code>（With 块内只能用 <code>..Sym</code>）。</li>
+<li><code>Dim ByRef r As T = v</code>：命名引用（别名），创建时必须绑定变量；<code>@r = @v2</code> 可重绑；不支持引用数组和 UDT 非静态引用字段。</li>
+</ul>
+<pre><code class="language-basic">Dim Shared g As Integer = 10      '' 过程内可见
+Sub f()
+    Static cnt As Integer = 0     '' 跨调用保留
+    cnt += 1 : Print g, cnt
+End Sub
+</code></pre>
+<hr />
+<h2 id="3">3. 运算符</h2>
+<h3 id="31">3.1 算术</h3>
+<table>
+<thead>
+<tr>
+<th>运算</th>
+<th>符号</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加/减/乘</td>
+<td><code>+</code> <code>-</code> <code>*</code></td>
+<td>数值相加；字符串 <code>+</code> 亦可拼接（建议用 <code>&amp;</code>）</td>
+</tr>
+<tr>
+<td>除</td>
+<td><code>/</code></td>
+<td>浮点除；除 0 得 Inf（不崩溃）</td>
+</tr>
+<tr>
+<td>整除</td>
+<td><code>\</code></td>
+<td><strong>先把操作数四舍五入为整数</strong>再整除；除 0 运行时错误</td>
+</tr>
+<tr>
+<td>取模</td>
+<td><code>Mod</code></td>
+<td>余数；浮点操作数先四舍五入为整数</td>
+</tr>
+<tr>
+<td>乘方</td>
+<td><code>^</code></td>
+<td>仅 Double 运算（其他类型先转 Double），结果有微小误差</td>
+</tr>
+<tr>
+<td>取负</td>
+<td><code>-</code></td>
+<td>一元</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32">3.2 位运算与逻辑</h3>
+<ul>
+<li>按位：<code>And</code> <code>Or</code> <code>Xor</code> <code>Eqv</code>(同或) <code>Imp</code>(蕴含) <code>Not</code>(取反) <code>Shl</code> <code>Shr</code>；操作数先转 Integer，无短路。</li>
+<li>短路逻辑：<code>AndAlso</code>（左为假则不评估右）、<code>OrElse</code>（左为真则不评估右）；结果为 0/-1（双方均为 Boolean 时返回 Boolean）；<strong>不能重载</strong>。</li>
+<li>比较：<code>= &lt;&gt; &lt; &lt;= &gt;= &gt;</code>；<code>Is</code> 用于 RTTI 类型检查（对象是否兼容某类型）。</li>
+<li>字符串拼接：<code>&amp;</code>（推荐，自动转换数值）、<code>&amp;=</code>；字符串按字典序比较。</li>
+<li>复合赋值：<code>+= -= *= /= \= ^= Mod= &amp;=</code> <code>Shl= Shr= And= Or= Xor= Eqv= Imp=</code>。</li>
+</ul>
+<h3 id="33-opprecedence">3.3 优先级（高→低，摘自手册 OpPrecedence）</h3>
+<pre><code>Cast/ProcPtr/StrPtr/VarPtr &gt; []索引 &gt; ()调用 &gt; . 成员 &gt; -&gt; 指针成员
+&gt; @ / * / New / Delete（右结合） &gt; ^ &gt; -(负) &gt; * / \ Mod &gt; Shl Shr &gt; + -
+&gt; &amp; 拼接 &gt; Is &gt; = &lt;&gt; &lt; &lt;= &gt;= &gt; &gt; Not &gt; And &gt; Or &gt; Eqv &gt; Imp &gt; Xor
+&gt; AndAlso &gt; OrElse &gt; 赋值类（最后）
+</code></pre>
+<p>易错示例（手册原文）：<code>-2 ^ 2 = -4</code>（先乘方后取负）；<code>n And 1 &lt;&gt; 0</code> 等价 <code>n And (1&lt;&gt;0)</code>。</p>
+<pre><code class="language-basic">If y &lt;&gt; 0 AndAlso x \ y = 1 Then Print &quot;ok&quot;   '' 短路保护除零
+Print 47 Mod 7        '' 5
+Print 7 \ 2.6         '' 2（2.6→3，7\3）
+Print Not 0           '' -1
+</code></pre>
+<hr />
+<h2 id="4">4. 流程控制</h2>
+<h3 id="41-if-select-case">4.1 If / Select Case</h3>
+<pre><code class="language-basic">If cond Then stmt [Else stmt]           '' 单行
+If cond Then
+    ...
+ElseIf cond2 Then
+    ...
+Else
+    ...
+End If                                  '' EndIf 亦可
+
+Select Case expr
+Case 1, 3, 5 To 9        '' 值列表 / 范围
+    ...
+Case Is &gt; 100            '' Is 关系
+    ...
+Case Else
+    ...
+End Select
+</code></pre>
+<ul>
+<li><code>Select Case As Const int_expr</code>：仅整数常量/枚举，生成跳转表更快（范围跨度 ≤ 8191）；不支持 <code>Is</code>。</li>
+<li>Select Case 无 fall-through（等价每个 case 自带 break）；<code>Exit Select</code> 可提前跳出；Select 与首个 Case 之间不能有语句。</li>
+</ul>
+<h3 id="42">4.2 循环</h3>
+<pre><code class="language-basic">While cond : ... : Wend                 '' While...Wend
+
+Do While|Until cond : ... : Loop        '' 先判断
+Do : ... : Loop While|Until cond        '' 后判断（至少执行一次）
+Do : ... : Loop                         '' 无限循环，需 Exit Do
+
+For i As Integer = 1 To 10 Step 2 : ... : Next
+For i = 10 To 1 Step -1 : ... : Next i
+</code></pre>
+<ul>
+<li><code>For</code> 的 endvalue 与 stepvalue 在进入循环时<strong>一次性求值并保存</strong>，循环内修改原变量无效。</li>
+<li>循环变量只能是标量（不能是数组元素/UDT 成员/ByRef 参数）；<code>For i As T = ...</code> 使 i 作用域限于循环。</li>
+<li><strong>对无符号类型计数到其最大值会死循环</strong>（如 UByte 到 255 时 255+1 溢出回绕，永远无法超过终止值）。</li>
+<li><code>Exit For|Do|While|Select</code> / <code>Continue For|Do|While</code>；嵌套时可用 <code>Exit For, For</code> / <code>Continue For, For</code> 跳出/继续外层同类型块。</li>
+</ul>
+<h3 id="43-goto-gosub-end">4.3 Goto / Gosub / End</h3>
+<ul>
+<li><code>Goto label</code>：标签 <code>name:</code>；跨作用域跳转销毁局部变量（调用析构）；跳过变量定义会被编译器报错/警告。</li>
+<li><code>Gosub label</code> + <code>Return</code>：仅 <code>-lang qb</code>/<code>fblite</code>（后者需 Option Gosub）；在 <code>-lang fb</code> 中 <code>Return</code> 一律是"过程返回"。</li>
+<li><code>End [code]</code> 结束程序并返回码（不展开栈，仅全局对象析构）；<code>Stop</code> 暂停（当前实现等同 System）。</li>
+<li><code>With obj ... End With</code>：块内用 <code>.field</code> 直接访问成员；可作用于对象、解引用指针、临时实例；可嵌套（内层优先）。</li>
+</ul>
+<hr />
+<h2 id="5">5. 过程</h2>
+<h3 id="51-sub-function">5.1 Sub / Function</h3>
+<pre><code class="language-basic">[Public|Private] Sub name [cdecl|stdcall|pascal] [Overload] [Alias &quot;ext&quot;] _
+        ( [ByRef|ByVal] p As T [= default] [, ...] ) [Static] [Export]
+    ...                    '' 无返回值
+End Sub
+
+[Public|Private] Function name (...) [ByRef] As T [Static] [Export]
+    Return value           '' 立即返回
+    Function = value       '' 赋值式返回（不退出）
+    name = value           '' 同上（QB 风格）
+End Function
+</code></pre>
+<ul>
+<li>参数默认传递方式（<code>-lang fb</code>）：数值/指针等内建类型 <strong>ByVal</strong>；String、UDT、ZString/WString <strong>ByRef</strong>；<strong>数组恒为 ByRef</strong>且禁止写 ByRef/ByVal。</li>
+<li><code>-lang qb/fblite</code>：默认 ByRef。</li>
+<li>数组参数写法 <code>Sub f(a() As Integer)</code>，调用时也要带括号 <code>f(arr())</code>。</li>
+<li>可选参数：给参数赋默认值即成为可选（<code>= default</code>）；默认值必须是常量表达式。</li>
+<li>前向声明用 <code>Declare Sub|Function name(...)</code>（参数名可省略），通常放 .bi 头文件；Type 内成员必须先 Declare 再在类型外定义 <code>Sub T.name(...)</code>。</li>
+<li>过程指针类型：<code>Sub(params)</code>、<code>Function(params) As T</code>；取址用 <code>@proc</code> 或 <code>ProcPtr(proc)</code>；调用必须带括号（无参也写 <code>()</code>）。</li>
+</ul>
+<h3 id="52">5.2 返回值</h3>
+<ul>
+<li><code>Return expr</code> 与 <code>Function = expr</code> / <code>name = expr</code> 三种方式；混合使用在返回带构造函数对象时受限。</li>
+<li>返回值必须始终被定义，否则行为未定义。</li>
+<li><code>Function f() ByRef As T</code>：按引用返回（不拷贝）；不得返回局部变量；赋值号左侧单参函数需加括号 <code>(f(x)) = v</code> 或改用 <code>=&gt;</code>。</li>
+</ul>
+<h3 id="53">5.3 重载与变参</h3>
+<ul>
+<li><code>Declare Function f Overload(...)</code>：启用重载；后续同名声明可省 Overload；仅返回类型不同不能重载；变参过程不可重载；成员过程天然可重载。调用按参数类型匹配评分，歧义则报错。</li>
+<li>变参：<code>Function f cdecl (ByVal n As Integer, ...) As T</code>——最后参数为 <code>...</code>，至少一个固定参数，<strong>必须 cdecl</strong>；只能传数值和指针（Byte/Short 提升为 Integer，Single 提升为 Double，字符串传为 ZString Ptr）。函数体内用 <code>Cva_List</code>/<code>Cva_Start</code>/<code>Cva_Arg</code>/<code>Cva_End</code>（推荐）或旧 <code>va_first/va_arg/va_next</code> 取参。</li>
+</ul>
+<pre><code class="language-basic">Function Sum Overload (a As Integer, b As Integer) As Integer
+    Return a + b
+End Function
+Function Sum Overload (a As Double, b As Double) As Double
+    Return a + b
+End Function
+Print Sum(1, 2), Sum(1.5, 2.5)
+
+Sub show(ByVal n As Integer, Optional ByVal tag As String = &quot;-&quot;) 
+    Print n, tag
+End Sub
+show(5)        '' tag 默认 &quot;-&quot;
+</code></pre>
+<h3 id="54">5.4 递归与调用约定</h3>
+<ul>
+<li>过程可直接/间接调用自身（递归）；注意栈深度（栈溢出）与按引用传参时在体内使用局部副本。</li>
+<li>调用约定：<code>cdecl</code>（C 风格，调用方清栈，支持变参；Linux/DOS 默认）、<code>stdcall</code>（被调方清栈，Windows 默认，名称会被加 <code>@N</code> 装饰）、<code>pascal</code>。<code>Extern "C" / "Windows" / "C++" / "Windows-MS"</code> 块提供默认约定与名字修饰。</li>
+<li><code>Public</code>/<code>Private</code> 修饰过程定义决定模块外链接性（默认 Public）；<code>Static</code> 修饰过程定义使所有局部变量静态。</li>
+</ul>
+<hr />
+<h2 id="6-udt">6. 用户自定义类型（UDT）</h2>
+<h3 id="61-type-union">6.1 Type / Union</h3>
+<pre><code class="language-basic">Type Point
+    x As Integer
+    y As Integer = 0        '' 字段可带初始化（-lang fb）
+    Declare Sub show()
+End Type
+Sub Point.show()
+    Print x, y              '' 直接访问成员，或 This.x
+End Sub
+
+Union U
+    i As UInteger           '' 所有成员共享同一内存
+    b(0 To 3) As UByte
+End Union
+</code></pre>
+<ul>
+<li><code>Type</code> 字段按声明顺序连续布局，遵循平台对齐规则（Windows 默认 8 字节对齐，Linux/DOS 4 字节）；<code>Type name Field = 1</code> 可压缩为 1 字节对齐（只能减小对齐），常用于文件/二进制格式。</li>
+<li><strong>位域</strong>：<code>field : bits As IntegerType</code>，仅限整数类型，无地址，相邻位域打包；例 <code>d0 : 3 As UByte</code>。</li>
+<li><code>Union</code> 成员共享内存，大小为最大成员；不能含变长字符串/数组、不能含有构造/析构的字段；成员全为 Public。</li>
+<li>Type/Union 可嵌套命名或匿名 Type/Union、Enum、Type 别名（fbc 1.10 起）。</li>
+<li>Type 内可含变长数组/字符串字段（存描述符而非数据），声明时必须用 <code>Dim a(Any)</code> 形式。</li>
+<li>定长串字段 <code>String * N</code> 多占 1 字节 NULL，做文件 I/O 时建议改用 <code>UByte</code> 数组。</li>
+</ul>
+<h3 id="62">6.2 继承与多态</h3>
+<pre><code class="language-basic">Type Animal Extends Object          '' Extends Object 启用 RTTI/虚函数
+    Declare Virtual Sub speak()     '' 虚方法（须有实现）
+    Declare Abstract Function name() As String  '' 抽象：无函数体，必须被覆盖
+    Declare Virtual Destructor ()   '' 虚析构（通过基类指针 Delete 时必需）
+End Type
+Type Dog Extends Animal
+    Declare Sub speak() Override    '' Override 供编译器校验
+    Declare Function name() As String Override
+End Type
+</code></pre>
+<ul>
+<li><code>Extends base</code>：单继承；基类位于派生类布局开头；同名成员遮蔽基类成员，用 <code>Base.member</code> 显式访问基类成员，构造器顶部 <code>Base(args)</code> 调用基类构造。</li>
+<li><strong>Virtual 仅能在 Extends Object 的类型中声明</strong>（需要隐藏 vptr 字段）；虚方法属性不被派生类继承（继续可覆盖需再声明 Virtual）。</li>
+<li>构造器不能是 Virtual/Abstract；Abstract 是"纯虚"（无函数体）；只有实现了全部抽象方法的类型才能创建实例。</li>
+<li><code>Operator Is</code>：<code>If *p Is Dog Then ...</code> 运行时类型检查；向下转型用 <code>Cast(Dog Ptr, p)</code>。</li>
+<li>访问控制：<code>Public:</code>（默认）<code>Private:</code>（仅本类型成员可见）<code>Protected:</code>（本类型+派生类可见）。</li>
+<li><code>This</code>：非静态成员函数的隐藏 ByRef 参数，指代当前实例；<code>@This</code> 取地址。</li>
+</ul>
+<h3 id="63">6.3 构造 / 析构</h3>
+<pre><code class="language-basic">Type Buf
+    p As Integer Ptr
+    Declare Constructor (ByVal n As Integer = 0)
+    Declare Constructor (ByRef rhs As Buf)      '' 拷贝构造
+    Declare Destructor ()
+End Type
+Constructor Buf (ByVal n As Integer)
+    This.p = New Integer[n]
+End Constructor
+Constructor Buf (ByRef rhs As Buf)              '' 深拷贝
+    This.p = New Integer[UBound(rhs.p)]
+End Constructor
+Destructor Buf ()
+    Delete[] This.p
+End Destructor
+</code></pre>
+<ul>
+<li>构造器可多个（按签名匹配）；对象离开作用域或 <code>Delete</code> 时调用析构器；<code>End</code> 不调用局部对象析构。</li>
+<li>隐式拷贝构造/赋值为浅拷贝；管理动态资源时必须自定义拷贝构造与 <code>Operator Let</code>。</li>
+<li>析构器仅一个；先执行对象析构器再依次析构各字段/基类。</li>
+</ul>
+<h3 id="64">6.4 运算符重载</h3>
+<pre><code class="language-basic">Type Vec2
+    x As Single : y As Single
+    Declare Operator Cast() As String          '' 类型转换
+    Declare Operator += (ByRef r As Vec2)
+End Type
+Operator Vec2.cast() As String
+    Return &quot;(&quot; &amp; Str(x) &amp; &quot;,&quot; &amp; Str(y) &amp; &quot;)&quot;
+End Operator
+Operator Vec2.+= (ByRef r As Vec2)
+    This.x += r.x : This.y += r.y
+End Operator
+Declare Operator + (ByRef l As Vec2, ByRef r As Vec2) As Vec2   '' 全局二元运算符
+Operator + (ByRef l As Vec2, ByRef r As Vec2) As Vec2
+    Return Type&lt;Vec2&gt;(l.x + r.x, l.y + r.y)
+End Operator
+</code></pre>
+<ul>
+<li>可重载：赋值类（Let、+= 等，必须是成员）、一元（Not、-、<em>、Abs、Sgn、Int 等）、二元（+、-、</em>、/、\、Mod、&amp;、比较、And/Or/Xor 等，全局或成员）、<code>Cast</code>（只能成员，可多个不同目标类型）、<code>[]</code>（索引）、<code>-&gt;</code>、<code>New/Delete</code>（成员，自动静态）、<code>For/Next/Step</code>（使对象可用于 For 循环迭代）。</li>
+<li><code>Type&lt;T&gt;(args)</code> 临时构造 UDT 值；<code>Operator Let</code> 定义赋值语义。</li>
+</ul>
+<h3 id="65-property">6.5 Property 与静态成员</h3>
+<pre><code class="language-basic">Type Circle
+    Private:
+        r As Double
+    Public:
+        Declare Property radius() As Double            '' getter
+        Declare Property radius(ByVal v As Double)     '' setter
+        Declare Property radius(ByVal idx As Integer) As Double  '' 带索引
+End Type
+Property Circle.radius() As Double
+    Return This.r
+End Property
+Property Circle.radius(ByVal v As Double)
+    If v &gt;= 0 Then This.r = v
+End Property
+</code></pre>
+<ul>
+<li>Property 读写像字段一样使用 <code>obj.radius = 5</code>；普通 get/set Property 不支持 <code>+=</code> 组合（ByRef get-Property 可以）；带索引 get-Property 只能用 <code>property=</code> 语法返回值。</li>
+<li><code>Static member As T</code>：静态成员变量，全类共享；必须在类型外用 <code>Dim T.member As T [= init]</code> 定义一次。</li>
+<li><code>Declare Static Sub|Function ...</code>：静态成员过程，无 This；可当普通函数指针用。</li>
+<li><code>Declare Const Sub|Function ...</code>：const 成员，承诺不修改对象（不能与 Static 同用）。</li>
+<li><code>Type aliasname As existingtype</code>：类型别名（类似 C typedef），用于前向声明/函数指针别名。</li>
+</ul>
+<hr />
+<h2 id="7">7. 指针与内存</h2>
+<h3 id="71">7.1 指针基础</h3>
+<pre><code class="language-basic">Dim i As Integer = 42
+Dim p As Integer Ptr = @i          '' 取地址
+Print *p, p[0]                     '' 解引用 / 指针索引（等价 *(p+0)）
+Type T : f As Integer : End Type
+Dim t As T : Dim pt As T Ptr = @t
+Print pt-&gt;f                        '' 等价 (*pt).f
+Dim ap As Any Ptr                  '' 无类型指针，可指向任何类型，按 1 字节做指针算术
+</code></pre>
+<ul>
+<li>指针算术按元素大小缩放（<code>p + 1</code> 前进 SizeOf(T) 字节）；<code>Any Ptr</code> 不可解引用，两指针相减得元素数。</li>
+<li><code>VarPtr(x)</code> 变量地址；<code>StrPtr(s)</code> 字符串数据地址；<code>ProcPtr(proc)</code> 过程地址；<code>OffsetOf(T, field)</code> 字段偏移。</li>
+<li><code>Peek([type,] addr)</code> / <code>Poke [type,] addr, value</code>：按类型读写内存，等价 <code>*CPtr(type Ptr, addr)</code>；Peek 返回引用可赋值。</li>
+<li><code>Cast(T Ptr, p)</code> / <code>CPtr(T Ptr, p)</code>：指针类型转换。</li>
+</ul>
+<h3 id="72">7.2 动态内存</h3>
+<pre><code class="language-basic">Dim p As Integer Ptr = Allocate(10 * SizeOf(Integer))   '' 不清零
+Dim q As Integer Ptr = CAllocate(10, SizeOf(Integer))   '' 清零（元素数, 元素大小）
+p = Reallocate(p, 20 * SizeOf(Integer))                 '' 调整大小，须接收返回值
+Deallocate p                                            '' 只能配 Allocate/CAllocate
+</code></pre>
+<ul>
+<li><code>Allocate(count)</code>：原始内存（含随机数据），<strong>不得直接用于 String/含 String 的 UDT</strong>（描述符未清零会崩溃）；此时用 CAllocate 或 New。</li>
+<li><code>CAllocate(n [, size])</code>：清零分配；<code>Reallocate(ptr, count)</code> 保留原数据（可能搬家，务必保存返回指针）；<code>Deallocate</code> 释放（对 NULL 无操作）。</li>
+</ul>
+<h3 id="73-new-delete">7.3 New / Delete</h3>
+<pre><code class="language-basic">Dim p As T Ptr = New T(3, 4)        '' 分配并构造（可带初始化/构造器）
+Dim a As Integer Ptr = New Integer[100]  '' 数组版（调用默认构造）
+Delete p                            '' 析构并释放（配 New）
+Delete[] a                          '' 数组版（配 New[]）
+</code></pre>
+<ul>
+<li>New 失败返回 NULL（不调用构造器）；<code>New T(Any)</code> 仅分配不初始化（仅无构造器类型）；New[] 若类型有析构器会额外存元素个数。</li>
+<li>New/Delete 与 Allocate/Deallocate <strong>不可混用</strong>。</li>
+<li>过程指针：<code>Dim f As Function(x As String) As String = @ ConcatSelf</code>；回调（callback）是主要用途；静态成员过程也可作回调。</li>
+</ul>
+<hr />
+<h2 id="8">8. 数组</h2>
+<h3 id="81">8.1 定长与变长</h3>
+<pre><code class="language-basic">Dim fixed(9) As Integer            '' 定长：常量界，编译期分配（栈/.BSS/.DATA）
+Dim v(Any) As Integer              '' 变长：无界，使用前必须 ReDim
+Dim w(1 To n) As Integer           '' 变量上界 → 变长（堆分配）
+ReDim v(0 To 99)                   '' 定义/调整大小（维数不可变）
+ReDim Preserve v(0 To 199)         '' 调整并尽量保留数据
+</code></pre>
+<ul>
+<li>维数 1~8 维；下界默认 0（可用 <code>Option Base</code> 改，<code>-lang fb</code> 禁用 Option 语句）。</li>
+<li>多维数组按<strong>行主序</strong>存储（最后一维下标连续变化），与 QB 的列主序相反。</li>
+<li>定长数组可用初始化器 <code>=&gt; {...}</code>（可嵌套）；上界可用省略号 <code>...</code> 由初始化器元素个数自动确定：<code>Dim a(0 To ...) As Integer =&gt; {1,2,3}</code>。</li>
+<li>变长数组不能用初始化器；UBDT 内变长数组字段必须用 <code>(Any)</code> 声明维数。</li>
+<li><code>ReDim Preserve</code> 注意：多维时只安全地支持<strong>改第一维上界</strong>；改下界相当于把数据平移到新下界处。</li>
+<li>ReDim 不能用于定长数组（含 UDT 内定长数组和传参的定长数组——运行时报错）。</li>
+</ul>
+<h3 id="82">8.2 数组函数</h3>
+<ul>
+<li><code>LBound(a [, dim])</code> / <code>UBound(a [, dim])</code>：下/上界；<code>UBound(a, 0)</code> 返回维数；空动态数组 <code>LBound=0, UBound=-1</code>。</li>
+<li><code>Erase a [, b...]</code>：定长数组清零元素（对象析构再重建）；变长数组释放内存（数组仍声明，界变为 -1/0）。</li>
+<li><code>ArrayLen(a())</code> / <code>ArraySize(a())</code>（fbc 1.09+，需 <code>#include once "fbc-int/array.bi"</code> + <code>Using FB</code>）：总元素数/总字节数。</li>
+<li><code>Data 常量列表</code> + <code>Read 变量</code> + <code>Restore [label]</code>：编译期数据表，所有 Data 串成一条链，读越界未定义（会崩溃）。</li>
+<li>数组参数：<code>Sub f(a() As T)</code>（恒 ByRef，维数需一致）；调用 <code>f(arr())</code>。</li>
+</ul>
+<hr />
+<h2 id="9">9. 字符串</h2>
+<h3 id="91">9.1 常用操作</h3>
+<pre><code class="language-basic">Dim s As String = &quot;Hello, FreeBASIC&quot;
+Print Len(s)                       '' 17
+Print Left(s, 5), Right(s, 9)      '' Hello / FreeBASIC
+Print Mid(s, 8, 4)                 '' Free
+Mid(s, 8, 4) = &quot;FREE&quot;              '' Mid 语句：就地覆盖子串
+Print InStr(s, &quot;Free&quot;)             '' 8（找不到返回 0）
+Print InStrRev(s, &quot;e&quot;)             '' 从右找
+Print InStr(s, Any &quot;io&quot;)           '' 找任一字符
+Print UCase(s), LCase(s)           '' 大小写
+Print Trim(&quot;  x  &quot;), LTrim, RTrim  '' 去空白（可带 trimset / Any trimset）
+Print Str(3.14), Val(&quot;2.5&quot;)        '' 数值↔字符串
+Print Hex(255), Bin(5), Oct(8)     '' 255→FF / 101 / 10
+Print String(3, &quot;ab&quot;)              '' &quot;ababab&quot;；Space(5) 5 个空格
+Print Asc(&quot;A&quot;), Chr(65)            '' 65 / A；WChr 宽字符版
+Print Format(Now, &quot;yyyy/mm/dd&quot;)    '' 需 #include &quot;vbcompat.bi&quot;
+s[i] = 65                          '' 索引读写第 i 个字符（0 基，UByte 语义）
+Print s[0]                         '' 字符码
+</code></pre>
+<h3 id="92">9.2 转义与字面量</h3>
+<ul>
+<li><code>!"text"</code>：转义字符串字面量：<code>\n</code> 换行、<code>\t</code> 制表、<code>\\</code>、<code>\"</code>、<code>\&amp;hNN</code> 十六进制字符、<code>\nnn</code> 十进制字符、<code>\uNNNN</code> Unicode 等。</li>
+<li>普通字符串 <code>"text"</code> 不做转义；<code>$"text"</code> 显式声明非转义。</li>
+<li>数值→字符串：<code>Str</code>（含 Boolean→"true"/"false"）、<code>WStr</code>；字符串→数值：<code>Val</code>（Double）、<code>ValInt</code>/<code>ValLng</code>/<code>ValUInt</code>/<code>ValULng</code>。</li>
+<li>序列化：<code>MKI/MKL/MKShort/MKLongInt/MKS/MKD</code> 把整数/浮点编为定长字符串，<code>CVI/CVL/CVShort/CVLongInt/CVS/CVD</code> 反向解码（用于二进制文件）。</li>
+<li>变长串尾部隐含一个 NULL（内部函数忽略它）；拼接 <code>&amp;</code>/<code>+</code>/<code>&amp;=</code>；<code>Swap a, b</code> 可交换（含字符串）。</li>
+<li><code>Print</code> 输出：<code>;</code> 紧跟、<code>,</code> 下一 14 列制表位；<code>Print Using "格式串"; 参数</code>——<code>#</code> 数字占位、<code>.</code> 小数点、<code>,</code> 千分位、<code>&amp;</code> 整串、<code>!</code> 首字符、<code>\ \</code> 定宽字符串、<code>$$</code> 美元、<code>**</code> 星号填充、<code>^^^^</code> 科学计数；<code>_</code> 转义格式符。</li>
+</ul>
+<hr />
+<h2 id="10">10. 文件操作</h2>
+<h3 id="101">10.1 打开与关闭</h3>
+<pre><code class="language-basic">Dim f As Integer = FreeFile            '' 最小可用文件号（1~255）
+If Open(&quot;data.txt&quot; For Input As #f) &lt;&gt; 0 Then Print &quot;打开失败&quot;
+'' 文本模式：
+Open &quot;out.txt&quot; For Output Encoding &quot;utf8&quot; As #f   '' Output 清空；Append 追加
+Open &quot;in.txt&quot;  For Input  As #f                   '' 只读
+'' 二进制/随机：
+Open &quot;bin.dat&quot; For Binary Access Read Write As #f '' 随机字节读写
+Open &quot;rec.dat&quot; For Random As #f Len = 64          '' 定长记录
+Close #f                                          '' Close 关全部
+</code></pre>
+<ul>
+<li>函数形式 <code>Open(...) As #n</code> 返回错误码（0 成功）而不触发错误处理，推荐用函数形式判断。</li>
+<li>编码可指定 <code>Encoding "ascii"|"utf8"|"utf16"|"utf32"</code>（仅小端）。</li>
+<li>特殊设备：<code>Open Cons</code>（控制台）、<code>Open Err</code>、<code>Open Pipe</code>、<code>Open Com "COM1:9600,N,8,1"</code>、<code>Open Scrn</code>、<code>Open Lpt</code>。</li>
+</ul>
+<h3 id="102">10.2 文本读写</h3>
+<pre><code class="language-basic">Print #f, &quot;hello&quot;; tab; 42        '' 写行
+Write #f, 1, &quot;a,b&quot;, 3.5           '' 带引号逗号分隔（可被 Input # 读回）
+Line Input #f, s                  '' 读一整行到字符串
+Input #f, n, s, x                 '' 按分隔符读多值
+Do Until Eof(f) : Line Input #f, s : Print s : Loop
+</code></pre>
+<h3 id="103">10.3 二进制读写与定位</h3>
+<pre><code class="language-basic">Put #f, position, buffer [, amount]   '' 写：数值变量/字符串/数组()/UDT(含 This)
+Get  #f, position, buffer [, amount[, bytesread]]
+Print LOF(f)                          '' 文件长度（字节）
+Print Seek(f)                         '' 当前读写位置（1 基）；Seek f, 100 设置
+Print Loc(f)                          '' 最近读写位置/记录号
+</code></pre>
+<ul>
+<li>position 为 1 基（Random 按记录、Binary 按字节）；省略或 0 表示从当前位置继续。</li>
+<li>传缓冲区要传<strong>变量本身</strong>（指针须解引用 <code>*p</code>），否则覆盖的是指针变量；数组传 <code>buffer()</code> 读/写全部元素。</li>
+<li>Get 到文件尾返回成功但可经 bytesread 检查实际字节数。</li>
+</ul>
+<h3 id="104-include-filebi-vbcompatbi">10.4 文件系统函数（多数需 <code>#include "file.bi"</code> 或 <code>"vbcompat.bi"</code>）</h3>
+<ul>
+<li><code>FreeFile</code>、<code>Kill "file"</code>（删除）、<code>Name "old" As "new"</code>（改名/移动）、<code>FileCopy src, dst</code>、<code>FileExists(f)</code>、<code>FileLen(f)</code>、<code>FileDateTime(f)</code>、<code>FileAttr(f)</code>、<code>FileFlush(f)</code>、<code>FileSetEOF(f)</code>、<code>Dir(path[, attrib])</code> 目录枚举、<code>CurDir</code>、<code>ChDir</code>、<code>MkDir</code>、<code>RmDir</code>、<code>SetEnviron</code>。</li>
+</ul>
+<hr />
+<h2 id="11_1">11. 预处理器</h2>
+<h3 id="111">11.1 文件包含与库</h3>
+<pre><code class="language-basic">#include once &quot;mylib.bi&quot;      '' once 防重复包含；.bi 为头文件
+#inclib &quot;mylib&quot;               '' 链接 libmylib（等同 -l mylib）
+#libpath &quot;lib&quot;                '' 增加库搜索路径（等同 -p）
+</code></pre>
+<ul>
+<li><code>$Include</code>、<code>$Dynamic</code>、<code>$Static</code>、<code>$lang: "qb"</code> 为 QB 兼容元命令（注释形式），仅 qb/fblite 方言；<code>-lang fb</code> 用 <code>#lang "fb"</code> 等。</li>
+</ul>
+<h3 id="112">11.2 宏定义</h3>
+<pre><code class="language-basic">#define PI 3.14159
+#define SQR(x) ((x) * (x))              '' 类函数宏：参数务必加括号
+#undef PI
+
+#macro SWAP2(a, b)                      '' 多行宏
+    Dim tmp = a : a = b : b = tmp
+#endmacro
+
+#define LOG(fmt, args...) printf(fmt, args)   '' 变参宏（variadic_parameter...）
+</code></pre>
+<ul>
+<li><code>#define</code> 为文本替换（递归展开）；define 有作用域（在其定义所在块内可见），Namespace 不影响其可见性。</li>
+<li><code>#</code>（Stringize 把参数转字符串字面量）、<code>##</code>（拼接记号）为预处理器运算符。</li>
+<li>宏体内含表达式时，参数与整体都必须加括号防止优先级错误：<code>#define MUL(x,y) ((x)*(y))</code>。</li>
+<li><code>-pp</code> 选项输出预处理结果便于调试宏。</li>
+</ul>
+<h3 id="113">11.3 条件编译</h3>
+<pre><code class="language-basic">#define DEBUG
+#ifdef DEBUG        '' 亦 #ifndef / #if 表达式 / #elseif / #else / #endif
+    Print &quot;debug&quot;
+#endif
+#if defined(A) And (__FB_64BIT__ &lt;&gt; 0)
+    ...
+#endif
+</code></pre>
+<ul>
+<li><code>defined(sym)</code> 预处理函数；<code>#assert cond</code> 编译期断言；<code>#error text</code> 强制报错；<code>#print text</code> 编译期输出信息；<code>#line n "file"</code> 重设行号/文件名。</li>
+</ul>
+<h3 id="114-pragma">11.4 #pragma 与内建宏</h3>
+<ul>
+<li><code>#pragma once</code>、<code>#pragma msbitfields = true</code>（MSVC 兼容位域）、<code>#pragma push(opt)/pop(opt)</code>；<code>#Cmdline "..."</code> 在源码内注入编译选项（<code>-z nocmdline</code> 可禁用）。</li>
+<li>常用内建 define：<code>__FB_64BIT__</code>、<code>__FB_WIN32__</code>、<code>__FB_LINUX__</code>、<code>__FB_DOS__</code>、<code>__FB_LANG__</code>、<code>__FB_DEBUG__</code>、<code>__FB_MT__</code>、<code>__FB_GUI__</code>、<code>__FB_VERSION__</code>、<code>__FB_MAIN__</code>、<code>__FILE__</code>、<code>__FUNCTION__</code>、<code>__LINE__</code>、<code>__DATE__</code>、<code>__TIME__</code>。</li>
+</ul>
+<hr />
+<h2 id="12_1">12. 模块化</h2>
+<h3 id="121">12.1 多文件程序</h3>
+<ul>
+<li><code>fbc main.bas mod1.bas mod2.bas</code>：第一个 .bas 为入口（隐式 main），可用 <code>-m name</code> 指定主模块、<code>-x name</code> 指定输出名。</li>
+<li>主模块外的模块只放过程与数据，各模块通过 <code>Declare</code>（放 .bi 头文件，<code>#include</code> 引入）互相调用。</li>
+<li>模块级可执行语句构成隐式 main()，仅主模块可有。</li>
+<li>静态库：<code>fbc -lib a.bas b.bas -x libfoo.a</code>；动态库：<code>fbc -dll mydll.bas</code>，导出过程加 <code>Export</code>；载入：<code>DyLibLoad("mydll")</code> + <code>DyLibSymbol</code>。</li>
+</ul>
+<h3 id="122-namespace">12.2 Namespace</h3>
+<pre><code class="language-basic">Namespace Forms
+    Type Point : x As Integer : y As Integer : End Type
+    Declare Sub adjust(ByRef p As Point)
+End Namespace
+'' 使用：
+Dim p As Forms.Point
+Forms.adjust(p)
+Using Forms          '' 之后可不写前缀（到当前作用域结束）
+Dim q As Point
+</code></pre>
+<ul>
+<li>Namespace 内变量隐式 static+shared（只能常量初始化）；不能直接含可执行代码；可分段扩展定义；可嵌套；<code>Namespace name Alias "ext"</code> 指定外部名（对接 C++ namespace）。</li>
+</ul>
+<h3 id="123-extern">12.3 Extern 与链接</h3>
+<pre><code class="language-basic">Extern &quot;C&quot;
+    Declare Function strcpy Alias &quot;strcpy&quot; (ByVal d As ZString Ptr, ByVal s As ZString Ptr) As ZString Ptr
+End Extern
+Extern foo Alias &quot;foo&quot; As Integer   '' 声明外部变量（另一模块 Dim 定义）
+Declare Function f Lib &quot;mylib&quot; Alias &quot;realname&quot; (...) As Integer
+</code></pre>
+<ul>
+<li><code>Extern "C"/"C++"/"Windows"/"Windows-MS"/"rtlib" ... End Extern</code> 块设定默认调用约定与名字修饰（"Windows" 在 Win 上加 @N）。</li>
+<li><code>Extern var ... As T</code> 仅声明不定义（定义处用 Dim，只在一处）；<code>Common [Shared]</code> 声明跨模块共享变量（各模块同名声明、不可初始化、数组必须 <code>()</code>）。</li>
+<li><code>Lib "name"</code> 指明声明所在库并自动链接；<code>Alias "ext"</code> 指定链接名（保留大小写）；<code>#inclib</code> 等价 <code>-l</code>。</li>
+</ul>
+<hr />
+<h2 id="13">13. 错误处理</h2>
+<h3 id="131">13.1 默认行为</h3>
+<ul>
+<li>默认不开启错误检查：内建语句失败只是设置 <code>Err</code> 并继续；可立即检查 <code>Err</code>，或用函数形式直接取错误码：</li>
+</ul>
+<pre><code class="language-basic">If Open(&quot;nofile&quot; For Input As #1) &lt;&gt; 0 Then Print &quot;failed&quot;
+</code></pre>
+<h3 id="132-qb-e-ex-exx">13.2 QB 风格处理（需 -e / -ex / -exx 编译）</h3>
+<pre><code class="language-basic">#lang &quot;fblite&quot;
+On Error Goto handler
+Error 150                       '' 手动触发
+Print &quot;not reached&quot;
+handler:
+Print &quot;Err:&quot;; Err; &quot; line:&quot;; Erl
+Resume Next                     '' -ex 以上且非 -lang fb 方言才支持 Resume/Resume Next
+</code></pre>
+<ul>
+<li><code>On Error Goto label</code> 设置处理器，<code>On Error Goto 0</code> 关闭；<code>On Local Error</code> 过程内局部处理器（Local 子句目前被忽略）。</li>
+<li><code>Err()</code> 读/<code>Err = n</code> 写错误号；<code>Error n</code> 触发；<code>Erl</code> 出错行号；<code>Erfn</code>/<code>Ermn</code> 出错函数名/模块名（需 -exx）。</li>
+<li>使用函数形式返回码（如 <code>Open</code>、<code>Put #</code>、<code>Kill</code> 等）会<strong>绕过</strong> On Error 检查。</li>
+<li><code>-lang fb</code> 不支持 Resume/Resume Next（编译错误）；推荐统一写法：函数形式错误码 + 必要时 On Error（配 <code>#if __FB_ERR__</code> 条件编译）。</li>
+</ul>
+<h3 id="133-tblruntimeerrors">13.3 运行时错误码（TblRuntimeErrors）</h3>
+<pre><code>0 无错误  1 非法函数调用  2 文件未找到  3 文件 I/O 错误  4 内存不足
+5 非法 Resume  6 数组越界  7 空指针访问  8 无权限  9 中断信号
+10 非法指令  11 浮点错误  12 段违例  13 终止请求  14 异常终止
+15 退出请求  16 无 Gosub 匹配的 Return  17 文件尾
+</code></pre>
+<ul>
+<li>自定义错误号建议取大值避免冲突。<code>Assert(expr)</code> 宏：表达式为假时中止（需 -g 或 -eassert）；<code>#assert</code> 为编译期断言。</li>
+</ul>
+<hr />
+<h2 id="14-fbc">14. 编译器选项（fbc）</h2>
+<h3 id="141">14.1 基本用法</h3>
+<pre><code>fbc [options] file1.bas [file2.bas ... | *.o *.a *.rc ...]
+</code></pre>
+<ul>
+<li>默认产出与首个 .bas 同名的可执行文件（Windows 为 .exe）。</li>
+</ul>
+<h3 id="142">14.2 常用开关</h3>
+<table>
+<thead>
+<tr>
+<th>开关</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-s gui</code> / <code>-s console</code></td>
+<td>子系统：GUI 无控制台窗口 / 控制台（默认），仅 Windows/Cygwin</td>
+</tr>
+<tr>
+<td><code>-x name</code></td>
+<td>输出可执行/库文件名</td>
+</tr>
+<tr>
+<td><code>-o name</code></td>
+<td>目标文件名（配合 -c）</td>
+</tr>
+<tr>
+<td><code>-c</code></td>
+<td>只编译+汇编不链接（生成 .o）</td>
+</tr>
+<tr>
+<td><code>-m name</code></td>
+<td>指定主模块（入口）</td>
+</tr>
+<tr>
+<td><code>-lib</code></td>
+<td>生成静态库</td>
+</tr>
+<tr>
+<td><code>-dll</code> / <code>-dylib</code></td>
+<td>生成动态库（Windows DLL / Linux .so / DOS DXE）</td>
+</tr>
+<tr>
+<td><code>-i path</code></td>
+<td>头文件搜索路径</td>
+</tr>
+<tr>
+<td><code>-p path</code></td>
+<td>库搜索路径</td>
+</tr>
+<tr>
+<td><code>-l name</code></td>
+<td>链接库（libname.a / name.dll）</td>
+</tr>
+<tr>
+<td><code>-d NAME[=val]</code></td>
+<td>预定义宏（等同 #define）</td>
+</tr>
+<tr>
+<td><code>-lang fb</code></td>
+<td>方言：fb（默认）/ fblite / qb / deprecated；<code>-forcelang</code> 强制覆盖源内声明</td>
+</tr>
+<tr>
+<td><code>-g</code></td>
+<td>加调试信息（Assert 生效）</td>
+</tr>
+<tr>
+<td><code>-e</code> / <code>-ex</code> / <code>-exx</code></td>
+<td>QB 风格错误检查 / 加 Resume / 再加数组越界+空指针+位置报告检查</td>
+</tr>
+<tr>
+<td><code>-mt</code></td>
+<td>链接线程安全运行库（用了 ThreadCreate 会自动）</td>
+</tr>
+<tr>
+<td><code>-gen gas</code></td>
+<td>后端：gas（x86）/ gcc / gas64（x86_64）/ llvm</td>
+</tr>
+<tr>
+<td><code>-target plat</code></td>
+<td>交叉编译目标：dos、win32、win64、linux-x86_64 等</td>
+</tr>
+<tr>
+<td><code>-arch type</code></td>
+<td>目标体系结构（x86、x86_64、arm、aarch64…）</td>
+</tr>
+<tr>
+<td><code>-t n</code></td>
+<td>栈大小 KB（默认 32 位 1024 / 64 位 2048）</td>
+</tr>
+<tr>
+<td><code>-w level</code></td>
+<td>警告级别：none/all/param/escape/pedantic/…（默认 -w 1）</td>
+</tr>
+<tr>
+<td><code>-O n</code></td>
+<td>gcc 后端优化级别；<code>-vec n</code> 向量化</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>详细输出；<code>-pp</code> 仅输出预处理结果；<code>-version</code></td>
+</tr>
+<tr>
+<td><code>-nodeflibs</code></td>
+<td>不链接默认库；<code>-static</code> 优先静态库</td>
+</tr>
+<tr>
+<td><code>-include f</code></td>
+<td>每个源文件自动包含头文件</td>
+</tr>
+<tr>
+<td><code>@file</code></td>
+<td>从文件读取额外命令行选项</td>
+</tr>
+</tbody>
+</table>
+<p>示例：</p>
+<pre><code>fbc -s gui -x app.exe main.bas ui.bas
+fbc -mt -exx -g thread_demo.bas
+fbc -lib -x libfoo.a a.bas b.bas
+fbc -c main.bas &amp;&amp; fbc -x out.exe main.o util.o
+</code></pre>
+<ul>
+<li>加图标（Windows）：写 <code>appicon.rc</code>（内容 <code>FB_PROGRAM_ICON ICON "appicon.ico"</code>），把 .rc 加入命令行。</li>
+</ul>
+<hr />
+<h2 id="15_1">15. 其他：数学 / 日期 / 控制台 / 图形 / 线程</h2>
+<h3 id="151">15.1 数学函数</h3>
+<ul>
+<li>三角：<code>Sin Cos Tan Asin Acos Atn Atan2(y,x)</code>（参数/返回弧度；<code>Atn(1)*4 = π</code>）。</li>
+<li><code>Sqr</code> 平方根、<code>Exp</code> e^x、<code>Log</code> 自然对数、<code>Log10</code>?（用 Log(x)/Log(10)）、<code>Abs</code>、<code>Sgn</code>、<code>Int</code>（向下取整）、<code>Fix</code>（向零取整）、<code>Frac</code> 小数部分、<code>Sgn</code> 符号。</li>
+<li>随机：<code>Rnd [(n)]</code> 返回 [0,1) 单精度；<code>Randomize [seed]</code> 播种；<code>Int(Rnd * n)</code> 生成 0..n-1。</li>
+<li>位函数：<code>Bit(v,n)</code>、<code>BitSet/BitReset(v,n)</code>、<code>HiByte/LoByte/HiWord/LoWord</code>。</li>
+</ul>
+<h3 id="152">15.2 日期时间</h3>
+<ul>
+<li><code>Date</code>（"mm-dd-yyyy"）、<code>Time</code>（"hh:mm:ss"）、<code>SetDate/SetTime</code>、<code>Timer</code>（Double 秒，Windows 自开机起算）。</li>
+<li><code>#include "vbcompat.bi"</code> 后：<code>Now</code>（日期序列 Double）、<code>DateSerial/TimeSerial/DateValue/TimeValue</code>、<code>Year/Month/Day/Hour/Minute/Second</code>、<code>Weekday/MonthName/WeekdayName</code>、<code>DateAdd/DateDiff/DatePart</code>、<code>Format(serial, "yyyy/mm/dd hh:mm:ss")</code>、<code>IsDate</code>。</li>
+</ul>
+<h3 id="153">15.3 控制台</h3>
+<ul>
+<li>输入：<code>Input "提示"; vars</code>（可多值，逗号分隔）、<code>Line Input "提示"; s</code>（整行）、<code>Inkey</code>（非阻塞取键，扩展键返回 2 字符串，首字符 Chr(255)）、<code>Getkey</code>（阻塞取码）。</li>
+<li>输出：<code>Print</code>、<code>Print Using</code>、<code>?</code> 为 Print 别名、<code>Write</code>（带引号格式）、<code>LPrint</code> 打印机、<code>Spc(n)/Tab(n)</code>。</li>
+<li>屏幕控制：<code>Cls</code>、<code>Locate row, col, cursor</code>、<code>Color fg[, bg]</code>、<code>Width cols, rows</code>、<code>Pos/Csrlin</code> 光标位置、<code>View Print</code> 文本视口。</li>
+<li>进程/系统：<code>Sleep [ms[, flag]]</code>、<code>Beep</code>、<code>Shell "cmd"</code>、<code>Run</code>（替换执行）、<code>Exec (prog, args)</code>、<code>System [code]</code>、<code>End [code]</code>、<code>Chain</code>、<code>Command (n)</code> 命令行参数、<code>Environ("VAR")</code>、<code>ExePath</code>、<code>CurDir/ChDir/MkDir/RmDir</code>、<code>IsRedirected</code>。</li>
+</ul>
+<h3 id="154">15.4 图形（概要）</h3>
+<ul>
+<li><code>ScreenRes w, h [, depth[, pages[, flags]]]</code> 或 <code>Screen mode</code>（QB 兼容模式号）；<code>ScreenInfo/ScreenList</code> 查询。</li>
+<li>绘图：<code>PSet/Preset (x,y), color</code>、<code>Line (x1,y1)-(x2,y2), color[, B|BF]</code>、<code>Circle (x,y), r, color[, start, end[, aspect]][, F]</code>、<code>Paint</code>、<code>Draw</code>、<code>Draw String (x,y), text</code>；<code>RGB/Rgba</code> 颜色、<code>Point(x,y)</code> 取色。</li>
+<li>块操作：<code>Get (x1,y1)-(x2,y2), buffer</code> / <code>Put (x,y), buffer[, PSET|PRESET|AND|OR|XOR|TRANS|ADD|ALPHA...]</code>；<code>ImageCreate/ImageDestroy</code>；<code>Flip/Pcopy</code>、<code>ScreenLock/ScreenUnlock/ScreenSync</code> 防闪烁。</li>
+<li>事件与输入：<code>Screenevent ev</code> 事件轮询、<code>Multikey(scancode)</code>、<code>Getmouse</code>、<code>Setmouse</code>、<code>Window</code> 坐标变换、<code>View</code> 视口、<code>Palette</code>。</li>
+</ul>
+<h3 id="155">15.5 线程（概要）</h3>
+<ul>
+<li><code>Dim h As Any Ptr = ThreadCreate(@proc [, param [, stacksize]])</code>；<code>ThreadWait h</code>、<code>ThreadDetach</code>、<code>ThreadSelf</code>；过程签名 <code>Sub proc(ByVal p As Any Ptr)</code>；<code>ThreadCall name(args)</code> 便利包装。</li>
+<li>互斥：<code>MutexCreate/MutexLock/MutexUnlock/MutexDestroy</code>；条件变量：<code>CondCreate/CondSignal/CondBroadcast/CondWait/CondDestroy</code>。</li>
+<li>使用线程会自动链接线程安全运行库（否则需 <code>-mt</code>）；共享数据必须自行加锁。</li>
+</ul>
+<hr />
+<h2 id="_7">附：常用标准库函数速查表</h2>
+<h3 id="_8">字符串</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Len</td>
+<td>字符串长度（数值类型则为字节数）</td>
+</tr>
+<tr>
+<td>Left / Right</td>
+<td>取左/右 n 个字符</td>
+</tr>
+<tr>
+<td>Mid (函数)</td>
+<td>取子串</td>
+</tr>
+<tr>
+<td>Mid (语句)</td>
+<td>覆盖子串 <code>Mid(s,p,n)=v</code></td>
+</tr>
+<tr>
+<td>InStr / InStrRev</td>
+<td>正/反向查找子串位置（支持 Any 字符集）</td>
+</tr>
+<tr>
+<td>LTrim / RTrim / Trim</td>
+<td>去左/右/两端空白或指定集</td>
+</tr>
+<tr>
+<td>LCase / UCase</td>
+<td>转小写/大写</td>
+</tr>
+<tr>
+<td>Space / String</td>
+<td>n 个空格 / n 个重复字符串</td>
+</tr>
+<tr>
+<td>Asc / Chr</td>
+<td>字符→码 / 码→字符串（WChr 宽字符版）</td>
+</tr>
+<tr>
+<td>Str / WStr</td>
+<td>数值/Boolean→字符串</td>
+</tr>
+<tr>
+<td>Val / ValInt / ValLng / ValUInt / ValULng</td>
+<td>字符串→数值</td>
+</tr>
+<tr>
+<td>Hex / Oct / Bin</td>
+<td>整数→十六/八/二进制字符串（WHex/WOct/WBin 宽字符版）</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>按格式串格式化日期序列/数值（vbcompat.bi）</td>
+</tr>
+<tr>
+<td>Instr 之 Any、Trim 之 Any</td>
+<td>按字符集合匹配</td>
+</tr>
+<tr>
+<td>MKI / MKL / MKShort / MKLongInt / MKS / MKD</td>
+<td>数值→定长串（序列化）</td>
+</tr>
+<tr>
+<td>CVI / CVL / CVShort / CVLongInt / CVS / CVD</td>
+<td>定长串→数值（反序列化）</td>
+</tr>
+<tr>
+<td>StrPtr / VarPtr / Sadd</td>
+<td>字符串数据地址 / 描述符地址</td>
+</tr>
+<tr>
+<td>WSpace / WString / WInput</td>
+<td>宽字符版</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_9">数学</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abs / Sgn</td>
+<td>绝对值 / 符号</td>
+</tr>
+<tr>
+<td>Int / Fix / Frac</td>
+<td>向下取整 / 向零取整 / 小数部分</td>
+</tr>
+<tr>
+<td>Sqr / Exp / Log</td>
+<td>平方根 / e^x / 自然对数</td>
+</tr>
+<tr>
+<td>Sin / Cos / Tan / Asin / Acos / Atn / Atan2</td>
+<td>三角函数（弧度）</td>
+</tr>
+<tr>
+<td>Rnd / Randomize</td>
+<td>随机数 / 播种</td>
+</tr>
+<tr>
+<td>Bit / BitSet / BitReset</td>
+<td>读/置/清第 n 位</td>
+</tr>
+<tr>
+<td>HiByte / LoByte / HiWord / LoWord</td>
+<td>取高/低字节/字</td>
+</tr>
+<tr>
+<td>Iif(cond, t, f)</td>
+<td>三元取值</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_10">转换</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CBool CByte CUByte CShort CUShort CInt CUInt CLng CULng CLngInt CULngInt</td>
+<td>转各类整数/布尔（CInt 四舍五入到偶）</td>
+</tr>
+<tr>
+<td>CSng / CDbl</td>
+<td>转 Single / Double</td>
+</tr>
+<tr>
+<td>CPtr / Cast</td>
+<td>指针/类型强转</td>
+</tr>
+<tr>
+<td>Cvd / Cvi / Cvl / Cvs / Cvshort / Cvlongint</td>
+<td>字符串解为数值（二进制序列）</td>
+</tr>
+<tr>
+<td>SizeOf / Len / OffsetOf / TypeOf</td>
+<td>大小 / 长度 / 字段偏移 / 类型</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_11">文件</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open / Close</td>
+<td>打开（Input/Output/Append/Binary/Random）/ 关闭</td>
+</tr>
+<tr>
+<td>FreeFile</td>
+<td>取空闲文件号</td>
+</tr>
+<tr>
+<td>Print # / Write # / Input # / Line Input #</td>
+<td>文本读写</td>
+</tr>
+<tr>
+<td>Get # / Put #</td>
+<td>二进制/随机读写</td>
+</tr>
+<tr>
+<td>Eof / LOF / Loc / Seek</td>
+<td>文件尾 / 长度 / 位置 / 定位</td>
+</tr>
+<tr>
+<td>Kill / Name / FileCopy</td>
+<td>删除 / 改名 / 复制</td>
+</tr>
+<tr>
+<td>FileExists / FileLen / FileDateTime / FileAttr / FileFlush / FileSetEOF</td>
+<td>查询与维护（file.bi）</td>
+</tr>
+<tr>
+<td>Dir</td>
+<td>目录枚举</td>
+</tr>
+<tr>
+<td>BLoad / BSave</td>
+<td>二进制快速存取文件</td>
+</tr>
+<tr>
+<td>Open Cons / Open Err / Open Pipe / Open Com / Open Scrn / Open Lpt</td>
+<td>特殊设备打开</td>
+</tr>
+<tr>
+<td>Lock / Unlock</td>
+<td>文件区间加解锁</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_12">内存</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allocate / CAllocate</td>
+<td>原始分配 / 清零分配</td>
+</tr>
+<tr>
+<td>Reallocate</td>
+<td>调整已分配块</td>
+</tr>
+<tr>
+<td>Deallocate</td>
+<td>释放</td>
+</tr>
+<tr>
+<td>New / New[] / Delete / Delete[]</td>
+<td>对象分配释放（走构造/析构）</td>
+</tr>
+<tr>
+<td>Peek / Poke</td>
+<td>按类型读/写内存</td>
+</tr>
+<tr>
+<td>Clear</td>
+<td>清零内存块</td>
+</tr>
+<tr>
+<td>FBMemCopy / FBMemCopyClear / FBMemmove</td>
+<td>内存拷贝（fbc-int/mem.bi）</td>
+</tr>
+<tr>
+<td>VarPtr / StrPtr / ProcPtr / OffsetOf</td>
+<td>取各类地址</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_13">日期时间</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date / Time / SetDate / SetTime</td>
+<td>系统日期/时间字符串读写</td>
+</tr>
+<tr>
+<td>Timer</td>
+<td>高精度秒数（Double）</td>
+</tr>
+<tr>
+<td>Now / DateSerial / TimeSerial</td>
+<td>日期序列（vbcompat.bi）</td>
+</tr>
+<tr>
+<td>Year / Month / Day / Hour / Minute / Second</td>
+<td>分解日期时间</td>
+</tr>
+<tr>
+<td>DateAdd / DateDiff / DatePart</td>
+<td>日期加减/差/提取部分</td>
+</tr>
+<tr>
+<td>Weekday / WeekdayName / MonthName</td>
+<td>星期</td>
+</tr>
+<tr>
+<td>DateValue / TimeValue / IsDate</td>
+<td>解析日期/时间字符串</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>日期序列格式化输出</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_14">控制台 / 系统</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Print / Print Using / Write / LPrint</td>
+<td>输出</td>
+</tr>
+<tr>
+<td>Input / Line Input / Inkey / Getkey</td>
+<td>键盘输入</td>
+</tr>
+<tr>
+<td>Cls / Locate / Color / Width / View Print</td>
+<td>屏幕控制</td>
+</tr>
+<tr>
+<td>Sleep / Beep</td>
+<td>延时 / 蜂鸣</td>
+</tr>
+<tr>
+<td>Shell / Run / Exec / Chain / System / End</td>
+<td>进程控制</td>
+</tr>
+<tr>
+<td>Command / Environ / SetEnviron / ExePath / CurDir</td>
+<td>环境与路径</td>
+</tr>
+<tr>
+<td>ChDir / MkDir / RmDir</td>
+<td>目录操作</td>
+</tr>
+</tbody>
+</table>
+<h3 id="threadcreate-mt">线程（ThreadCreate 等自动链 -mt）</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ThreadCreate / ThreadWait / ThreadDetach / ThreadSelf / ThreadCall</td>
+<td>线程生命周期</td>
+</tr>
+<tr>
+<td>MutexCreate / MutexLock / MutexUnlock / MutexDestroy</td>
+<td>互斥锁</td>
+</tr>
+<tr>
+<td>CondCreate / CondSignal / CondBroadcast / CondWait / CondDestroy</td>
+<td>条件变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_15">错误与调试</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Err / Error / Erl / Erfn / Ermn</td>
+<td>错误号 / 触发 / 行号 / 函数名 / 模块名</td>
+</tr>
+<tr>
+<td>On Error / Resume / Resume Next</td>
+<td>QB 风格处理（-e/-ex/-exx）</td>
+</tr>
+<tr>
+<td>Assert / AssertWarn / #assert</td>
+<td>运行时/编译期断言</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="control-template">控件包体系与模板机制（提炼自 Control/ 与 template/）</h1>
+<blockquote>
+<p>本文所有内容忠实摘录自 <code>C:/Users/AZHUZHITAN/Desktop/vfbskill/</code> 下的实际文件：
+<code>Control/控件文件夹说明.txt</code>、各控件包的 <code>Settings.ini / Attribute.ini / Event.ini / Cls*.inc</code>、
+<code>template/new/*.frm</code>、<code>template/project/*/config.txt</code>。
+注意：<code>Settings.ini / Attribute.ini / Event.ini</code> 多为 UTF-16LE 编码（需先转码），
+<code>Cls*.inc</code> 是 ANSI/GBK 编码的 FreeBasic 源码，<code>config.txt</code>、<code>.frm</code> 为 UTF-8。</p>
+</blockquote>
+<hr />
+<h2 id="_16">第一节：控件包全景清单与分类</h2>
+<p><code>Control/</code> 下共 <strong>75 个控件文件夹</strong> + 7 个共用文件。官方原则："1个控件，1个文件夹，增加或删除文件夹，就是增加和删除控件"。</p>
+<h3 id="11-75-settingsini-group">1.1 全部控件文件夹清单与分类（75 个，按实际文件夹名罗列，分类依据各包 Settings.ini 的 Group 字段及命名规律）</h3>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>成员（全部为 Control/ 下实际文件夹名）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>基础/常用控件</strong>（Group=常用控件）</td>
+<td>Button、CheckBox、ComboBox、ComboBoxImage、Container、Custom、DateTimePicker、ExplorerList、Form、Frame、Group、HotKey、Hscroll/Vscroll、Image、ImageList、IpControl、Label、Line、ListBox、ListView、MonthCalendar、MyDrawWin、Option、Picture、Pointer、PopupMenu、ProgressBar、Rebar、RichEdit、Shape、Slider、StatusBar、TabControl、TextBox、TextGadget、Timer、ToolBar、TopMenu、TrayIco、TreeView、UpDown</td>
+<td>封装 Win32 标准控件，有独立窗口句柄，继承 <code>Class_Control</code></td>
+</tr>
+<tr>
+<td><strong>YF 勇芳美化系列</strong>（Group=勇芳系列）</td>
+<td>YFbutton、YFbunGroup、YFflow、YFList、YFproTab、YFscroll、YFsplitBar、YFswitcher、YFtable、YFtext、YFTreeView</td>
+<td>大多是<strong>虚拟控件</strong>（无句柄，直接画在窗口上），继承 <code>Class_Virtual</code>，用 GDI+ 自绘，支持圆角/阴影/矢量图标</td>
+</tr>
+<tr>
+<td><strong>mCtrl 系列</strong></td>
+<td>mCtrlButton、mCtrlChart、mCtrlExpand、mCtrlGrid、mCtrlHtml、mCtrlImgView、mCtrlMDItab、mCtrlPublic、mCtrlTreeList</td>
+<td>基于 mCtrl 扩展控件库的高级控件（网格、图表、HTML、树列表等），mCtrlPublic 为公共包</td>
+</tr>
+<tr>
+<td><strong>数据库功能类</strong>（Group=数据库）</td>
+<td>SQLite3、MySql</td>
+<td>组件型，无窗口显示，只提供数据操作方法</td>
+</tr>
+<tr>
+<td><strong>网络功能类</strong></td>
+<td>Network、WinInet、WebView、Miniblink、WebBrowser、WebBrowserCW</td>
+<td>浏览器引擎/HTTP 访问</td>
+</tr>
+<tr>
+<td><strong>编辑器/图形</strong></td>
+<td>Scintilla（代码编辑器引擎）、OpenGL（3D 绘图）</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>系统/杂项</strong></td>
+<td>SpVoice（语音朗读）、Timer（定时器）、VEH、WinHook、Pointer、Custom</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-control">1.2 共用文件（Control/ 根目录下）</h3>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用（摘自控件文件夹说明.txt）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public.bi</code></td>
+<td>控件源码共用源码（utf8 格式）</td>
+</tr>
+<tr>
+<td><code>ClsControl.inc</code></td>
+<td>普通控件类共用源码（ansi 格式），即 <code>Class_Control</code> 基类</td>
+</tr>
+<tr>
+<td><code>ClsControl_e.inc</code></td>
+<td>同上的"翻译版"（VFB 自动生成的中文代码翻译）</td>
+</tr>
+<tr>
+<td><code>ClsVirtualCl.inc</code></td>
+<td>虚拟控件类共用源码（ansi 格式），即 <code>Class_Virtual</code> 基类</td>
+</tr>
+<tr>
+<td><code>ClsMenu.inc / ClsMenu_e.inc</code></td>
+<td>菜单控件类共用源码（ansi 格式）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_17">第二节：控件包文件结构与配置格式</h2>
+<h3 id="21-txt">2.1 控件包由哪些文件组成（摘录《控件文件夹说明.txt》全文要点）</h3>
+<blockquote>
+<p>每个控件文件夹包含必要文件：
+1. <code>Settings.ini</code> — 必须是这个文件名，控件基础配置信息
+2. <code>Attribute.ini</code> — 必须是这个文件名，控件属性配置
+3. <code>Event.ini</code> — 必须是这个文件名，控件事件配置
+4. <code>Cls***.inc</code> — 文件名由 Settings.ini 里指定（每个控件都不同名），控件类，给编译软件用
+5. <code>Cls***e.inc</code> — VFB 自动生成，把 Cls<strong><em>.inc 里的中文代码翻译成英文……我们编辑是 Cls</em></strong>.inc，然后 VFB 自动生成 Cls<strong><em>e.inc 去参加编译
+6. <code>Pro***.dll</code> — 文件名由 Settings.ini 里指定，处理 DLL，由 VFB 主程序调用，负责 IDE 设计控件和编译时处理用
+7. <code>***.ico</code> — 文件名和父文件夹同名（可选），用于 IDE 里控件列表中显示。无此文件显示 Settings.ini 里指定的字体图标
+8. <code>[Code]</code> — Pro</em></strong>.dll 的源代码文件夹（任意名称，可选），主要是官方提供的控件包含源码，第三方控件可能不包含源码
+9. <code>[Lib] -&gt; [32] -&gt; [64]</code> — 控件用到的库文件，如果有 DLL 文件，编译时会自动复制到编译文件夹；如果有静态库，会自动指定其文件夹为静态库搜索文件夹</p>
+</blockquote>
+<p><strong>编码注意事项（原文）</strong>：</p>
+<blockquote>
+<p>关于配置文件编码问题：控件类参与用户代码编译，必须是 ansi 格式，不可以用中文代码（指变量/标识符），其它都是 Unicode 格式，是为了多国语言正常显示中文。</p>
+</blockquote>
+<p><strong>VFB 控件的三部分职责（原文）</strong>：</p>
+<blockquote>
+<ol>
+<li>编辑时，创建处理、显示处理，属性修改处理</li>
+<li>编译时处理</li>
+<li>控件类源码，编译用户代码时被加入用户编译代码中</li>
+</ol>
+</blockquote>
+<p>以 Button 包为例的实际文件清单：</p>
+<pre><code>Button/
+├── Attribute.ini      属性配置（UTF-16）        ├── Event.ini      事件配置（UTF-16）
+├── Settings.ini       基础配置（UTF-16）        ├── clsButton.inc  控件类源码（ANSI，53 行）
+├── ClsButton_e.inc    VFB 自动生成的翻译版      ├── ProButton.dll  IDE/编译处理 DLL
+├── Languages.txt      本地化                    └── Code/          ProButton.dll 的源码工程
+</code></pre>
+<h3 id="22-settingsini-button">2.2 Settings.ini 格式（Button 实例，真实摘录）</h3>
+<pre><code class="language-ini">[setup]
+Enabled=True
+Sort=7                    ; 在控件面板中的排序
+Tips=按钮，用来点击，实现其它功能
+ProLib=ProButton.dll      ; 处理 DLL 的文件名
+Group=常用控件            ; IDE 控件面板中的分组
+Name=Button               ; 控件名（决定 Cls*.inc 文件名）
+Ico=h.41TZ22.5WJ\G0VW\F2Ui\IUQ[^UPZj0UQVe2UQUoUjULVrUN0aXUN2bqUIcPUocKVw0...
+                          ; 字体图标（自定义编码字符串），无同名 .ico 时显示
+</code></pre>
+<p>对比：YFbutton 的 <code>Group=勇芳系列,虚拟控件</code>（多分组、标注虚拟控件）；SQLite3 的 <code>Group=数据库</code>、<code>Name=sqlite3</code>；Scintilla 的 <code>Group=文本,扩展控件</code>。</p>
+<h3 id="23-attributeini-button">2.3 Attribute.ini 格式（Button 实例，真实摘录）</h3>
+<p>文件头自带格式说明：</p>
+<pre><code class="language-ini">'这里是控件属性的配置文件
+'[Name]   属性名称
+'LocalName  本地化的属性名称
+'Type       类型，0：数字 1：文本 2：选择 3：颜色 4：字体 5：图像 6：图标
+'           7：选择图像控件 8: 帮助（打开网页）9-99 保留以后用  100-???，由DLL负责处理
+'Help       注解或帮助文档
+'Default    新建控件时的默认值
+'AllList    选择类型时所有的选择
+</code></pre>
+<p>属性节示例（截取）：</p>
+<pre><code class="language-ini">[Caption]
+LocalName=文本
+Type=1
+Help=显示的文本
+Default=Command
+
+[TextAlign]
+LocalName=对齐
+Type=2
+Help=将在控件上显示的文本的对齐方式。
+Default=1 - 居中
+AllList = 0 - 左对齐, 1 - 居中, 2 - 右对齐
+
+[Help]
+LocalName=帮助
+Type=8
+Help=打开此控件的帮助文档，编程文档
+Default=
+AllList=http://vfbdev.yfvb.com/#30801
+
+[Font]
+LocalName=字体
+Type=4
+Help=用于此对象的文本字体。
+Default=微软雅黑,9,0
+
+[Left]
+LocalName=位置X
+Type=0
+Help=左边缘和父窗口的左边缘之间的距离。自动感知DPI缩放，数值为100%DPI。
+Default=0
+
+[Layout]
+LocalName=布局
+Type=2
+Help=将控件锚定到窗口。……
+Default=0 - 不锚定
+AllList=0 - 不锚定,1 - 调整宽度,2 - 跟随右边,3 - 跟随水平中,4 - 调整高度,...,14 - 主窗等比例
+</code></pre>
+<p>美化控件 YFbutton 的属性更能体现"设计器风格"：</p>
+<pre><code class="language-ini">[Presets]
+LocalName=预设
+Type=2
+Help=预设多种样式、颜色搭配等等
+Default=0 - 控件预设选择
+AllList=0 - 控件预设选择,1 - 主要,2 - 次要,3 - 成功,4 - 警告,5 - 危险,6 - 重要,...,
+        9 - 线框主要,...,17 - 浅色主要,...
+
+[Rounded]
+LocalName=圆角
+Type=0
+Help=圆角大小。自动感知DPI缩放，数值为100%DPI。
+Default=15
+</code></pre>
+<p>功能组件 SQLite3 的属性极简（无外观属性，只有 Name/Help/Left/Top/Tag）：</p>
+<pre><code class="language-ini">[Name]
+LocalName=名称
+Type=1
+Help=用来代码中识别对象的名称，名称不能单独用&quot;SQLite3&quot;，因为这是内置名称。
+Default=SQLiteBox
+</code></pre>
+<h3 id="24-eventini-button">2.4 Event.ini 格式（Button 实例，真实摘录）</h3>
+<p>文件头说明：</p>
+<pre><code class="language-ini">'这里是控件事件的配置文件
+'[Name]   事件名称
+'Param   参数表，带前后 () 和返回类型，无返回类型为 Sub
+'Help    注解或帮助文档
+'Msg     消息值（在控件DLL中识辨处理用）
+'Call    调用事件代码（在控件DLL中识辨处理用）
+'New     新建事件时插入的代码，从下一行开始到下个事件之间的所有行内容，不包括&quot;New=&quot;这一行
+</code></pre>
+<p>事件节示例（截取）：</p>
+<pre><code class="language-ini">[BN_Clicked]
+Param=(hWndForm As hWnd, hWndControl As hWnd)
+Help=单击
+Msg=BN_CLICKED
+Call=hWndForm, Cast(HWND, lParam))
+New=
+   'hWndForm    当前窗口的句柄(WIN系统用来识别窗口的一个编号，如果多开本窗口，
+   '            必须 Me.hWndForm = hWndForm 后才可以执行后续操作本窗口的代码)
+   'hWndControl 当前控件的句柄(也是窗口句柄，……)
+</code></pre>
+<p>要点：
+- <code>Msg</code> 是 Windows 消息/通知常量，Pro*.dll 据此拦截消息并分发；
+- <code>Call</code> 是转发给用户事件函数的实参表达式（从 wParam/lParam 拆包）；
+- <code>New=</code> 之后到下一事件之前的内容，是用户在 IDE 里"新建事件"时自动插入的代码模板（含注释说明与示例）。</p>
+<p>带结构体参数与返回值的事件（Button 的自绘事件，<code>New=</code> 里是完整 NM_CUSTOMDRAW 绘图阶段/返回值说明，此处截取）：</p>
+<pre><code class="language-ini">[NM_CustomDraw]
+Param=(hWndForm As hWnd, hWndControl As hWnd,NM As NMCUSTOMDRAW) As LResult
+Msg=NM_CUSTOMDRAW
+Call=hWndForm, Cast(HWND, lParam),*CPtr(NMCUSTOMDRAW Ptr, lParam))
+New=
+   'NM.dwDrawStage 当前绘图阶段。CDDS_POSTERASE / CDDS_POSTPAINT / CDDS_PREERASE / CDDS_PREPAINT ...
+   Function = FALSE ' 您的应用程序可以返回的值取决于当前的绘图阶段。
+</code></pre>
+<p>虚拟控件 YFbutton 的事件使用 <code>WM_USER + 101</code> 自定义消息，且没有控件句柄参数：</p>
+<pre><code class="language-ini">[Clicked]
+Param=(hWndForm As hWnd )
+Help=用户点击了按钮
+Msg=WM_USER + 101
+Call=hWndForm)
+New=
+   'hWndForm    当前窗口的句柄(……)
+</code></pre>
+<p>功能组件 SQLite3 的事件用自定义编号 11/12 分发：</p>
+<pre><code class="language-ini">[SqlString]
+Param=(hWndForm As hWnd, Sql_Utf8 as String)As Long
+Help=所有SQL命令
+Msg=11
+Call=hWndForm, *CPtr(String Ptr, wParam))
+New=
+   '数据库所以操作都要用SQL命令来完成，在数据库执行命令前，这里先产生事件。
+   Function = FALSE ' 如果想阻止执行SQL，则应返回 TRUE 。可以直接修改 SQL 内容，执行你的新命令。
+
+[ErrorOut]
+Param=(hWndForm As hWnd, ErrorTxt as String)
+Help=发生任何错误时
+Msg=12
+Call=hWndForm, *CPtr(String Ptr, wParam))
+</code></pre>
+<h3 id="25-dll">2.5 DLL 的作用</h3>
+<ul>
+<li><code>Pro***.dll</code> 由 VFB 主程序（IDE）加载，承担两件事：</li>
+<li><strong>编辑时</strong>：在窗体设计器里创建控件、显示控件外观、响应属性修改；</li>
+<li><strong>编译时</strong>：生成控件实例化/事件绑定代码、复制 Lib 目录中的 DLL/静态库、把 Cls*.inc 加入用户编译。</li>
+<li>事件分发也依赖 DLL：<code>Event.ini</code> 的 <code>Msg</code>（如 <code>BN_CLICKED</code>、<code>WM_USER + 101</code>、<code>11</code>）在 DLL 里被识辨，命中后按 <code>Call</code> 表达式调用用户事件函数。</li>
+<li>官方控件包的 <code>[Code]</code> 文件夹里有该 DLL 的完整 VFB 工程（如 <code>SQLite3/Code/SQLite3_dll.ffp</code>），可以"用 VFB 打开编译"，即官方控件的 IDE 侧逻辑本身就是 VFB 工程写的。</li>
+</ul>
+<hr />
+<h2 id="button">第三节：控件类源码组织方式（以 Button 等为例）</h2>
+<h3 id="31-class_controlbuttonclsbuttoninc-53">3.1 普通控件：继承 Class_Control（Button/clsButton.inc，全文 53 行，真实摘录）</h3>
+<pre><code class="language-freebasic">Type Class_Button Extends Class_Control
+    Declare Property Caption() As StringW                '返回/设置控件中的文本
+    Declare Property Caption(sText As Wstring)
+    Declare Sub Click() '模拟用户点击了这个按钮
+    Declare Sub IcoRes(nResImg As String) '设置 图像资源名，…… 空名称，将去掉图标
+End Type
+
+Property Class_Button.Caption() As StringW
+  Return AfxGetWindowText(hWndControl)
+End Property
+Property Class_Button.Caption(sText As WString )
+  AfxSetWindowText  hWndControl, sText
+End Property
+Sub Class_Button.Click() '模拟用户点击了这个按钮
+  SendMessage(hWndControl, BM_CLICK, 0, 0)
+End Sub
+Sub Class_Button.IcoRes(nResImg As String)
+   If Len(nResImg) = 0 Then
+      AfxRemoveWindowStyle hWndControl, BS_ICON
+      SendMessage(hWndControl, BM_SETIMAGE, IMAGE_ICON, Cast(lParam, 0))
+      Return
+   End If
+   ...
+End Sub
+</code></pre>
+<p>组织特点：
+- <code>Extends Class_Control</code> 获得公共能力：<code>hWndControl</code>、<code>GetFP()</code>（取控件数据指针 <code>FormControlsPro_TYPE</code>）、事件发送等；
+- 属性大多是对 Win32 API 的薄封装（<code>AfxGetWindowText/AfxSetWindowText/SendMessage</code>，AFX 前缀函数来自 CWindow/WinFBX 框架）；
+- 用户在代码里写 <code>Command1.Caption = "xxx"</code> 即命中这些 Property。</p>
+<h3 id="32-class_virtualyfbuttonclsyfbuttoninc527">3.2 虚拟控件：继承 Class_Virtual（YFbutton/ClsYFbutton.inc，527 行，真实摘录）</h3>
+<pre><code class="language-freebasic">Type Class_YFbutton Extends Class_Virtual '属于虚拟控件，是直接画在窗口上的，
+                                          '所有私有属性记录，保存在主窗口中
+   Private : '私有区
+   mRounded        As Long   '
+   mIco            As String '矢量图标字符串
+   mFrameColor     As Long   '边框颜色,保存的是 GDIplue（GDI+）颜色，带透明度 A
+   mFrameWidth     As Long   '线框粗细
+   mMouseMoveColor As Long   '鼠标移动时显示底色
+   mMouseDownColor As Long   '鼠标按下时显示底色
+   mMouse          As Long   '鼠标状态，0=什么都没发生 1=鼠标移动到控件上面 2=鼠标在控件上按下
+   Public : '公共区
+   vIcoColor As String '矢量图标颜色列表，GDI+颜色16进制，如：&quot;FF000000,FFFF1A1A&quot;
+   IcoSize   As Long = 16
+   ...
+   '{代码不提示}
+   Declare Function MsgProcedure(vhWnd As .hWnd, wMsg As UInteger, nwParam As wParam, nlParam As lParam) As LResult
+   Declare Sub Drawing(gg As yGDI, hWndForm As .hWnd, nBackColor As Long) '描绘控件（** VFB系统自用）
+End Type
+
+Function Class_YFbutton.MsgProcedure(vhWnd As .hWnd, wMsg As UInteger, nwParam As wParam, nlParam As lParam) As LResult
+   Dim fp As FormControlsPro_TYPE Ptr = GetFP()
+   If fp Then
+      '鼠标的坐标转换为相对控件
+      Dim As Long xPos = GET_X_LPARAM(nlParam) - DpiScaleI(fp-&gt;nLeft), yPos = GET_Y_LPARAM(nlParam) - DpiScaleI(fp-&gt;nTop)
+      ...
+      Select Case wMsg
+         Case WM_TIMER '用于鼠标移出控件侦察
+         Case WM_LBUTTONDOWN, WM_LBUTTONDBLCLK ...
+</code></pre>
+<p>与普通控件的关键差异：
+- <strong>没有自己的窗口句柄</strong>，鼠标消息从父窗口转发进来，<code>MsgProcedure</code> 里用 <code>fp-&gt;nLeft/nTop/nWidth/nHeight</code> 判断鼠标是否落在控件矩形内；
+- 必须实现 <code>Drawing(gg As yGDI, ...)</code> 由系统回调自绘（GDI+）；
+- 颜色属性成对提供：<code>ForeColor</code>（BGR 长整型）与 <code>ForeColorGDIplue</code>（ARGB 带透明度）；
+- 注释里大量使用 <code>{=...}</code> 标记给 IDE 代码提示用，<code>'{代码不提示}</code> 控制提示范围。</p>
+<h3 id="33-sqlite3clssqlite3inc1163">3.3 功能组件：无外观，纯逻辑类（SQLite3/ClsSqlite3.inc，1163 行，真实摘录）</h3>
+<pre><code class="language-freebasic">#include Once &quot;sqlite3.bi&quot;
+
+Type Class_SQLite3
+   Private :
+   m_hWndForm  As hWnd   '控件句柄
+   m_IDC       As Long   '控件IDC
+   ErrStr      As String '输出错误信息
+   Transaction As Long   '是否开启事务
+   EventsEn    As Long   '&lt;&gt;0 时 为内部查询，不产生查询事件
+   Declare Function GetFP() As FormControlsPro_TYPE Ptr '返回控件保存数据的指针
+   Declare Function Event_Send(code As Long, Event_Data As String) As Long ' 发送事件
+   Public :
+   Declare Property hWndForm() As .hWnd / IDC() As Long / Tag() As StringW
+   Declare Function Open(sFileName As Wstring, Password As Wstring = &quot;&quot;) As BOOLEAN '打开数据库
+   Declare Function MemOpen(...) As Boolean      '打开内存数据库
+   Declare Function MemSave() As Boolean          '把内存数据库保存回文件中
+   Declare Function Find(Table As Wstring, Cond As Wstring, rs_Utf8() As String, ...) As Long
+   Declare Function FindOne(...) / FindOnly(...) / Insert(...) / Update(...) / DeleteItem(...) / Count(...) / Exec(...)
+   Declare Function INIgetKey(...) / INIsetKey(...) '用数据库保存软件配置，类似INI
+   ...
+End Type
+</code></pre>
+<p>实现要点（真实摘录 <code>Open</code> 实现）：</p>
+<pre><code class="language-freebasic">Function Class_SQLite3.Open(sFileName As WString ,Password As WString = &quot;&quot;) As BOOLEAN
+   Dim fp As FormControlsPro_TYPE Ptr = GetFP()
+   If fp = 0 Then ErrStr = &quot;无初始化&quot; : This.Event_Send(12 ,ErrStr) : Return False
+   ...
+   r = sqlite3_open(StrPtr(sFileName_Utf8) ,Cast(Any Ptr ,@fp-&gt;CtlData(0)))
+   If r Then '出错
+      ErrStr = *sqlite3_errmsg(Cast(Any Ptr ,fp-&gt;CtlData(0)))
+      ErrStr = Utf8toStr(ErrStr) : This.Event_Send(12 ,ErrStr)
+      sqlite3_close(Cast(Any Ptr ,fp-&gt;CtlData(0)))
+      Return False
+   End If
+   ...
+</code></pre>
+<ul>
+<li>数据句柄存在 <code>fp-&gt;CtlData(n)</code>（控件 DLL 为每个控件实例分配的数据区），不依赖窗口；</li>
+<li>错误通过 <code>Event_Send(12, ErrStr)</code> 转成 <code>ErrorOut</code> 事件（对应 Event.ini 里 Msg=12）；</li>
+<li>附带 <code>sqlite3.bi</code> 头文件与 <code>lib/32</code>、<code>lib/64</code>（含"静态库"子目录），编译时自动链接。</li>
+</ul>
+<h3 id="34-templateprojectcontrol">3.4 控件类源码模板（template/project/Control 下的官方骨架）</h3>
+<p>template/project/Control 按三种控件类型给出空模板文件夹（目录名即说明）：</p>
+<pre><code>1.普通控件（有单独窗口句柄的常规控件）/  → Attribute.ini、Event.ini、ClsTemplate.inc、Code/
+2.虚拟控件（直接画窗口，无句柄）/
+3.组件（只有功能，无任何显示）/
+</code></pre>
+<p><code>ClsTemplate.inc</code> 骨架（真实摘录）：</p>
+<pre><code class="language-freebasic">'控件类
+'注意： hWnd 成员存在 Class_Control 类里，因此使用 API的类型 hWnd 需要前面加个点 .hWnd
+
+Type Class_Template Extends Class_Control
+   Private : '私有区
+   Declare Function GetAn(xPos As Long ,yPos As Long) As Long
+   Declare Sub TabPainting(vhWnd As .hWnd) ' 绘画（控件自用）
+   Public : '公共区
+   '{代码不提示}
+   Declare Function MsgProcedure(vhWnd As .hWnd ,wMsg As UInteger ,nwParam As wParam ,nlParam As lParam) As LResult
+   Declare Constructor '创建时
+   Declare Sub UnLoadControl() ' 当窗口被销毁时，最后需要清理的工作，由控件内部调用。
+End Type
+
+Constructor Class_Template
+   '注意：由于窗口类是永久的，全局变量，因此这里从开软件到关软件只执行1次。
+End Constructor
+
+Sub Class_Template.UnLoadControl()
+   Dim fp As FormControlsPro_TYPE Ptr = vfb_Get_Control_Ptr(hWndControl)
+   If fp Then
+      '1，每次窗口销毁  就执行1次
+   End If
+End Sub
+
+Function Class_Template.MsgProcedure(vhWnd As .hWnd ,wMsg As UInteger ,nwParam As wParam ,nlParam As lParam) As LResult
+   Select Case wMsg
+      Case WM_PAINT
+         This.TabPainting(vhWnd)
+         Return True
+      Case WM_USER + 200 '预防多线程操作控件，需要发消息处理
+      Case WM_MOUSEMOVE
+         Dim entTrack As tagTRACKMOUSEEVENT   'TrackMouseEvent 实现鼠标移出侦察
+         ...
+</code></pre>
+<hr />
+<h2 id="frm">第四节：.frm 窗体文件格式剖析</h2>
+<h3 id="41-visualfreebasic_formtemplatenew">4.1 新格式：#VisualFreeBasic_Form#（template/new 模板）</h3>
+<p><code>1.标准空窗口【模板】.frm</code> 的结构（真实摘录）：</p>
+<pre><code>#VisualFreeBasic_Form#  Version=5.0.0
+Locked=0
+
+[Form]
+Name=Form1
+ClassStyle=CS_VREDRAW,CS_HREDRAW,CS_DBLCLKS
+WinStyle=WS_POPUP,WS_THICKFRAME,WS_CAPTION,WS_SYSMENU,...,WS_EX_RIGHTSCROLLBAR
+Styles=3 - 常规窗口
+Icon=
+Caption=Form1
+Enabled=True
+StartPosition=1 - 屏幕中心
+Left=0 / Top=0 / Width=420 / Height=300
+Child=False
+MdiChild=False
+TitleBar=True / SizeBox=True / SysMenu=True / MaximizeBox=True
+...
+TransColor=SYS,25          ← 颜色格式&quot;SYS,索引&quot;（系统色）或 R,G,B
+BackColor=SYS,15
+AcceptFiles=False
+
+[AllCode]
+'这是标准的工程模版，你也可做自己的模版。
+'写好工程，复制全部文件到VFB软件文件夹里【template】里即可，
+'子文件夹名为 VFB新建工程里显示的名称
+'快去打造属于你自己的工程模版吧。
+</code></pre>
+<p><code>2.子窗口【模板】.frm</code> 的差异（真实摘录关键字段）：<code>Version=5.5.6</code>、<code>Child=True</code>、<code>TitleBar=False</code>、<code>Style=0 - 无边框</code>、<code>WinStyle</code> 末尾带 <code>WS_CHILD</code>，另有 <code>ClassName=</code>、<code>TopMost=False</code>、<code>NoActivate=False</code>、<code>Shadow=0 - 无阴影</code> 等子窗口专属字段。</p>
+<h3 id="42-frmcontrolimagelistcodeformsimgeditfrmversion600">4.2 带控件的真实 .frm（Control/ImageList/Code/forms/ImgEdit.frm，Version=6.0.0）</h3>
+<p>结构规律：<strong>每个控件一个 <code>[控件类名]</code> 节</strong>，依次排列；最后是 <code>[AllCode]</code>。</p>
+<pre><code>#VisualFreeBasic_Form#  Version=6.0.0
+Locked=0
+
+[Form]
+Name=ImgEdit
+ClassStyle=CS_VREDRAW,CS_HREDRAW,CS_DBLCLKS
+ClassName=
+WinStyle=WS_CAPTION,WS_SYSMENU,...,WS_POPUP
+Style=3 - 常规窗口
+Icon=confg_32.ico|ICON_CONFG_32          ← 图标&quot;文件名|资源名&quot;
+Caption=图像列表编辑
+...
+</code></pre>
+<p>控件节按类名命名（<code>[ListBox]</code>、<code>[Frame]</code>、<code>[Image]</code>、<code>[Button]</code>...），节内是该控件在 Attribute.ini 中定义的全部属性当前值：</p>
+<pre><code>[ListBox]
+Name=List1
+Index=-1                    ← 控件数组索引
+Style=0 - 单选
+BStyle=3 - 凹边框
+OwnDraw=1 - 固定行高自绘
+ItemHeight=18
+Font=微软雅黑,9
+Left=7
+Top=6
+Width=251
+Height=426
+Layout=0 - 不锚定
+
+[Frame]
+Name=Frame1
+Caption=1:1 图像预览
+Fillet=5                    ← 圆角（YF 美化属性）
+BorderWidth=1
+BorderColor=SYS,16
+</code></pre>
+<p><code>[AllCode]</code> 节存放窗体与控件事件代码，命名规则 <code>窗体名_控件名_事件名</code>（真实摘录）：</p>
+<pre><code class="language-freebasic">[AllCode]
+Dim Shared ImgEditList() As String , ImgEditX As Long ' Z 正在设置  X 被修改
+
+Sub ImgEdit_Command3_BN_Clicked(hWndForm As hWnd, hWndControl As hWnd)  '单击
+    Me.Close
+End Sub
+
+Sub ImgEdit_Shown(hWndForm As hWnd, UserData As Integer) '窗口完全显示后。
+   ...
+   Image1.Move DpiScaleI(331-ww/2),DpiScaleI(67-hh/2),DpiScaleI(ww),DpiScaleI(hh)
+</code></pre>
+<h3 id="43-firefly_form">4.3 旧格式对照：#FireFly_Form</h3>
+<p>旧工程（如 <code>Projects/ExProject/综合例题/ListView自绘例题/forms/Form2.frm</code>，Version=3.91）是 FireFly 时代格式，节名为 <code>[ControlType] 控件类型 | PropertyCount=n | zorder=n | tabindex=n</code>，属性名小写下划线风格（<code>windowstyles</code>、<code>startupposition</code>），控件类型名也不同（<code>CommandButton</code>）。VFB 新格式已改为"每个控件一个独立 [类型] 节 + Pascal 命名属性"。</p>
+<h3 id="44-new">4.4 其他 new 模板</h3>
+<p><code>空模块【模板】.inc</code>、<code>空资源【模板】.rc</code> 均为空文件（占位模板）。模板注释明示了自制模板方法：<strong>写好工程，复制全部文件到 VFB 软件文件夹里的 template/，子文件夹名即新建工程里显示的名称</strong>。</p>
+<hr />
+<h2 id="templateproject">第五节：template/project 各框架用途</h2>
+<p>每个框架文件夹含 <code>config.txt</code>，格式为 4 行：<strong>名称 / 类型编号 / 图标字符串 / 描述</strong>。类型编号：1=VFB 内置框架，2=第三方 UI 框架，3=纯代码，4=控件，5=插件，6=代码库。</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>类型编号</th>
+<th>用途（摘录 config.txt）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VisualFreeBasic</strong></td>
+<td>1</td>
+<td>"VisualFreeBasic内置的框架，隐藏在VFB软件操作之中，VFB负责维护和自动处理，用户不需要了解框架……底层使用W9框架，底层代码采用模板形式和源码方式保存在软件中，可以更新和增强。" 子目录：<code>1.Windows</code>、<code>2.DLL</code>、<code>3.console</code>、<code>EXE勇芳</code>、<code>消息注入DLL</code>、<code>鼠标精灵模板</code>，每个子目录是一个含 <code>.ffp</code> 工程文件的完整项目骨架（forms/images/modules/release/release64）</td>
+</tr>
+<tr>
+<td><strong>Window9</strong></td>
+<td>2</td>
+<td>"俄国人做的UI框架，包含大多数控件。"（网站 users.freebasic-portal.de/freebasicru）。例题：<code>Win9.bas</code>、<code>2D_Draw.bas</code>、<code>3D_OpenGl.bas</code></td>
+</tr>
+<tr>
+<td><strong>CWindow</strong></td>
+<td>2</td>
+<td>"JoséRoca创建的FreeBASIC很棒的Windows框架。数百个与Windows编程相关的函数和类……对应库文件为 AFX，函数名称一般开头都带 AFX。同时还制作了众多Win系统中使用的类对象，这些统称为：WinFBX"。例题：<code>CW_COMMCTRL_Button.bas</code>、<code>CW_COMDLG_OpenFileDialog.bas</code>、<code>CW_COM_ExplorerBrowser.bas</code>、<code>CW_CWebCtx_WebGUI.bas</code>、<code>GLCTX_3DShapes.bas</code></td>
+</tr>
+<tr>
+<td><strong>SDK</strong></td>
+<td>2</td>
+<td>"windows操作系统下的标准窗口UI框架，所有在Win系统中使用的框架，最底层都是使用这个框架……全程使用系统API，不需要任何支持库，生产的EXE文件非常小"。例题：<code>SDK_HelloWorld.bas</code></td>
+</tr>
+<tr>
+<td><strong>LCUI</strong></td>
+<td>2</td>
+<td>"LCUI 是一个用 C 语言编写的用于构建图形用户界面的库……类似网页创建的窗口页面。"（lcui.org）。例题：<code>LCUI例题.bas</code></td>
+</tr>
+<tr>
+<td><strong>MyFbFramework</strong></td>
+<td>2</td>
+<td>"模仿 vb.net 编程方式做的跨平台 UI 框架，目前共有83个公用类，控件。"（gitee.com/avata/MyFbFramework）。例题：<code>Hello.bas</code>、<code>HelloForm.bas</code>、<code>ListView.bas</code></td>
+</tr>
+<tr>
+<td><strong>BAS</strong></td>
+<td>3</td>
+<td>"无框架纯BAS代码 / 不使用任何框架，纯FreeBasic代码"，模板文件 <code>标准空白BAS工程模板.bas</code></td>
+</tr>
+<tr>
+<td><strong>Control</strong></td>
+<td>4</td>
+<td>"VisualFreeBasic控件"——<strong>自制控件工程模板</strong>，按三种类型各一个模板文件夹：<code>1.普通控件（有单独窗口句柄的常规控件）</code>、<code>2.虚拟控件（直接画窗口，无句柄）</code>、<code>3.组件（只有功能，无任何显示）</code>，内含 Attribute.ini/Event.ini/ClsTemplate.inc/Code(Template.ffp)</td>
+</tr>
+<tr>
+<td><strong>Plugins</strong></td>
+<td>5</td>
+<td>"VisualFreeBasic插件"，含子目录 <code>默认空插件</code></td>
+</tr>
+<tr>
+<td><strong>MyCode</strong></td>
+<td>6</td>
+<td>"代码库……这里写的函数将出现在'代码库'里面。提供平时写代码直接调用。……无需引用，VFB将用到的函数代码自动引用到你的工程中，不需要你写任何代码和任何操作。"</td>
+</tr>
+</tbody>
+</table>
+<p>注意：控件类源码中大量 <code>Afx*</code> 函数即来自 CWindow(WinFBX) 框架；VFB 内置框架底层是 Window9——三个框架与控件体系是配套关系。</p>
+<hr />
+<h2 id="_18">第六节：自制控件步骤指南</h2>
+<p>综合《控件文件夹说明.txt》（原文明确"参考这里的源码和配置，自己随时创造出控件来"）、template/project/Control 的三种模板、以及 Button/YFbutton/SQLite3 的实例，自制一个 VFB 控件的步骤为：</p>
+<h3 id="1_1">步骤 1：确定控件类型（三选一）</h3>
+<ul>
+<li><strong>普通控件</strong>：有单独窗口句柄的常规控件（封装 Win32 控件或自建窗口类），类继承 <code>Class_Control</code>；</li>
+<li><strong>虚拟控件</strong>：直接画在窗口上、无句柄（自绘美化类），类继承 <code>Class_Virtual</code>，需实现 <code>Drawing()</code>，私有状态存主窗口；</li>
+<li><strong>组件</strong>：只有功能、无任何显示（如 SQLite3），类不依赖窗口，数据存 <code>fp-&gt;CtlData(n)</code>。</li>
+</ul>
+<h3 id="2_1">步骤 2：创建控件文件夹</h3>
+<p>在 <code>Control/</code> 下新建文件夹（文件夹名即控件名），放入：
+1. <code>Settings.ini</code>（UTF-16）——<code>Name/Group/Sort/Tips/ProLib/Ico</code>；
+2. <code>Attribute.ini</code>（UTF-16）——逐个属性定义 <code>[Name]/LocalName/Type/Help/Default/AllList</code>；
+3. <code>Event.ini</code>（UTF-16）——逐个事件定义 <code>[Name]/Param/Help/Msg/Call/New</code>；
+4. <code>Cls***.inc</code>（<strong>ANSI/GBK</strong>，标识符不能用中文）——控件类源码；
+5. <code>Pro***.dll</code>——IDE 编辑/编译处理 DLL（官方做法：在 <code>[Code]</code> 里放该 DLL 的 VFB 工程源码）；
+6. 可选：与文件夹同名的 <code>.ico</code>、<code>Lib/32/64</code> 库目录、<code>Languages.txt</code>。</p>
+<h3 id="3_1">步骤 3：编写三个配置文件</h3>
+<ul>
+<li>属性表照抄 Button/Attribute.ini 的字段模式；Type 取值 0-8（数字/文本/选择/颜色/字体/图像/图标/选图像控件/帮助）；</li>
+<li>事件表关键是三件事：<code>Msg</code>（要拦截的消息，可用 <code>WM_USER+n</code> 自定义或组件自定义编号）、<code>Call</code>（wParam/lParam 拆包表达式）、<code>New=</code>（用户新建事件时自动插入的代码与注释模板）。</li>
+</ul>
+<h3 id="4-clsinc">步骤 4：编写控件类 Cls***.inc</h3>
+<ul>
+<li>以模板 <code>template/project/Control/1.普通控件（...）/ClsTemplate.inc</code> 为骨架；</li>
+<li><code>Extends Class_Control / Class_Virtual</code>；私有字段放 <code>Private:</code> 区，对外 API 用 <code>Declare Property/Sub/Function</code>；</li>
+<li>用注释 <code>{=...}</code> 标注枚举值供 IDE 代码提示；<code>'{代码不提示}</code> / <code>'{代码可提示}</code> 控制提示范围；</li>
+<li>需要消息级处理时实现 <code>MsgProcedure(vhWnd, wMsg, wParam, lParam)</code>；窗口销毁清理写进 <code>UnLoadControl()</code>；</li>
+<li>保存编辑后，VFB 自动生成 <code>Cls***e.inc</code>（中文代码翻译版）参加编译。</li>
+</ul>
+<h3 id="5-prodllide">步骤 5：实现 Pro***.dll（IDE 侧）</h3>
+<ul>
+<li>参考官方 <code>[Code]</code> 文件夹里的 <code>*_dll.ffp</code> 工程（如 SQLite3_dll.ffp）；</li>
+<li>负责设计时创建/显示控件、响应属性修改、编译时生成实例化与事件绑定代码；</li>
+<li>Event.ini 的 <code>Msg/Call</code> 字段要与此 DLL 的消息分发逻辑一一对应。</li>
+</ul>
+<h3 id="6">步骤 6：调试与分发</h3>
+<ul>
+<li>放好库文件：DLL 会自动复制到编译输出目录，静态库目录自动加入搜索路径（<code>Lib/32</code>、<code>Lib/64</code>）；</li>
+<li>在 IDE 控件面板确认分组/排序/图标（无 .ico 时用 Settings.ini 的 Ico 字体图标串）；</li>
+<li>验证"新建事件"插入的模板代码、多开窗口场景（<code>Me.hWndForm = hWndForm</code>）；</li>
+<li>若要做成工程/窗体模板，则把写好的工程复制到 <code>template/</code>（窗体模板放 <code>template/new/</code>，工程框架放 <code>template/project/</code> 并写 4 行 <code>config.txt</code>）。</li>
+</ul>
+<h3 id="_19">编码/格式红线（易错点汇总）</h3>
+<ol>
+<li><code>Settings.ini / Attribute.ini / Event.ini</code> 用 Unicode（实测 UTF-16LE 带 BOM），<code>Cls*.inc</code> 必须 ANSI/GBK；</li>
+<li><code>.frm</code> 首行必须是 <code>#VisualFreeBasic_Form#  Version=x.x.x</code>，控件节名=控件类名，事件代码节为 <code>[AllCode]</code>；</li>
+<li>控件名不能与内置名冲突（如不能单独叫 <code>SQLite3</code>）；</li>
+<li>虚拟控件的事件回调没有 <code>hWndControl</code>，坐标需用 <code>DpiScaleI(fp-&gt;nLeft)</code> 自行换算；</li>
+<li>颜色值注意两套体系：BGR 长整型（<code>BGR(r,g,b)</code>）与 GDI+ ARGB（<code>RGBA(r,g,b,a)</code>）。</li>
+</ol>
+<hr />
+<h1 id="window9-projects-window9">典型示例与 Window9 库（提炼自 Projects/ 与 window9 库）</h1>
+<blockquote>
+<p>资料来源：
+- <code>Projects/ExProject/综合例题/</code>（33 个 VFB GUI 示例工程，每个含 <code>.ffp</code> 工程文件与 <code>forms/*.frm</code>、<code>modules/*.inc</code>）
+- <code>Projects/ExProject/纯代码例题/</code>（10 个分类的纯 FreeBasic 代码示例）
+- <code>Projects/ExProject/window9库源码/</code>（Window9 库：<code>window9.bi</code> 声明 + <code>inc/</code> 309 个实现文件 + <code>Window9.bas</code> VFB 工程）
+- <code>.workbuddy/chm_extract/window9/</code>（window9.chm 提取的 668 个 HTML 参考页 + <code>window9.hhc</code> 目录，共 613 个函数条目）</p>
+<p>本文所有代码片段均为真实摘录，注明出处文件。</p>
+</blockquote>
+<hr />
+<h2 id="_20">第一节 综合例题项目总览</h2>
+<p>综合例题共 33 个项目（实际目录清单）：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>项目</th>
+<th>一句话功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>基础方法例题</td>
+<td>VFB 入门总纲：控件类/函数双用法、多窗口、模态、弹出菜单、OwnerDraw 自绘、内存 DC 绘图</td>
+</tr>
+<tr>
+<td>2</td>
+<td>sqlite数据库</td>
+<td>用 SQLiteBox 控件打开 .db 文件并执行 SQL 查询，结果二维数组遍历输出</td>
+</tr>
+<tr>
+<td>3</td>
+<td>miniblink写HTM界面例题</td>
+<td>用 miniblink 内核加载本地 HTML 作为软件界面，JS 与本地函数互相调用（<code>wkeJsBindFunction</code>）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>用户控件制作例题</td>
+<td>纯 GDI/GDI+ 自绘"工程标签 Tab"控件（YFproTab 类），演示 VFB 用户控件完整模式</td>
+</tr>
+<tr>
+<td>5</td>
+<td>开发DLL例题</td>
+<td>用 VFB 编译 DLL：<code>Export</code> 导出函数、DLL 加载/卸载入口、FB DLL 符号说明</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ListView自绘例题</td>
+<td><code>NM_CUSTOMDRAW</code> 消息逐格自绘 ListView，单元格内画进度条（游戏血条/蓝条风格）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>调试输出窗口</td>
+<td>自制屏幕底部调试输出窗（自绘 ListBox 环形缓冲 1000 条 + 右键复制菜单）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>进程通信之内存共享例题</td>
+<td><code>CreateFileMapping</code>/<code>MapViewOfFile</code> 共享内存，跨进程读写数据</td>
+</tr>
+<tr>
+<td>9</td>
+<td>调用DLL例题</td>
+<td>EXE 中声明并调用外部 DLL 函数</td>
+</tr>
+<tr>
+<td>10</td>
+<td>FB写DLL给VB调用</td>
+<td>生成供 VB 调用的 DLL（导出名与符号处理）</td>
+</tr>
+<tr>
+<td>11</td>
+<td>VFB免注册调用大漠例子</td>
+<td>免 COM 注册调用大漠插件（内存加载 DLL + 直接取函数地址）</td>
+</tr>
+<tr>
+<td>12</td>
+<td>hookAPI</td>
+<td>API 钩子演示</td>
+</tr>
+<tr>
+<td>13</td>
+<td>mCtrl控件例题</td>
+<td>mCtrl 第三方控件库的使用</td>
+</tr>
+<tr>
+<td>14</td>
+<td>ComDemo2.2修改版</td>
+<td>COM 组件调用演示</td>
+</tr>
+<tr>
+<td>15</td>
+<td>ADO例题</td>
+<td>ADO 数据库连接访问</td>
+</tr>
+<tr>
+<td>16</td>
+<td>测试Sqlite3类</td>
+<td>以类方式封装 sqlite3 C API 的测试</td>
+</tr>
+<tr>
+<td>17</td>
+<td>RichTextBox鼠标取词</td>
+<td>RichEdit 控件中取鼠标所在位置的词</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ListView自绘例题</td>
+<td>（见第 6 项）</td>
+</tr>
+<tr>
+<td>19</td>
+<td>TreeView控件基本用法</td>
+<td>树视图添加/遍历节点</td>
+</tr>
+<tr>
+<td>20</td>
+<td>VFB5启动画面例题</td>
+<td>软件启动画面（Splash）制作</td>
+</tr>
+<tr>
+<td>21</td>
+<td>VFB_Combo控件按键事件</td>
+<td>ComboBox 按键事件处理</td>
+</tr>
+<tr>
+<td>22</td>
+<td>PNG窗口例题</td>
+<td>GDI+ 半透明/异形 PNG 贴图窗口</td>
+</tr>
+<tr>
+<td>23</td>
+<td>GDI动画-局部绘画-等待加载例题演示</td>
+<td>局部重绘 + 定时器驱动的加载动画</td>
+</tr>
+<tr>
+<td>24</td>
+<td>GDI类测试</td>
+<td>yGDI 自绘类用法测试</td>
+</tr>
+<tr>
+<td>25</td>
+<td>电子琴</td>
+<td>Beep/音频 API 模拟电子琴按键发声</td>
+</tr>
+<tr>
+<td>26</td>
+<td>网络测试</td>
+<td>网络 API 基本测试</td>
+</tr>
+<tr>
+<td>27</td>
+<td>自动校时</td>
+<td>联网获取标准时间并校正系统时间</td>
+</tr>
+<tr>
+<td>28</td>
+<td>获取网卡信息</td>
+<td>枚举本机网卡信息</td>
+</tr>
+<tr>
+<td>29</td>
+<td>从EXE里提取图标</td>
+<td>提取 EXE 内嵌图标资源</td>
+</tr>
+<tr>
+<td>30</td>
+<td>从系统DLL里获取图标</td>
+<td>从 shell32 等系统 DLL 提取图标</td>
+</tr>
+<tr>
+<td>31</td>
+<td>正则表达式</td>
+<td>VFB 内置正则表达式库用法</td>
+</tr>
+<tr>
+<td>32</td>
+<td>通用数字签名软件</td>
+<td>文件 MD5/签名计算工具软件</td>
+</tr>
+<tr>
+<td>33</td>
+<td>鼠标精灵</td>
+<td>模拟鼠标操作（SendInput/mouse_event）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：目录名以实际为准；个别项目（如 ListView自绘）含多个备份目录 <code>bak/</code>，分析时以 <code>forms/</code> 最新代码为准。</p>
+</blockquote>
+<hr />
+<h2 id="_21">第二节 六个代表项目深度解析</h2>
+<h3 id="21-vfb">2.1 基础方法例题（VFB 入门总纲）</h3>
+<p><strong>功能</strong>：一个窗口内集中演示 VFB 最常用的操作——列表框增删项、显示第二个窗口（普通/模态）、改窗口标题、全局变量、弹出菜单、OwnerDraw 自绘 ListBox、Picture 控件内存 DC 绘图、窗口尺寸事件中控件随动。</p>
+<p><strong>技术要点</strong>
+1. <strong>类方式 vs 函数方式</strong>：同一操作有两种写法，类方式 <code>List1.AddItem(bb)</code>，函数方式 <code>FF_ListBox_AddString(HWND_FORM1_LIST1, bb)</code>。示例把两种都写出来并注释其中一种。
+2. <strong>事件函数命名规则</strong>：<code>Form1_Command1_BN_Clicked</code>、<code>Form1_WM_Create</code>、<code>Form1_WM_Size</code>、<code>Form1_Custom</code> 等，VFB 按名字自动挂接事件。
+3. <strong>全局变量</strong>：<code>Dim Shared</code>（forms/Form1.frm:375）。
+4. <strong>弹出菜单</strong>：WM_Create 里 <code>CreatePopupMenu</code> + <code>AddMenu</code>/<code>AppendMenu</code>，点击时 <code>GetCursorPos</code> + <code>TrackPopupMenu</code>，WM_Command 里按 ID 分发。
+5. <strong>OwnerDraw 自绘 ListBox</strong>：窗口级 <code>Form1_Custom</code> 拦截 <code>WM_DRAWITEM</code>，用 <code>DRAWITEMSTRUCT Ptr</code> 处理选中/未选中两种背景，<code>DrawIconEx</code> 画资源图标。
+6. <strong>内存 DC 防闪烁绘图</strong>：<code>CMemBmp</code> 类先画内存 DC 再 <code>BitBlt</code> 输出。
+7. <strong>高 DPI</strong>：所有坐标用 <code>AfxScaleX/AfxScaleY</code> 缩放。</p>
+<p><strong>核心代码摘录</strong>（forms/Form1.frm）</p>
+<pre><code class="language-freebasic">Sub Form1_Command1_BN_Clicked(hWndForm As hWnd, hWndControl As hWnd)  '单击
+  Dim As Long i, a
+  Dim bb As String
+  List1.Clear      '   删除列表框中所有项目
+  For i = 1 To 10
+      bb = Str(Rnd)
+      Print bb    '调试输出，只是看看 在DOS窗口显示，如果不要DOS，在工程属性里设置
+      a = List1.AddItem(bb)    '将字符串添加到列表框控件
+      List1.ItemData(a) = i  '设置与列表框中指定项目相关联的 32 位值。
+  Next
+End Sub
+
+'内存DC绘图（WM_Paint 事件）
+Function Form1_Picture1_WM_Paint(hWndForm As hWnd, hWndControl As hWnd) As LResult
+  Dim nDC As hDC
+  Dim ps As PAINTSTRUCT
+  Dim As Long w, h
+  nDC = BeginPaint(hWndControl, @ps) '获取需要绘画DC，推荐此方法，绘图效率高
+  FF_Control_GetSize(hWndControl, w, h)
+  Dim pMemBmp As CMemBmp = CMemBmp(w, h)  '创建内存DC，先画内存DC，加速画画速度，避免产生闪耀
+  DrawFrame(pMemBmp.GetMemDC, 0, 0, w + 1, h + 1, &amp;HFF80FF)
+  TextOut1(pMemBmp.GetMemDC, 10, 10, &quot;漂亮的，个性的要自绘&quot;)
+  BitBlt ndc, 0, 0, w, h, pMemBmp.GetMemDC, 0, 0, SrcCopy '将内存DC，输出到控件
+  EndPaint(hWndForm, @ps)
+  Function = True
+End Function
+</code></pre>
+<p><strong>能学到什么</strong>：VFB 事件模型全貌、控件双用法、菜单创建、GDI 自绘流程、CMemBmp 双缓冲、DPI 缩放习惯。</p>
+<hr />
+<h3 id="22-sqlite">2.2 sqlite数据库</h3>
+<p><strong>功能</strong>：窗体上放一个 VFB 内置 <code>SQLiteBox</code> 控件，点击按钮打开 <code>test.db</code>，执行 <code>select * from features where id&gt;0 LIMIT 20</code>，把列名和全部内容按二维数组输出到调试窗口。</p>
+<p><strong>技术要点</strong>
+1. <strong>VFB 内置数据库控件</strong>：<code>.frm</code> 中 <code>[sqlite3] Name=SQLiteBox1</code>，无需手写 sqlite3 C API 初始化。
+2. <strong>打开/查询/关闭三步</strong>：<code>Open</code> 返回 0 表示失败；<code>SqlFind(sql, rs())</code> 把结果装入二维字符串数组 <code>rs(行, 列)</code>，<code>rs(0,x)</code> 是列名，数据从 <code>rs(1,x)</code> 开始。
+3. <strong>编码函数引用技巧</strong>：<code>Print StrToWStr("")</code> 强制引用编码函数避免链接报错（示例注释原文说明了这一点）。</p>
+<p><strong>核心代码摘录</strong>（sqlite数据库/forms/Form1.frm）</p>
+<pre><code class="language-freebasic">Sub Form1_Command2_BN_Clicked(hWndForm As hWnd, hWndControl As hWnd)  '单击
+  Dim As Long i, x, y
+  Print StrToWStr(&quot;&quot;)    '如果你代码中没用到此函数，就需要引用下函数，不然会报错
+  Print wStrToUtf8(&quot;&quot;, 0)
+
+  If SQLiteBox1.Open ( App.Path &amp; &quot;test.db&quot;)=0  Then
+      Print &quot;失败&quot;
+      Exit Sub
+  End If
+
+  Dim sql As String, rs() As String
+  Sql = &quot;select * from features where id&gt;0  LIMIT 20&quot;
+  Print  SQLiteBox1.SqlFind ( sql, rs())
+
+  For x = 0 To UBound(rs, 2)
+      Print rs(0, x) &amp; &quot; , &quot; ;      '第一行是列名
+  Next
+  Print
+
+  For y = 1 To UBound(rs, 1)
+      For x = 0 To UBound(rs, 2)
+          Print rs(y, x) &amp; &quot; , &quot; ;
+      Next
+      Print
+  Next
+  SQLiteBox1.Close
+End Sub
+</code></pre>
+<p><strong>能学到什么</strong>：VFB 里最快接入 SQLite 的路径；<code>App.Path</code> 拼接相对路径；二维数组遍历结果集的约定。</p>
+<hr />
+<h3 id="23-miniblinkhtmjs">2.3 miniblink写HTM界面例题（JS 与本地函数互调）</h3>
+<p><strong>功能</strong>：无边框窗口 + miniblink 浏览器控件铺满客户区，加载本地 <code>view/index.html</code> 作为软件 UI；HTML 里的 JS 通过绑定函数 <code>eMsg('close')</code>、<code>eMsg('max')</code>、<code>eShellExec(...)</code> 直接控制本地窗口（关闭/最大化/最小化/菜单）。</p>
+<p><strong>技术要点</strong>
+1. <strong>JS 绑定本地函数</strong>：<code>wkeJsBindFunction("eMsg", @OnMsg, null, 5)</code>，在 WM_Create 中绑定；回调必须 <code>Cdecl</code> 调用约定（miniblink 要求）。
+2. <strong>jsExecState 取参</strong>：<code>jsArgCount(es)</code>、<code>jsArgType(es,0)</code>、<code>jsArg(es,0)</code>、<code>jsToTempString(es,arg0)</code> 返回值用 <code>jsUndefined()</code>。
+3. <strong>本地文件加载</strong>：<code>Miniblink1.LoadFile(App.Path &amp; "view\index.html")</code>，HTML/JS/CSS/图片全部放 release 目录，可引入 vue.js 等前端库（工程内有 vue.js、animate.css）。
+4. <strong>控件随窗口</strong>：WM_Size 里 <code>Miniblink1.Move 0, 0, nWidth, nHeight</code>。
+5. HTML 侧实际调用（真实摘自 view/index.html）：<code>eMsg('move')</code>、<code>eMsg('close')</code>、<code>eMsg('max')</code>、<code>eMsg('min')</code>、<code>eMsg('menu')</code>。</p>
+<p><strong>核心代码摘录</strong>（miniblink写HTM界面例题/forms/Form1.frm）</p>
+<pre><code class="language-freebasic">Sub Form1_WM_Create(hWndForm As hWnd ,UserData As Integer)
+   wkeJsBindFunction(&quot;eMsg&quot; ,@OnMsg ,null ,5)
+   wkeJsBindFunction(&quot;eShellExec&quot; ,@OnShellExec ,NULL ,3)
+   Miniblink1.LoadFile(App.Path &amp; &quot;view\index.html&quot;)
+End Sub
+
+Function onMsg cdecl(es As jsExecState ,param As Any Ptr) as jsValue
+   '注意，必须加 cdecl ，这是 Miniblink调用约定
+   dim argCount As Integer = jsArgCount(es)
+   if argCount &lt; 1 Then return jsUndefined()
+   Dim ntype As jsType = jsArgType(es ,0)
+   if ntype &lt;&gt; JSTYPE_STRING Then return jsUndefined()
+   Dim arg0      As jsValue = jsArg(es ,0)
+   Dim nmsg      As String  = *jsToTempString(es ,arg0)
+   Select Case nmsg
+      Case &quot;close&quot;
+         Me.Close
+      Case &quot;max&quot;
+         Me.WindowState = 2 '最大化
+      Case &quot;min&quot;
+         Me.WindowState = 1 '最小化
+   End Select
+   return jsUndefined()
+End Function
+</code></pre>
+<p><strong>能学到什么</strong>：用网页做现代感 UI（HTML/CSS/JS 全家桶）+ FreeBasic 做本地逻辑的混合开发模式；miniblink 的 JS 绑定 API 全流程。</p>
+<hr />
+<h3 id="24-yfprotab">2.4 用户控件制作例题（YFproTab 标签控件）</h3>
+<p><strong>功能</strong>：完全自绘的"工程标签"控件（模拟 VS 风格 Tab）：支持添加/删除/切换标签、拖出成独立窗口、关闭按钮、下拉列表、字体图标、工具提示；主窗口通过 Custom 消息与控件通信。</p>
+<p><strong>技术要点</strong>
+1. <strong>控件 = 类 + 消息处理</strong>：<code>modules/Module1.Inc</code> 中 <code>Type YFproTab</code> 定义私有状态（鼠标位置/按下状态）与公共方法；<code>MsgProcedure(hWndForm, wMsg, ...)</code> 处理 <code>WM_PAINT</code>/<code>WM_MOUSEMOVE</code>/<code>WM_LBUTTONDOWN</code> 等。
+2. <strong>绑定到窗体上的 Picture 控件</strong>：设计时放一个 Picture（YFproTab1），运行时 <code>YFproTabL.hWndControl = YFproTab1.hWnd</code> 绑定句柄，然后接管其消息。
+3. <strong>yGDI 自绘类</strong>：<code>Dim gg As yGDI = yGDI(hWndControl, cBack, True)</code>，提供 <code>SetColor/Pen/Brush/DrawFrame/DrawTextS/gpDrawEllipse/gpDrawLine/GpDrawPolygon</code> 等 GDI+ 封装。
+4. <strong>跨线程安全</strong>：修改控件状态一律走 <code>SendMessage(hWndControl, WM_USER + 202, ...)</code>（注释原文："为了避免多线程操作控件发生崩溃，需要走消息，简单又方便解决这问题"）。
+5. <strong>事件回传宿主窗口</strong>：控件用 <code>WM_USER+100~105</code> 向宿主发消息，宿主在 <code>Form1_YFproTab1_Custom</code> 里决定是否允许（返回非零阻止）。
+6. <strong>TrackMouseEvent 实现 hover/leave</strong>；<code>GET_X_LPARAM/GET_Y_LPARAM</code> 解析坐标；<code>AfxCreateFont("ICONFONT",12,-1)</code> 字体图标。
+7. <strong>内存字体加载</strong>：<code>AddFontMemResourceEx(StrPtr(ss), Len(ss), 0, @uu)</code> 从资源加载 iconfont.ttf。</p>
+<p><strong>核心代码摘录</strong>（modules/Module1.Inc + forms/Form1.frm）</p>
+<pre><code class="language-freebasic">Function YFproTab.MsgProcedure(hWndForm As hWnd ,wMsg As UInteger ,nwParam As wParam ,nlParam As lParam) As LResult
+   Select Case wMsg
+      Case WM_PAINT
+         This.TabPainting(hWndForm)
+         Return True
+      Case WM_USER + 200 '删除操作
+         Dim vIndex As Long = nlParam
+         If vIndex &gt; -1 AndAlso vIndex &lt;= UBound(TabData) Then
+            If SendMessage(hWndControl ,WM_USER + 100 ,0 ,vIndex) &lt;&gt; 0 Then Return 0 '发送删除事件
+            ...
+            This.Selected = vIndex
+            Return -1
+         End If
+      Case WM_MOUSEMOVE
+         Dim entTrack As tagTRACKMOUSEEVENT
+         entTrack.cbSize      = SizeOf(tagTRACKMOUSEEVENT)
+         entTrack.dwFlags     = TME_LEAVE
+         entTrack.hwndTrack   = hWndControl
+         TrackMouseEvent @entTrack
+         ...
+   End Select
+   Function = 0
+End Function
+
+Sub YFproTab.TabPainting(hWndForm As hWnd) ' 绘画
+   Dim gg As yGDI = yGDI(hWndControl ,cBack ,True) 'WM_PAINT事件里必须用这行初始化 yGDI
+   ...
+   For i = 0 To u
+      aw = gg.GetTextWidth(TabData(i).vName)
+      If TabData(i).vIco Then aw += 20
+      aw += 15 '这里是标签2个空边
+      If i = Index Then
+         gg.SetColor cSelWord
+         gg.Pen 0 ,0
+         gg.Brush cSelBack
+         gg.DrawFrame x ,y ,aw ,28
+      End If
+      gg.DrawTextS x + 25 ,y ,aw - IIf(i = Index And index &gt; 0 ,40 ,25) ,28 ,TabData(i).vName ,DT_CENTER Or DT_VCENTER Or DT_SINGLELINE
+      ...
+   Next
+End Sub
+</code></pre>
+<p>宿主侧事件：</p>
+<pre><code class="language-freebasic">Function Form1_YFproTab1_Custom(hWndForm As hWnd ,hWndControl As hWnd ,wMsg As UInteger ,wParam As wParam ,lParam As lParam) As LResult
+   Select Case wMsg
+      Case WM_USER + 100 '事件：删除一个TAB，lParam 是TAB的索引 ，返回 True 将阻止删除
+         Form2.hWndForm = YFproTabL.TabData(lParam).vWnd
+         Form2.Close
+         Return 0
+      Case WM_USER + 103 '点击了新增按钮事件
+         YFproTabL.AddTab(Form2.Show(hWndForm),&quot;新增测试标签&quot;,&quot;新增测试标签&quot;,&amp;He600)
+         Return 0
+   End Select
+   Function = YFproTabL.MsgProcedure(hWndControl ,wMsg ,wParam ,lParam)
+End Function
+</code></pre>
+<p><strong>能学到什么</strong>：VFB 用户控件的完整范式（类封装 + 句柄绑定 + WM_USER 事件协议 + yGDI 全自绘）；如何让控件与宿主双向通信。</p>
+<hr />
+<h3 id="25-dll_1">2.5 开发DLL例题</h3>
+<p><strong>功能</strong>：用 VFB 把工程编译为 DLL（<code>.ffp</code> 中 <code>CompilationMode=1</code>），导出 <code>Add2</code>、<code>testdll</code> 两个函数供其它语言调用；同时演示 DLL 加载/卸载时机（FF_WINMAIN/FF_WINEND）。工程只保留一个 <code>NullForm</code> 空窗口——因为 VFB 必须有一个窗口才能编译，编译 DLL 时其代码自动剔除。</p>
+<p><strong>技术要点</strong>
+1. <strong>导出函数</strong>：函数名后加 <code>Export</code> 关键字即可导出。
+2. <strong>DLL 入口/出口</strong>：<code>FF_WINMAIN</code> 在 DLL 被加载时执行（注释：不要执行太耗时的代码，需要耗时用多线程）；<code>FF_WINEND</code> 在 DLL 被卸载时执行（需快速完成，不能用进程锁）。
+3. <strong>符号问题</strong>：注释原文——"FB 生成的DLL，函数名后面带符号，其它语言调用，需要用 DLL查看器看函数输出名；要是给 FB 调用，把 libxxx.dll.a 文件复制过去就不管符号了"。
+4. <strong>命名限制</strong>：DLL 文件名和导出函数名都不可以用中文（工程里连写三遍提醒）。
+5. 旧版→新版迁移要点（NullForm.frm 头部长注释）：句柄常量 <code>HWND_FORM1</code> → <code>Form1.hWnd</code>；IDC 常量 → <code>控件.IDC</code>；<code>Form2_Show</code> → <code>Form2.Show</code>；ANSI API 加 <code>A</code> 后缀；CWSTR 不能直接用于 Len/Left 等，需 <code>**b</code> 解引用或用变量过渡。</p>
+<p><strong>核心代码摘录</strong>（开发DLL例题.ffp 的 FF_WINMAIN 段）</p>
+<pre><code class="language-freebasic">Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+    '  DLL 例题 ********  函数无需返回值
+    '  DLL被加载到内存时，不要执行太耗时间的代码，若需要耗时就用多线程。
+           AfxMsg &quot;DLL被加载到内存时&quot;
+    Function = False
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+    '  卸载DLL，DLL被卸载，需要快速完成，不能用进程锁。
+       AfxMsg &quot;DLL被卸载时&quot;
+End Sub
+
+Function Add2( ByVal x As Integer, ByVal y As Integer ) As Integer Export
+'函数后面加 Export 就表示导出此函数，其它软件才可以调用
+'然后 编译为DLL
+  Return( x + y )
+End Function
+
+Function testdll( aa As String  ) As  String Export
+  Function=aa
+End Function
+</code></pre>
+<p><strong>能学到什么</strong>：VFB 一套工程同时支持 EXE/DLL/LIB（CompilationMode 切换）；导出符号与 .dll.a 导入库的作用；DLL 中不宜做重活的实践准则。</p>
+<hr />
+<h3 id="26-listviewnm_customdraw">2.6 ListView自绘例题（NM_CUSTOMDRAW 逐格自绘）</h3>
+<p><strong>功能</strong>：报表式 ListView，每个单元格完全自绘：选中行高亮背景；"进度"和"MP"两列绘制带边框的进度条（HP 红色/MP 蓝色），数据来自共享数组 <code>g_RoleList</code>（游戏角色风格演示）。</p>
+<p><strong>技术要点</strong>
+1. <strong>NM_CUSTOMDRAW 状态机</strong>：在窗口级 <code>Form1_Custom</code> 拦截 <code>WM_NOTIFY</code>，按 <code>dwDrawStage</code> 四步返回：<code>CDDS_PREPAINT → CDRF_NOTIFYITEMDRAW</code>；<code>CDDS_ITEMPREPAINT → CDRF_NOTIFYSUBITEMDRAW</code>；<code>CDDS_ITEMPREPAINT Or CDDS_SUBITEM → 自己画 → CDRF_SKIPDEFAULT</code>。
+2. <strong>自算单元格矩形</strong>：库函数不好拿子项矩形时，<code>GetRc()</code> 用 <code>LVM_GETSUBITEMRECT</code> + 各列宽累加 + 减去横向滚动位置修正。
+3. <strong>GDI 画进度条</strong>：<code>InflateRect</code> 缩边、<code>FrameRect</code> 画框、<code>FillRect</code> 填充，宽度按 <code>dwHP/dwMaxHP</code> 比例计算。
+4. <strong>性能细节</strong>：预创建 5 个 <code>CreateSolidBrush</code> 刷子复用；<code>AddItemCount(9)</code> 预分配内存"加速加载"；WM_Close 里统一 <code>DeleteObject</code> 防 GDI 泄漏。
+5. <strong>取选中状态</strong>：<code>SendMessage(hwnd, LVM_GETITEMSTATE, iRow, LVIS_CUT Or LVIS_SELECTED Or LVIS_FOCUSED)</code>。</p>
+<p><strong>核心代码摘录</strong>（ListView自绘例题/forms/Form1.frm）</p>
+<pre><code class="language-freebasic">Function Form1_Custom(hWndForm As hWnd, wMsg As UInteger, wParam As wParam, lParam As lParam) As LResult
+  Dim lplvcd As NMLVCUSTOMDRAW Ptr
+  Select Case wMsg
+      Case WM_NOTIFY
+          lplvcd = Cast(NMLVCUSTOMDRAW Ptr, lParam)
+          If lplvcd-&gt;nmcd.hdr.code = NM_CUSTOMDRAW And lplvcd-&gt;nmcd.hdr.hwndFrom = LISTVIEW1.hwnd Then
+              Select Case lplvcd-&gt;nmcd.dwDrawStage
+                  Case CDDS_PREPAINT
+                      Return CDRF_NOTIFYITEMDRAW
+                  Case CDDS_ITEMPREPAINT
+                      Return CDRF_NOTIFYSUBITEMDRAW
+                  Case CDDS_ITEMPREPAINT Or CDDS_SUBITEM '绘制单元格
+                      Dim As Integer iRow = lplvcd-&gt;nmcd.dwItemSpec
+                      Dim As Integer iCol = lplvcd-&gt;iSubItem
+                      Dim As RECT REC
+                      GetRc(iRow, iCol, @REC, LISTVIEW1.hwnd)
+                      nState = SendMessage(lplvcd-&gt;nmcd.hdr.hwndFrom, LVM_GETITEMSTATE, iRow, LVIS_CUT Or LVIS_SELECTED Or LVIS_FOCUSED)
+                      If (nState And LVIS_SELECTED) &lt;&gt; 0 Then
+                          FillRect(lplvcd-&gt;nmcd.hDC, @REC, hBrush_LV_Hig)   '选中高亮
+                      Else
+                          FillRect(lplvcd-&gt;nmcd.hDC, @REC, hBrush_LV_Back)
+                      EndIf
+                      Select Case lplvcd-&gt;iSubItem
+                          Case 2    'HP 进度条
+                              Dim As RECT tmpREC = REC
+                              InflateRect(@tmpREC, -1, -1)
+                              FrameRect(lplvcd-&gt;nmcd.hDC, @tmpREC, hBrush_HP)
+                              InflateRect(@tmpREC, -1, -1)
+                              FillRect(lplvcd-&gt;nmcd.hDC, @tmpREC, hBrush_Back)
+                              tmpREC.Right = tmpREC.Left + (g_RoleList(iRow).dwHP / g_RoleList(iRow).dwMaxHP) * (tmpREC.Right - tmpREC.Left)
+                              FillRect(lplvcd-&gt;nmcd.hDC, @tmpREC, hBrush_HP)
+                          Case 3    'MP 进度条（同上，蓝色）
+                          Case 0
+                              sText = g_RoleList(iRow).zsIndex
+                          Case 1
+                              sText = g_RoleList(iRow).zsName
+                      End Select
+                      DrawText(lplvcd-&gt;nmcd.hDC, sText, -1, @REC, DT_VCENTER Or DT_CENTER Or DT_SINGLELINE)
+                      Return CDRF_SKIPDEFAULT
+              End Select
+          EndIf
+  End Select
+End Function
+
+Sub GetRc(iRow As Integer, iCol As Integer, pRc As RECT Ptr, nhwnd As hWnd)
+  Dim As Integer iColBegin
+  For i As Integer = 0 To iCol - 1
+      iColBegin += ListView_GetColumnWidth(nhwnd, i)
+  Next
+  SendMessage(nhwnd, LVM_GETSUBITEMRECT, iRow, Cast(lParam, pRc))
+  pRc-&gt;Left = iColBegin - GetScrollPos(nhwnd, SB_HORZ)
+  pRc-&gt;Right = ListView_GetColumnWidth(nhwnd, iCol) + pRc-&gt;Left
+End Sub
+</code></pre>
+<p><strong>能学到什么</strong>：CUSTOMDRAW 机制的标准写法（这是 Win32 自绘 List/Tree 的通用套路）；GDI 刷子的创建/复用/销毁纪律；进度条、高亮等游戏风 UI 的纯 API 实现。</p>
+<hr />
+<h2 id="_22">第三节 纯代码例题分类概览</h2>
+<p>纯代码例题共 10 个分类，多数以 <code>.ffp</code> 工程文件形式存放（代码内嵌于 ffp 的 <code>[FF_APPSTART_START]</code> 段，VFB "纯代码"模式可整个目录作为工程打开）：</p>
+<h3 id="31-26">3.1 代码基础（26 例）</h3>
+<p>FreeBasic 语言本身的系统教程：主程序、基础变量、变量类型、常数、枚举、数组、指针、动态内存分配、循环、选择语句、位域、宏、命名空间、类型别名、类型和联合、构造和析构、具有构造和析构的用户定义类型、类、类属性、类方法指针、类的虚拟、迭代器、重载、返回结果为ByRef、命令行参数等。
+典型摘录（代码基础/类/类.ffp）：</p>
+<pre><code class="language-freebasic">type MyType
+    bar As Integer
+    Declare Sub printMe( )
+    Declare Static Sub printThis( ByRef x As MyType )
+End Type
+
+Sub MyType.printMe( )
+    Print bar
+End Sub
+
+Sub MyType.printThis( ByRef x As MyType )
+    Print x.bar
+End Sub
+
+Dim As MyType x
+x.printMe( )
+MyType.printThis( x )
+</code></pre>
+<h3 id="32-gui9">3.2 GUI原理与基础（9 个子目录）</h3>
+<p>不依赖 VFB 封装、直接用 Win32 API 讲 GUI 原理：位图、区域（异形窗口）、基础（注册窗口类+消息循环标准流程）、工具栏、文件夹、文件打开对话框演示、日历演示、树视图、菜单。是理解 VFB 封装底下"Win32 裸写"的对照教材。</p>
+<h3 id="33-opengl3d20">3.3 OpenGL(3D)（20 例）</h3>
+<p>OpenGL 入门到进阶：三角与矩形（系列）、原始类型、双层、叠方块、坚实的锥形、房间、文字/文字2/文字贴图、标准模板、滚动的矩形、爆炸、简单模型、箱子贴图、绕行、色彩渐变。配合 Window9 的 <code>OpenGLGadget</code> 使用。</p>
+<h3 id="34-webgl2">3.4 WebGL（2 例）</h3>
+<p>三角和矩形、滚动方块——网页 3D 对照示例。</p>
+<h3 id="35-wmi9">3.5 WMI（9 例）</h3>
+<p>通过 WMI 查询系统信息：BIOS信息/BIOS更多信息、打印机信息×2、打开记事本软件、查询/查询2、标准枚举对象、获取系统名称。</p>
+<h3 id="36-winhttp7">3.6 WinHTTP（7 例）</h3>
+<p>WinHTTP API 网络编程：代理、发送、打开HTTP连接、检查WinHTTP、获取网页代码、返回Date标题、返回文本。典型摘录（WinHTTP/获取网页代码，使用 WinFBX 的 CWinHttpRequest 类）：</p>
+<pre><code class="language-freebasic">#include Once &quot;Afx/CWinHttpRequest.inc&quot;
+Using Afx
+
+Dim pWHttp As CWinHttpRequest
+pWHttp.Open &quot;GET&quot;, &quot;http://www.yfvb.com&quot;
+pWHttp.Send
+Dim iSucceeded As Long = pWHttp.WaitForResponse(5)
+Dim cbsResponseHeaders As CBSTR = pWHttp.GetAllResponseHeaders
+Print cbsResponseHeaders
+</code></pre>
+<h3 id="37-5">3.7 控制台（5 例）</h3>
+<p>控制台程序技巧：屏幕拷贝、按键、文本用户界面、颜色、鼠标。</p>
+<h3 id="38-7">3.8 文件（7 例）</h3>
+<p>文件 IO 七种模式：二进制、排列、文本读写、用户自定义、管道、输入、随机。</p>
+<h3 id="39-4">3.9 线程（4 例）</h3>
+<p>互斥锁、常规用法、标准线程用法、标准线程用法2。典型摘录（线程/标准线程用法.ffp）：</p>
+<pre><code class="language-freebasic">Sub threadProcedure( ByVal userdata As Any Ptr )
+   For i As Integer = 0 To 4
+      Print i
+      Sleep 500, 1
+   Next
+End Sub
+
+Print &quot;starting thread...&quot;
+Dim As Any Ptr threadid = ThreadCreate( @threadProcedure, 0 )
+Print &quot;waiting for thread to finish...&quot;
+ThreadWait( threadid )
+</code></pre>
+<h3 id="310-4">3.10 无工程代码（4 项）</h3>
+<p>不以工程形式存在、可直接翻阅的源码资料：CADODB数据库、CGdiPlus、CODBC数据库、帮助里的例题（WinFBX 风格类库用法示例集）。</p>
+<hr />
+<h2 id="window9">第四节 Window9 库使用指南</h2>
+<h3 id="41">4.1 简介</h3>
+<p>Window9 是一套 <strong>类 Basic 风格的 Win32 GUI 封装库</strong>（API 风格接近 PureBasic），原始项目为跨平台 UI 库（info.txt 注明 "VFB 修改：只修改 Win 版"），VFB 作者勇芳在原版基础上做了多项修复：</p>
+<ul>
+<li><code>OpenWindow</code> 增加自定义窗口类名参数、支持双击事件（类样式加 <code>CS_DBLCLKS</code>）、防重复注册窗口类；</li>
+<li><code>Windowcolor</code> 修复背景刷 GDI 句柄泄漏（先 <code>DeleteObject</code> 旧刷子）；</li>
+<li><code>CenterWindow</code> 增加相对父窗口居中；</li>
+<li><code>ResizeWindow</code> 修复对子窗口/控件调用时的坐标换算错误（加 <code>MapWindowPoints</code>）。</li>
+</ul>
+<p>库由三部分组成：
+- <code>window9.bi</code>：统一声明头（约 1100 行），按功能分区块注释（events / window / gadget / combobox / listbox / listview / menu / image / 2D drawing / OpenGL / file / internet / 数据容器等）；
+- <code>inc/</code> 目录：309 个实现文件，一个函数一个 <code>.bas</code>；
+- <code>Window9.bas</code>：VFB 工程主文件（CompilationMode=2 静态库模式，产物 <code>libWindow9.a</code>），bak/ 目录含 32/64 位目标文件。</p>
+<h3 id="42_1">4.2 引入方式与编译选项</h3>
+<pre><code class="language-freebasic">#include Once &quot;window9.bi&quot;   '声明；内部自动 #inclib &quot;window9&quot; 链接静态库
+</code></pre>
+<p><code>window9.bi</code> 内部要点（真实摘录）：</p>
+<ul>
+<li>自动 <code>#Define UNICODE</code>，字符串类型 <code>USTRING</code> 映射为 <code>extWstring</code>（UNICODE 模式）或 <code>String</code>；</li>
+<li>集中包含 <code>windows.bi / commctrl.bi / commdlg.bi / shellapi.bi / gdiplus.bi / richedit.bi / dshow.bi / wininet.bi / zlib.bi</code> 等；</li>
+<li>定义事件常量：<code>Eventclose=&amp;H10</code>、<code>Eventkeydown=&amp;H100</code>、<code>Eventlbdown=&amp;H201</code>、<code>Eventtimer=&amp;H113</code>、<code>Eventgadget=&amp;h401</code>、<code>Eventmenu=&amp;h402</code> 等；</li>
+<li>EXE/DLL 构建时（<code>__fb_out_exe__ Or __fb_out_dll__</code>）自动 <code>#inclib "window9"</code> 并调用 <code>InitCommonControlsEx</code> 初始化公共控件；</li>
+<li>内置 <code>#macro Includebinary(strFile,lpAny)</code>——用内联汇编 <code>.incbin</code> 把任意文件嵌入 exe（配合 <code>Uboundincbin</code> 取长度）；</li>
+<li>打印功能放在独立 <code>Namespace window9</code> 中（<code>Startprinter/Printtext/Pagestart</code> 等）。</li>
+</ul>
+<p>事件驱动骨架（Window9 程序的典型主循环）：</p>
+<pre><code class="language-freebasic">#include Once &quot;window9.bi&quot;
+
+OpenWindow(&quot;测试&quot;, 0, 0, 400, 300)
+Dim As Integer ev
+Do
+  ev = Waitevent()          '阻塞等待事件
+  Select Case ev
+    Case Eventclose : Exit Do
+    Case Eventgadget
+      Select Case Eventnumber()
+      End Select
+  End Select
+Loop
+</code></pre>
+<h3 id="43">4.3 函数分类速查表</h3>
+<p>chm 目录共 613 个条目。以下按 <code>window9.bi</code> 的区块划分给出代表性函数（每类函数名 + 一句话用途，约 90 个）：</p>
+<p><strong>事件与消息（约 15 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Waitevent</code></td>
+<td>阻塞等待并返回下一个事件（主循环核心）</td>
+</tr>
+<tr>
+<td><code>Windowevent</code></td>
+<td>非阻塞获取事件，无事件返回 0</td>
+</tr>
+<tr>
+<td><code>Eventnumber</code></td>
+<td>取当前事件的控件编号（配合 Eventgadget）</td>
+</tr>
+<tr>
+<td><code>Eventhwnd</code></td>
+<td>取事件发生的窗口句柄</td>
+</tr>
+<tr>
+<td><code>Eventkey</code> / <code>Eventkeydown</code> / <code>Eventkeyup</code></td>
+<td>取键值 / 键按下 / 键抬起</td>
+</tr>
+<tr>
+<td><code>Eventlbdown/up</code>、<code>Eventrbdown/up</code>、<code>Eventmbdown/up</code></td>
+<td>左/右/中键按下、抬起事件</td>
+</tr>
+<tr>
+<td><code>Eventdblclick</code>、<code>Eventmousemove</code>、<code>Eventmousewheel</code></td>
+<td>双击、鼠标移动、滚轮</td>
+</tr>
+<tr>
+<td><code>Eventgadget</code> / <code>Eventmenu</code></td>
+<td>控件事件 / 菜单事件</td>
+</tr>
+<tr>
+<td><code>Eventwparam</code> / <code>EventLParam</code></td>
+<td>取原始消息参数</td>
+</tr>
+<tr>
+<td><code>Mousex</code> / <code>Mousey</code></td>
+<td>事件发生时的鼠标坐标</td>
+</tr>
+<tr>
+<td><code>SetTimer</code> / <code>KillTimer</code> / <code>Eventtimer</code></td>
+<td>定时器事件</td>
+</tr>
+</tbody>
+</table>
+<p><strong>窗口管理（约 18 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenWindow</code></td>
+<td>创建窗口（可指定类名、父窗口、用户回调）</td>
+</tr>
+<tr>
+<td><code>Close_window</code></td>
+<td>关闭窗口</td>
+</tr>
+<tr>
+<td><code>Hidewindow</code> / <code>Disablewindow</code></td>
+<td>显示隐藏 / 禁用窗口</td>
+</tr>
+<tr>
+<td><code>Centerwindow</code></td>
+<td>居中（可相对父窗口）</td>
+</tr>
+<tr>
+<td><code>Windowcolor</code></td>
+<td>设窗口背景色</td>
+</tr>
+<tr>
+<td><code>Resizewindow</code></td>
+<td>移动/缩放（FB_IGNORE 表示不改该项）</td>
+</tr>
+<tr>
+<td><code>Windowx/y/width/height</code></td>
+<td>取窗口位置尺寸</td>
+</tr>
+<tr>
+<td><code>Windowclientwidth/height</code></td>
+<td>取客户区尺寸</td>
+</tr>
+<tr>
+<td><code>Windowbounds</code></td>
+<td>限定窗口最小/最大尺寸</td>
+</tr>
+<tr>
+<td><code>Setwindowstyle</code></td>
+<td>动态改窗口样式</td>
+</tr>
+<tr>
+<td><code>Getwindowtext</code> / <code>Setwindowtop</code></td>
+<td>取窗口标题 / 置顶</td>
+</tr>
+<tr>
+<td><code>Settransparentwindow</code></td>
+<td>窗口整体透明度</td>
+</tr>
+<tr>
+<td><code>Windowbackgroundimage</code></td>
+<td>窗口背景贴图</td>
+</tr>
+<tr>
+<td><code>Setwindowproperty</code> / <code>Getwindowproperty</code></td>
+<td>窗口上挂自定义属性</td>
+</tr>
+<tr>
+<td><code>Addkeyboardshortcut</code></td>
+<td>加键盘快捷键</td>
+</tr>
+<tr>
+<td><code>Setwindowcallback</code></td>
+<td>给窗口挂回调函数</td>
+</tr>
+<tr>
+<td><code>Ismouseover</code></td>
+<td>鼠标是否悬停在该窗口</td>
+</tr>
+</tbody>
+</table>
+<p><strong>控件通用（约 12 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Gadgetid</code></td>
+<td>控件编号→窗口句柄</td>
+</tr>
+<tr>
+<td><code>Id_in_number</code></td>
+<td>句柄→控件编号</td>
+</tr>
+<tr>
+<td><code>Freegadget</code></td>
+<td>销毁控件</td>
+</tr>
+<tr>
+<td><code>Gadgetx/y/width/height</code> / <code>Resizegadget</code></td>
+<td>位置尺寸读取/调整</td>
+</tr>
+<tr>
+<td><code>Disablegadget</code> / <code>Hidegadget</code></td>
+<td>禁用/隐藏</td>
+</tr>
+<tr>
+<td><code>Getgadgettext</code> / <code>Setgadgettext</code></td>
+<td>取/设控件文本</td>
+</tr>
+<tr>
+<td><code>Getgadgetstate</code> / <code>Setgadgetstate</code></td>
+<td>取/设控件状态（选中、进度等）</td>
+</tr>
+<tr>
+<td><code>Getgadgetattribute</code> / <code>Setgadgetattribute</code></td>
+<td>控件属性（范围等）</td>
+</tr>
+<tr>
+<td><code>Setgadgetcolor</code> / <code>Getgadgetcolor</code></td>
+<td>控件前景背景色</td>
+</tr>
+<tr>
+<td><code>Setgadgetfont</code> / <code>Loadfont</code></td>
+<td>设字体 / 从文件加载字体</td>
+</tr>
+<tr>
+<td><code>Gadgettooltip</code></td>
+<td>给控件加气泡提示</td>
+</tr>
+</tbody>
+</table>
+<p><strong>基础控件创建（约 14 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Buttongadget</code> / <code>Buttonimagegadget</code></td>
+<td>按钮 / 图片按钮</td>
+</tr>
+<tr>
+<td><code>Checkboxgadget</code> / <code>Optiongadget</code></td>
+<td>复选框 / 单选框</td>
+</tr>
+<tr>
+<td><code>Stringgadget</code></td>
+<td>单行文本输入框</td>
+</tr>
+<tr>
+<td><code>Textgadget</code> / <code>Hyperlinkgadget</code></td>
+<td>静态文本 / 超链接</td>
+</tr>
+<tr>
+<td><code>Spingadget</code> / <code>Groupgadget</code></td>
+<td>数值微调 / 分组框</td>
+</tr>
+<tr>
+<td><code>Progressbargadget</code> / <code>Setrangeprogressbar</code></td>
+<td>进度条及范围</td>
+</tr>
+<tr>
+<td><code>Imagegadget</code> / <code>Setimagegadget</code></td>
+<td>图像控件 / 换图</td>
+</tr>
+<tr>
+<td><code>Containergadget</code> / <code>GroupContainerGadget</code></td>
+<td>容器 / 带标题容器</td>
+</tr>
+<tr>
+<td><code>Scrollbargadget</code></td>
+<td>滚动条</td>
+</tr>
+<tr>
+<td><code>Trackbargadget</code> / <code>Gettrackbarpos</code></td>
+<td>滑块条及取值</td>
+</tr>
+<tr>
+<td><code>Calendargadget</code> / <code>Getstatecalendar</code></td>
+<td>日历控件及取日期</td>
+</tr>
+<tr>
+<td><code>Ipaddressgadget</code> / <code>Getipaddress</code></td>
+<td>IP 地址输入框</td>
+</tr>
+</tbody>
+</table>
+<p><strong>列表类控件（约 20 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Comboboxgadget</code> / <code>Addcomboboxitem</code> / <code>Getcomboboxtext</code></td>
+<td>下拉框及增项取文本</td>
+</tr>
+<tr>
+<td><code>Countitemcombobox</code> / <code>Finditemcombobox</code> / <code>Getitemcombobox</code></td>
+<td>计数/查找/取当前项</td>
+</tr>
+<tr>
+<td><code>Comboboximagegadget</code> / <code>Addcomboboximageitem</code></td>
+<td>带图下拉框</td>
+</tr>
+<tr>
+<td><code>Listboxgadget</code> / <code>Addlistboxitem</code> / <code>Getlistboxtext</code></td>
+<td>列表框</td>
+</tr>
+<tr>
+<td><code>Getselcountlistbox</code> / <code>Setselectmanyitem</code></td>
+<td>多选取中集合</td>
+</tr>
+<tr>
+<td><code>Filelistboxitem</code></td>
+<td>列表框填充文件列表</td>
+</tr>
+<tr>
+<td><code>Listviewgadget</code> / <code>Addlistviewcolumn</code> / <code>Addlistviewitem</code></td>
+<td>报表列表及列/行操作</td>
+</tr>
+<tr>
+<td><code>Gettextitemlistview</code> / <code>Settextitemlistview</code></td>
+<td>读写单元格文本</td>
+</tr>
+<tr>
+<td><code>Getselectedcountlistview</code> / <code>Getselectedlistviewitem</code></td>
+<td>取选中项</td>
+</tr>
+<tr>
+<td><code>Explorerlistgadget</code> / <code>Setexplorerlistgadgetpath</code></td>
+<td>资源管理器式文件列表</td>
+</tr>
+<tr>
+<td><code>Treeviewgadget</code> / <code>Addtreeviewitem</code> / <code>Gettexttreeview</code></td>
+<td>树控件及节点操作</td>
+</tr>
+<tr>
+<td><code>Getchilditemtreeview</code> / <code>Getparentitemtreeview</code> / <code>Expandtreeviewitem</code></td>
+<td>遍历/展开树节点</td>
+</tr>
+<tr>
+<td><code>Editorgadget</code> / <code>Getlinetexteditor</code> / <code>Undoeditor</code></td>
+<td>RichEdit 编辑器及行/撤销操作</td>
+</tr>
+<tr>
+<td><code>Getselecttexteditorgadget</code></td>
+<td>取编辑器选中文本</td>
+</tr>
+</tbody>
+</table>
+<p><strong>高级容器（约 10 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Panelgadget</code> / <code>Addpanelgadgetitem</code> / <code>Panelgadgetgetcursel</code></td>
+<td>选项卡面板</td>
+</tr>
+<tr>
+<td><code>Rebargadget</code> / <code>Addrebartab</code></td>
+<td>Rebar 捆绑条</td>
+</tr>
+<tr>
+<td><code>SplitterGadget</code> / <code>SplitterGadgetAddGadget</code> / <code>GetSplitterPos</code></td>
+<td>可拖动分割容器</td>
+</tr>
+<tr>
+<td><code>Clientmdigadget</code> / <code>Mdigadget</code></td>
+<td>MDI 多文档界面</td>
+</tr>
+<tr>
+<td><code>Statusbargadget</code> / <code>Setstatusbarfield</code></td>
+<td>状态栏及分格</td>
+</tr>
+</tbody>
+</table>
+<p><strong>菜单与工具栏（约 14 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Create_menu</code> / <code>Createpopmenu</code></td>
+<td>建菜单栏 / 弹出菜单</td>
+</tr>
+<tr>
+<td><code>Menutitle</code> / <code>Menuitem</code> / <code>Opensubmenu</code></td>
+<td>菜单标题 / 菜单项 / 子菜单</td>
+</tr>
+<tr>
+<td><code>Menubar</code></td>
+<td>把菜单挂到窗口</td>
+</tr>
+<tr>
+<td><code>Displaypopupmenu</code></td>
+<td>在坐标处弹出菜单</td>
+</tr>
+<tr>
+<td><code>Setstatemenu</code> / <code>Getstatemenu</code></td>
+<td>菜单项状态（勾选/灰化）</td>
+</tr>
+<tr>
+<td><code>Createiconitemmenu</code></td>
+<td>带图标的菜单项</td>
+</tr>
+<tr>
+<td><code>Createtoolbar</code> / <code>Toolbarstandardbutton</code> / <code>Toolbarimagebutton</code></td>
+<td>工具栏及按钮</td>
+</tr>
+<tr>
+<td><code>Toolbarseparator</code> / <code>Toolbartooltip</code></td>
+<td>分隔线 / 按钮提示</td>
+</tr>
+<tr>
+<td><code>Setbuttontoolbarstate</code> / <code>Countbuttontoolbar</code></td>
+<td>按钮状态 / 计数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>对话框（约 8 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Openfilerequester</code> / <code>Nextselectedfilename</code></td>
+<td>打开文件（支持多选）</td>
+</tr>
+<tr>
+<td><code>Savefilerequester</code></td>
+<td>保存文件对话框</td>
+</tr>
+<tr>
+<td><code>Colorrequester</code></td>
+<td>颜色选择对话框</td>
+</tr>
+<tr>
+<td><code>Fontrequester</code> + <code>Selectedfontname/size/style</code></td>
+<td>字体选择对话框及结果</td>
+</tr>
+<tr>
+<td><code>Shellfolder</code></td>
+<td>浏览文件夹对话框</td>
+</tr>
+<tr>
+<td><code>MsgBox</code> / <code>Inputbox</code></td>
+<td>消息框 / 输入框</td>
+</tr>
+</tbody>
+</table>
+<p><strong>图像与图标（约 18 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Load_image</code> / <code>Load_imagea</code></td>
+<td>加载图片（GDI/GDI+ 双轨）</td>
+</tr>
+<tr>
+<td><code>Catch_image</code> / <code>Catch_ImageA</code></td>
+<td>从内存数组解码图片</td>
+</tr>
+<tr>
+<td><code>Loadimagefromresource</code></td>
+<td>从资源加载图片</td>
+</tr>
+<tr>
+<td><code>Create_image</code> / <code>Grab_image</code></td>
+<td>建空白图 / 截取区域</td>
+</tr>
+<tr>
+<td><code>Save_image</code> / <code>Resize_image</code> / <code>Copy_image</code></td>
+<td>保存 / 缩放 / 复制</td>
+</tr>
+<tr>
+<td><code>Rotate4_image</code> / <code>Rotateandscaleimage</code></td>
+<td>旋转 / 旋转+缩放合成</td>
+</tr>
+<tr>
+<td><code>Createcopyimagewindow</code> / <code>Createcopyimagedesktop</code></td>
+<td>截取窗口 / 全屏位图</td>
+</tr>
+<tr>
+<td><code>Image_width</code> / <code>Image_height</code></td>
+<td>取图尺寸</td>
+</tr>
+<tr>
+<td><code>Load_icon</code> / <code>Extract_icon</code></td>
+<td>加载图标 / 从 PE 文件提取图标</td>
+</tr>
+<tr>
+<td><code>Createiconorcursorfrombitmap</code> / <code>Saveiconorcursor</code></td>
+<td>位图转图标 / 保存图标</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2D 绘图 GDI 版（约 15 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Windowstartdraw</code> / <code>Imagestartdraw</code> / <code>Stopdraw</code></td>
+<td>开始/结束绘图（DC 模式）</td>
+</tr>
+<tr>
+<td><code>Linedraw</code> / <code>Pixdraw</code> / <code>Getpix</code></td>
+<td>画线 / 画点 / 取点</td>
+</tr>
+<tr>
+<td><code>Boxdraw</code> / <code>Roundboxdraw</code> / <code>Rounddraw</code> / <code>Circledraw</code></td>
+<td>矩形 / 圆角矩形 / 椭圆 / 圆</td>
+</tr>
+<tr>
+<td><code>Polylinedraw</code> / <code>Polygondraw</code> / <code>Piedraw</code></td>
+<td>折线 / 多边形 / 扇形</td>
+</tr>
+<tr>
+<td><code>Textdraw</code> / <code>Fontdraw</code></td>
+<td>画文字 / 设画图字体</td>
+</tr>
+<tr>
+<td><code>Imagedraw</code> / <code>Icondraw</code></td>
+<td>画位图 / 画图标</td>
+</tr>
+<tr>
+<td><code>Gradientfilldraw</code> / <code>Fillrectdraw</code> / <code>Focusdraw</code></td>
+<td>渐变 / 填充 / 焦点框</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2D 绘图 GDI+ 版（后缀 A，约 14 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Windowstartdrawa</code> / <code>Imagestartdrawa</code> / <code>Stopdrawa</code></td>
+<td>GDI+ 绘图起止</td>
+</tr>
+<tr>
+<td><code>Linedrawa</code> / <code>Bezierdrawa</code> / <code>Curvedrawa</code></td>
+<td>直线 / 贝塞尔 / 曲线</td>
+</tr>
+<tr>
+<td><code>Boxdrawa</code> / <code>Rounddrawa</code> / <code>Circledrawa</code> / <code>Arcdrawa</code> / <code>Piedrawa</code> / <code>Polygondrawa</code></td>
+<td>各类形状</td>
+</tr>
+<tr>
+<td><code>Textdrawa</code> / <code>Createfontdrawa</code></td>
+<td>文字 / 建 GDI+ 字体</td>
+</tr>
+<tr>
+<td><code>Createbrusha</code> / <code>Freebrusha</code></td>
+<td>渐变/贴图刷子</td>
+</tr>
+<tr>
+<td><code>Imagedrawa</code> / <code>Setpixa</code> / <code>Getpixa</code> / <code>Modedrawa</code></td>
+<td>画图 / 像素 / 绘图模式</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OpenGL（3 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Openglgadget</code></td>
+<td>创建 OpenGL 渲染控件（可设颜色/深度/模板/累积位深）</td>
+</tr>
+<tr>
+<td><code>Openglgadgetmakecurrent</code></td>
+<td>绑定为当前渲染上下文</td>
+</tr>
+<tr>
+<td><code>Openglgadgetswapbuffers</code></td>
+<td>交换前后缓冲</td>
+</tr>
+<tr>
+<td><code>Perspective</code> / <code>LookAt</code></td>
+<td>透视投影 / 视点相机</td>
+</tr>
+</tbody>
+</table>
+<p><strong>文件与目录（约 22 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Create_file</code> / <code>Open_file</code> / <code>Read_file</code> / <code>Close_file</code></td>
+<td>打开文件四式</td>
+</tr>
+<tr>
+<td><code>Size_file</code> / <code>E_o_f</code> / <code>Get_file_pointer</code> / <code>Set_file_pointer</code></td>
+<td>大小/末尾/文件指针</td>
+</tr>
+<tr>
+<td><code>Read_byte/word/long/single/double/longint</code></td>
+<td>按类型读</td>
+</tr>
+<tr>
+<td><code>Write_byte/word/long/single/double/longint</code></td>
+<td>按类型写</td>
+</tr>
+<tr>
+<td><code>Read_string</code> / <code>Write_string</code> / <code>Write_stringn</code></td>
+<td>字符串读写</td>
+</tr>
+<tr>
+<td><code>Read_data</code> / <code>Write_data</code></td>
+<td>内存块读写</td>
+</tr>
+<tr>
+<td><code>Createdir</code> / <code>Removedir</code> / <code>Deletedir</code> / <code>Copydir</code> / <code>Movedir</code></td>
+<td>目录操作</td>
+</tr>
+<tr>
+<td><code>Getfilepart</code> / <code>Getpathpart</code> / <code>Getextensionpart</code></td>
+<td>路径解析</td>
+</tr>
+<tr>
+<td><code>Examinedirectory</code> / <code>Nextdirectoryentry</code> / <code>Directoryentryname</code></td>
+<td>目录枚举</td>
+</tr>
+</tbody>
+</table>
+<p><strong>网络（约 16 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Inetopen</code> / <code>Openurl</code> / <code>Inetreadfile</code></td>
+<td>初始化 WinINET / 打开 URL / 读数据</td>
+</tr>
+<tr>
+<td><code>Receivehttpfile</code> / <code>Gethttpheader</code> / <code>Getcontentsize</code></td>
+<td>下载文件 / 响应头 / 内容长度</td>
+</tr>
+<tr>
+<td><code>Urlencoder</code> / <code>Urldecoder</code></td>
+<td>URL 编解码</td>
+</tr>
+<tr>
+<td><code>Ftpconnect</code> / <code>Ftpfileget</code> / <code>Ftpfileput</code></td>
+<td>FTP 连接 / 下载 / 上传</td>
+</tr>
+<tr>
+<td><code>Ftpsetdirectory</code> / <code>Ftpgetdirectory</code> / <code>Ftpgetsizefile</code></td>
+<td>FTP 目录与大小</td>
+</tr>
+<tr>
+<td><code>Ftpexaminedirectory</code>（FTPINFO 方法）</td>
+<td>FTP 目录枚举</td>
+</tr>
+</tbody>
+</table>
+<p><strong>媒体（DirectShow）与其它（约 15 个）</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Loadmovie</code> / <code>Playmovie</code> / <code>Stopmovie</code> / <code>Pausemovie</code></td>
+<td>视频播放控制</td>
+</tr>
+<tr>
+<td><code>Moviesetpositions</code> / <code>Moviegetcurrentposition</code></td>
+<td>播放进度</td>
+</tr>
+<tr>
+<td><code>Movieaudiosetvolume</code> / <code>Moviescreenshot</code> / <code>Moviefullscreen</code></td>
+<td>音量 / 截帧 / 全屏</td>
+</tr>
+<tr>
+<td><code>Addsystrayicon</code> / <code>Deletesystrayicon</code> / <code>Messagesystrayicon</code></td>
+<td>托盘图标与气泡通知</td>
+</tr>
+<tr>
+<td><code>Compressfile</code> / <code>Decompressfile</code> / <code>Compressmem</code></td>
+<td>zlib 压缩解压</td>
+</tr>
+<tr>
+<td><code>Createfbini</code> / <code>Writevaluefbini</code> / <code>Readstringvaluefbini</code></td>
+<td>INI 配置文件读写</td>
+</tr>
+<tr>
+<td><code>Create_process</code> / <code>Killprocess</code> / <code>Waitexitprocess</code></td>
+<td>进程创建与控制</td>
+</tr>
+<tr>
+<td><code>Runprogram</code></td>
+<td>ShellExecute 启动程序/文档</td>
+</tr>
+<tr>
+<td><code>Aesencoder</code> / <code>Aesdecoder</code></td>
+<td>AES 加解密</td>
+</tr>
+<tr>
+<td><code>Encode64</code> / <code>Decode64</code></td>
+<td>Base64</td>
+</tr>
+<tr>
+<td><code>Md5createhash</code> / <code>Sha1create</code> / <code>Sha512create</code></td>
+<td>哈希摘要（含文件版）</td>
+</tr>
+<tr>
+<td><code>CreateHashTable</code> / <code>CreateList</code> / <code>CreateMap</code> / <code>CreateQueue</code> / <code>CreateStack</code></td>
+<td>内置五种数据容器</td>
+</tr>
+<tr>
+<td><code>ConfigCreate</code> / <code>SetConfigValue</code> / <code>GetConfigValue</code></td>
+<td>配置对象</td>
+</tr>
+<tr>
+<td><code>Setcurrentsettingsdisplay</code> / <code>Getcurrentsettingsdisplay</code></td>
+<td>分辨率切换与读取</td>
+</tr>
+<tr>
+<td><code>Startprinter</code> / <code>Printtext</code> / <code>Printimage</code>（window9 命名空间）</td>
+<td>打印输出</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="vfb">第五节 VFB 常用技巧清单</h2>
+<p>从 33 个综合例题中归纳出的高频技巧：</p>
+<ol>
+<li><strong>双缓冲防闪烁</strong>：WM_Paint 中用 <code>CMemBmp</code> 内存 DC 先画后拷贝（基础方法例题）：
+   <code>Dim pMemBmp As CMemBmp = CMemBmp(w,h) : ... : BitBlt nDC,0,0,w,h,pMemBmp.GetMemDC,0,0,SrcCopy</code></li>
+<li><strong>OwnerDraw 自绘控件</strong>：设计时设 OwnDraw 属性，窗口 Custom 事件拦 <code>WM_DRAWITEM</code>，从 <code>DRAWITEMSTRUCT</code> 取 hDC/rcItem/itemState，画完 <code>Return True</code>（基础方法例题、调试输出窗口）。</li>
+<li><strong>NM_CUSTOMDRAW 逐格自绘 ListView</strong>：<code>CDDS_PREPAINT→CDRF_NOTIFYITEMDRAW</code> → <code>CDDS_ITEMPREPAINT→CDRF_NOTIFYSUBITEMDRAW</code> → 单元格阶段画进度条/高亮 → <code>CDRF_SKIPDEFAULT</code>（ListView自绘例题）。</li>
+<li><strong>yGDI 自绘类</strong>：<code>Dim gg As yGDI = yGDI(hWndControl, cBack, True)</code> 一行初始化，替代手写 BeginPaint/内存DC/字体刷子管理（用户控件制作例题）。</li>
+<li><strong>WM_USER 自定义消息协议</strong>：控件与宿主、跨线程访问控件统一走 <code>SendMessage(hWnd, WM_USER+n, ...)</code>，返回值决定是否放行（用户控件制作例题："为了避免多线程操作控件发生崩溃，需要走消息"）。</li>
+<li><strong>TrackMouseEvent 感知鼠标进入/离开</strong>：WM_MOUSEMOVE 里反复注册 <code>TME_LEAVE</code>，配 <code>WM_MOUSELEAVE</code> 还原状态。</li>
+<li><strong>弹出菜单三步</strong>：<code>CreatePopupMenu</code> → <code>AppendMenu/AddMenu</code> → <code>GetCursorPos</code> + <code>TrackPopupMenu</code>（TPM_RETURNCMD 可直接返回所选 ID）。</li>
+<li><strong>高 DPI 适配</strong>：所有像素坐标/尺寸乘 <code>AfxScaleX/AfxScaleY</code>；控件随窗口用 <code>Form1_WM_Size</code> 里 <code>Move</code>。</li>
+<li><strong>调试输出</strong>：<code>Print</code> 语句在 DOS 窗口显示（工程属性可关）；进阶做法是自建调试输出窗（环形缓冲 1000 条 + 自绘 ListBox + 右键复制，调试输出窗口例题）。</li>
+<li><strong>数据库</strong>：SQLiteBox 控件三步 <code>Open / SqlFind(sql, rs()) / Close</code>，结果 <code>rs(0,x)</code> 为列名；复杂需求用 sqlite3 类封装（测试Sqlite3类）或 ADO（ADO例题）。</li>
+<li><strong>HTML 混合界面</strong>：miniblink 控件 + <code>wkeJsBindFunction</code> 绑定本地函数，JS 里 <code>eMsg('close')</code> 直接关窗；回调必须 <code>Cdecl</code>。</li>
+<li><strong>DLL 开发与调用</strong>：导出函数加 <code>Export</code>；编译模式切换 CompilationMode；FB 间调用带 <code>.dll.a</code> 导入库免符号问题；DLL 名和导出名禁用中文。</li>
+<li><strong>进程通信</strong>：<code>CreateFileMapping(INVALID_HANDLE_VALUE,...)</code> + <code>MapViewOfFile</code> 共享内存，另一进程 <code>OpenFileMapping</code> 接入（进程通信之内存共享例题）。</li>
+<li><strong>GDI 资源纪律</strong>：刷子/字体/图标在 WM_Create 预创建复用，WM_Close 统一 <code>DeleteObject</code>；临时图标用完 <code>DestroyIcon</code>（ListView自绘、基础方法例题）。</li>
+<li><strong>预分配加速</strong>：ListView 大量加行前 <code>AddItemCount(n)</code>（ListView自绘例题）。</li>
+<li><strong>资源内嵌</strong>：VFB 资源编辑器嵌入图标/字体后，<code>GetResourceStr("FONT_ICONFONT")</code> + <code>AddFontMemResourceEx</code> 内存加载字体；Window9 另有 <code>Includebinary</code> 宏（.incbin 汇编嵌入任意文件）。</li>
+<li><strong>强制引用链接函数</strong>：<code>Print StrToWStr("")</code> 等空调用把编码函数拉进链接（sqlite数据库例题注释）。</li>
+<li><strong>事件名自动挂接</strong>：按 <code>Form1_控件名_事件名</code> 命名 Sub/Function，VFB 自动接线；窗口级 <code>Form1_Custom</code> / 控件级 <code>Form1_控件_Custom</code> 兜底处理全部消息。</li>
+<li><strong>窗口多开防护</strong>：多开窗口时先 <code>Me.hWndForm = hWndForm</code> 再操作（多个例题注释反复强调）。</li>
+<li><strong>旧代码迁移</strong>：<code>HWND_FORM1</code> → <code>Form1.hWnd</code>、ANSI API 加 <code>A</code> 后缀、CWSTR 需 <code>**b</code> 或变量过渡后才能用 Len/Left 等（开发DLL例题 NullForm.frm 迁移注释）。</li>
+</ol>
+<hr />
+<p><em>文档生成：基于实际文件内容摘录分析；代码片段出处均在正文标注。</em></p>
+</div>
+</body>
+</html>

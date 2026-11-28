@@ -1,0 +1,1 @@
+"K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\fbc32.exe" -i "K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Control" -i "K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Libs" -x "颜色.exe" CODEGEN_48c2_MAIN.bas -v 48c2_RESOURCE.rc > 48c2_compile_log.txt 2>&1

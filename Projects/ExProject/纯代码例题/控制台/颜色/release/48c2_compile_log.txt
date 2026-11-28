@@ -1,0 +1,9 @@
+﻿FreeBASIC Compiler - Version 1.10.1 (2023-12-24), built for win32 (32bit)
+Copyright (C) 2004-2023 The FreeBASIC development team.
+开始编译时间:2026-05-05 20:54:33 , 解析代码:0.2秒 , 编译代码:1.5秒 , 总用时间:1.6秒
+目标：win32, 686, 32bit
+后端：gas
+编译：CODEGEN_48c2_MAIN.bas -o CODEGEN_48c2_MAIN.asm (主模块)
+组件：K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\bin\win32\as.exe --32 --strip-local-absolute "CODEGEN_48c2_MAIN.asm" -o "CODEGEN_48c2_MAIN.o"
+资源：K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\bin\win32\GoRC.exe /ni /nw /o /fo "48c2_RESOURCE.obj" "48c2_RESOURCE.rc"
+链接：K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\bin\win32\ld.exe -m i386pe -o "颜色.exe" -subsystem console -T "K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\lib\win32\fbextra.x" --stack 1048576,1048576 -s -L "K:\FB文件库\Projects5\VisualFreeBasic6\VisualFreeBasic\release\Libs\System\window9\Lib\32" -L "lib/win32" -L "K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\lib\win32" -L "." "K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\lib\win32\crt2.o" "K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\lib\win32\crtbegin.o" "K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\lib\win32\fbrt0.o" "CODEGEN_48c2_MAIN.o" "48c2_RESOURCE.obj" "-(" -lkernel32 -lgdi32 -lmsimg32 -luser32 -lversion -ladvapi32 -limm32 -lddraw -ldxguid -luuid -lole32 -loleaut32 -lcomctl32 -lcomdlg32 -lshell32 -lgdiplus -lwinmm -lstrmiids -lglu32 -lopengl32 -lwininet -lz -lwindow9 -lmsvcrt -lfb -lgcc -lmingw32 -lmingwex -lmoldname -lgcc_eh "-)" "K:\FB文件库\PROJEC~1\VISUAL~1\VISUAL~1\release\Compile\FREEBA~1.0\lib\win32\crtend.o" 

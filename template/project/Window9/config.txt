@@ -1,0 +1,4 @@
+Window9框架
+2
+a201.:[_ZJ[_]_Vn]_VnZn+a*4aTbFaU^P\P^P\LaX+a*5U]_aVYY\PZF\P]_+a*4[_aN[_^PVn^PVn`i+h1.<UcUA3TTT[dFdG3UZXnbsbt4[VUk]JW^4^FUm_sWa4`oUibdW_
+俄国人做的UI框架，包含大多数控件。网站：https://users.freebasic-portal.de/freebasicru/index.html

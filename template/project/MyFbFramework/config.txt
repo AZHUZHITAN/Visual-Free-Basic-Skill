@@ -1,0 +1,4 @@
+MyFbFramework框架
+2
+a201.:[_ZJ[_]_Vn]_VnZn+a*4aTbFaU^P\P^P\LaX+a*5U]_aVYY\PZF\P]_+a*4[_aN[_^PVn^PVn`i+h1.<UcUA3TTT[dFdG3UZXnbsbt4[VUk]JW^4^FUm_sWa4`oUibdW_
+ 模仿 vb.net 编程方式做的跨平台 UI 框架，目前共有83个公用类，控件。网址：https://gitee.com/avata/MyFbFramework

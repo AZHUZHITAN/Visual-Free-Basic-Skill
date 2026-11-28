@@ -1,0 +1,528 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=茶壶多个
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=0
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=茶壶多个.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=0
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|0|11
+#END_MAIN_PROPERTIES#
+
+
+[FF_APPSTART_START]
+
+' ########################################################################################
+' Microsoft Windows
+' File: CW_GL_Teapots.bas
+' Contents: CWindow OpenGL Template
+' Compiler: FreeBasic 32 & 64 bit
+' Adapted in 2017 by Jos?Roca. Freeware. Use at your own risk.
+' THIS CODE AND INFORMATION IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER
+' EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF
+' MERCHANTABILITY AND/OR FITNESS FOR A PARTICULAR PURPOSE.
+' ########################################################################################
+
+'/*
+' * Copyright (c) 1993-1997, Silicon Graphics, Inc.
+' * ALL RIGHTS RESERVED
+' * Permission to use, copy, modify, and distribute this software for
+' * any purpose and without fee is hereby granted, provided that the above
+' * copyright notice appear in all copies and that both the copyright notice
+' * and this permission notice appear in supporting documentation, and that
+' * the name of Silicon Graphics, Inc. not be used in advertising
+' * or publicity pertaining to distribution of the software without specific,
+' * written prior permission.
+' *
+' * THE MATERIAL EMBODIED ON THIS SOFTWARE IS PROVIDED TO YOU "AS-IS"
+' * AND WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED OR OTHERWISE,
+' * INCLUDING WITHOUT LIMITATION, ANY WARRANTY OF MERCHANTABILITY OR
+' * FITNESS FOR A PARTICULAR PURPOSE.  IN NO EVENT SHALL SILICON
+' * GRAPHICS, INC.  BE LIABLE TO YOU OR ANYONE ELSE FOR ANY DIRECT,
+' * SPECIAL, INCIDENTAL, INDIRECT OR CONSEQUENTIAL DAMAGES OF ANY
+' * KIND, OR ANY DAMAGES WHATSOEVER, INCLUDING WITHOUT LIMITATION,
+' * LOSS OF PROFIT, LOSS OF USE, SAVINGS OR REVENUE, OR THE CLAIMS OF
+' * THIRD PARTIES, WHETHER OR NOT SILICON GRAPHICS, INC.  HAS BEEN
+' * ADVISED OF THE POSSIBILITY OF SUCH LOSS, HOWEVER CAUSED AND ON
+' * ANY THEORY OF LIABILITY, ARISING OUT OF OR IN CONNECTION WITH THE
+' * POSSESSION, USE OR PERFORMANCE OF THIS SOFTWARE.
+' *
+' * US Government Users Restricted Rights
+' * Use, duplication, or disclosure by the Government is subject to
+' * restrictions set forth in FAR 52.227.19(c)(2) or subparagraph
+' * (c)(1)(ii) of the Rights in Technical Data and Computer Software
+' * clause at DFARS 252.227-7013 and/or in similar or successor
+' * clauses in the FAR or the DOD or NASA FAR Supplement.
+' * Unpublished-- rights reserved under the copyright laws of the
+' * United States.  Contractor/manufacturer is Silicon Graphics,
+' * Inc., 2011 N.  Shoreline Blvd., Mountain View, CA 94039-7311.
+' *
+' * OpenGL(R) is a registered trademark of Silicon Graphics, Inc.
+' */
+
+#define UNICODE
+#include Once "afx/CWindow.inc" 'WinFBX 库，是WIN系统增强基础库，使用窗口和控件必须要用到它。
+#include Once "Afx/AfxGlut.inc"
+Using Afx
+
+Const GL_WINDOWWIDTH   = 600               ' Window width
+Const GL_WINDOWHEIGHT  = 400               ' Window height
+Const GL_WindowCaption = "OpenGL - Teapots"   ' Window caption
+
+Declare Function WinMain (ByVal hInstance As HINSTANCE, _
+                          ByVal hPrevInstance As HINSTANCE, _
+                          ByVal szCmdLine As ZString Ptr, _
+                          ByVal nCmdShow As Long) As Long
+
+   End WinMain(GetModuleHandleW(Null), Null, Command(), SW_NORMAL)
+
+' // Forward declaration
+Declare Function WndProc (ByVal hWnd As hWnd, ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam) As LRESULT
+
+' =======================================================================================
+' OpenGL class
+' =======================================================================================
+Type COGL
+
+   Private:
+      m_hDC As hDC      ' // Device context handle
+      m_hRC As HGLRC    ' // Rendering context handle
+      m_hwnd As hWnd    ' // Window handle
+
+      teapotList As GLUint
+      ambient(3) As Single = { 0.0, 0.0, 0.0, 1.0 }
+      diffuse(3) As Single = { 1.0, 1.0, 1.0, 1.0 }
+      specular(3) As Single = { 1.0, 1.0, 1.0, 1.0 }
+      position(3) As Single = { 0.0, 3.0, 3.0, 0.0 }
+      lmodel_ambient(3) As Single = { 0.2, 0.2, 0.2, 1.0 }
+      local_view(0) As Single = { 0.0 }
+
+   Public:
+      Declare Constructor (ByVal hWnd As hWnd, ByVal nBitsPerPel As Long = 32, ByVal cDepthBits As Long = 24)
+      Declare Destructor
+      Declare Sub SetupScene (ByVal nWidth As Long, ByVal nHeight As Long)
+      Declare Sub ResizeScene (ByVal nWidth As Long, ByVal nHeight As Long)
+      Declare Sub RenderScene
+      Declare Sub ProcessKeystrokes (ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam)
+      Declare Sub ProcessMouse (ByVal uMsg As UINT, ByVal wKeyState As DWord, ByVal x As Long, ByVal y As Long)
+      Declare Sub renderTeapot (ByVal x As Single, ByVal y As Single, _
+         ByVal ambr As Single, ByVal ambg As Single, ByVal ambb As Single, _
+         ByVal difr As Single, ByVal difg As Single, ByVal difb As Single, _
+         ByVal specr As Single, ByVal specg As Single, ByVal specb As Single, ByVal shine As Single)
+
+End Type
+' =======================================================================================
+
+' ========================================================================================
+' COGL constructor
+' ========================================================================================
+Constructor COGL (ByVal hWnd As hWnd, ByVal nBitsPerPel As Long = 32, ByVal cDepthBits As Long = 24)
+
+   Do   ' // Using a fake loop to avoid the use of GOTO or nested IFs/END IFs
+
+      ' // Get the device context
+      If hWnd = Null Then Exit Do
+      m_hwnd = hWnd
+      m_hDC = GetDC(m_hwnd)
+      If m_hDC = Null Then Exit Do
+
+      ' // Pixel format
+      Dim pfd As PIXELFORMATDESCRIPTOR
+      pfd.nSize      = SizeOf(PIXELFORMATDESCRIPTOR)
+      pfd.nVersion   = 1
+      pfd.dwFlags    = PFD_DRAW_TO_WINDOW Or PFD_SUPPORT_OPENGL Or PFD_DOUBLEBUFFER
+      pfd.iPixelType = PFD_TYPE_RGBA
+      pfd.cColorBits = nBitsPerPel
+      pfd.cDepthBits = cDepthBits
+
+      ' // Find a matching pixel format
+      Dim pf As Long = ChoosePixelFormat(m_hDC, @pfd)
+      If pf = 0 Then
+         MessageBoxW hWnd, "Can't find a suitable pixel format", _
+                     "Error", MB_OK Or MB_ICONEXCLAMATION
+         Exit Do
+      End If
+
+      ' // Set the pixel format
+      If SetPixelFormat(m_hDC, pf, @pfd) = False Then
+         MessageBoxW hWnd, "Can't set the pixel format", _
+                     "Error", MB_OK Or MB_ICONEXCLAMATION
+         Exit Do
+      End If
+
+      ' // Create a new OpenGL rendering context
+      m_hRC = wglCreateContext(m_hDC)
+      If m_hRC = Null Then
+         MessageBoxW hWnd, "Can't create an OpenGL rendering context", _
+                     "Error", MB_OK Or MB_ICONEXCLAMATION
+         Exit Do
+      End If
+
+      ' // Make it current
+      If wglMakeCurrent(m_hDC, m_hRC) = False Then
+         MessageBoxW hWnd, "Can't activate the OpenGL rendering context", _
+                     "Error", MB_OK Or MB_ICONEXCLAMATION
+         Exit Do
+      End If
+
+      ' // Exit the fake loop
+      Exit Do
+   Loop
+
+End Constructor
+' ========================================================================================
+
+' ========================================================================================
+' COGL Destructor
+' ========================================================================================
+Destructor COGL
+   ' // Release the device and rendering contexts
+   wglMakeCurrent m_hDC, Null
+   ' // Make the rendering context no longer current
+   wglDeleteContext m_hRC
+   ' // Release the device context
+   ReleaseDC m_hwnd, m_hDC
+End Destructor
+' ========================================================================================
+
+' =======================================================================================
+' All the setup goes here
+' =======================================================================================
+Sub COGL.SetupScene (ByVal nWidth As Long, ByVal nHeight As Long)
+
+   glLightfv GL_LIGHT0, GL_AMBIENT, @ambient(0)
+   glLightfv GL_LIGHT0, GL_DIFFUSE, @diffuse(0)
+   glLightfv GL_LIGHT0, GL_POSITION, @position(0)
+   glLightModelfv GL_LIGHT_MODEL_AMBIENT, @lmodel_ambient(0)
+   glLightModelfv GL_LIGHT_MODEL_LOCAL_VIEWER, @local_view(0)
+
+   glFrontFace GL_CW
+   glEnable GL_LIGHTING
+   glEnable GL_LIGHT0
+   glEnable GL_AUTO_NORMAL
+   glEnable GL_NORMALIZE
+   glEnable GL_DEPTH_TEST
+   ' /*  be efficient--make teapot display list  */
+   teapotList = glGenLists(1)
+   glNewList teapotList, GL_COMPILE
+   AfxGlutSolidTeapot 1.0
+   glEndList
+
+END SUB
+' =======================================================================================
+
+' =======================================================================================
+' Resize the scene
+' =======================================================================================
+Sub COGL.ResizeScene (ByVal nWidth As Long, ByVal nHeight As Long)
+
+   ' // Prevent divide by zero making height equal one
+   If nHeight = 0 Then nHeight = 1
+   ' // Reset the current viewport
+   glViewport 0, 0, nWidth, nHeight
+   ' // Select the projection matrix
+   glMatrixMode GL_PROJECTION
+   ' // Reset the projection matrix
+   glLoadIdentity
+   ' // Calculate the aspect ratio of the window
+   If nWidth <= nHeight Then
+      glOrtho 0.0, 16.0, 0.0, 16.0 * nHeight / nWidth, -10.0, 10.0
+   Else
+      glOrtho 0.0, 16.0 * nWidth / nHeight, 0.0, 16.0, -10.0, 10.0
+   End If
+   ' // Select the model view matrix
+   glMatrixMode GL_MODELVIEW
+
+End Sub
+' =======================================================================================
+
+' =======================================================================================
+' Move object into position.  Use 3rd through 12th
+' parameters to specify the material property.  Draw a teapot.
+' =======================================================================================
+Sub COGL.renderTeapot (ByVal x As Single, ByVal y As Single, _
+   ByVal ambr As Single, ByVal ambg As Single, ByVal ambb As Single, _
+   ByVal difr As Single, ByVal difg As Single, ByVal difb As Single, _
+   ByVal specr As Single, ByVal specg As Single, ByVal specb As Single, ByVal shine As Single)
+
+   glPushMatrix
+   glTranslatef x, y, 0.0
+   Dim matx(3) As Single
+   matx(0) = ambr : matx(1) = ambg : matx(2) = ambb : matx(3) = 1.0
+   glMaterialfv GL_FRONT, GL_AMBIENT, @matx(0)
+   matx (0) = difr : matx(1) = difg : matx(2) = difb
+   glMaterialfv GL_FRONT, GL_DIFFUSE, @matx(0)
+   matx(0) = specr : matx(1) = specg : matx(2) = specb
+   glMaterialfv GL_FRONT, GL_SPECULAR, @matx(0)
+   glMaterialf GL_FRONT, GL_SHININESS, shine * 128.0
+   glCallList teapotList
+   glPopMatrix
+
+END SUB
+' =======================================================================================
+
+' =======================================================================================
+' Draw the scene
+' =======================================================================================
+SUB COGL.RenderScene
+
+   ' // Clear the screen buffer
+   glClear GL_COLOR_BUFFER_BIT OR GL_DEPTH_BUFFER_BIT
+   ' // Draw the teapots
+   this.renderTeapot(2.0, 17.0, 0.0215, 0.1745, 0.0215, 0.07568, 0.61424, 0.07568, 0.633, 0.727811, 0.633, 0.6)
+   this.renderTeapot(2.0, 14.0, 0.135, 0.2225, 0.1575, 0.54, 0.89, 0.63, 0.316228, 0.316228, 0.316228, 0.1)
+   This.renderTeapot(2.0, 11.0, 0.05375, 0.05, 0.06625, 0.18275, 0.17, 0.22525, 0.332741, 0.328634, 0.346435, 0.3)
+   This.renderTeapot(2.0, 8.0, 0.25, 0.20725, 0.20725, 1, 0.829, 0.829, 0.296648, 0.296648, 0.296648, 0.088)
+   This.renderTeapot(2.0, 5.0, 0.1745, 0.01175, 0.01175, 0.61424, 0.04136, 0.04136, 0.727811, 0.626959, 0.626959, 0.6)
+   This.renderTeapot(2.0, 2.0, 0.1, 0.18725, 0.1745, 0.396, 0.74151, 0.69102, 0.297254, 0.30829, 0.306678, 0.1)
+   This.renderTeapot(6.0, 17.0, 0.329412, 0.223529, 0.027451, 0.780392, 0.568627, 0.113725, 0.992157, 0.941176, 0.807843, 0.21794872)
+   This.renderTeapot(6.0, 14.0, 0.2125, 0.1275, 0.054, 0.714, 0.4284, 0.18144, 0.393548, 0.271906, 0.166721, 0.2)
+   This.renderTeapot(6.0, 11.0, 0.25, 0.25, 0.25, 0.4, 0.4, 0.4, 0.774597, 0.774597, 0.774597, 0.6)
+   This.renderTeapot(6.0, 8.0, 0.19125, 0.0735, 0.0225, 0.7038, 0.27048, 0.0828, 0.256777, 0.137622, 0.086014, 0.1)
+   This.renderTeapot(6.0, 5.0, 0.24725, 0.1995, 0.0745, 0.75164, 0.60648, 0.22648, 0.628281, 0.555802, 0.366065, 0.4)
+   This.renderTeapot(6.0, 2.0, 0.19225, 0.19225, 0.19225, 0.50754, 0.50754, 0.50754, 0.508273, 0.508273, 0.508273, 0.4)
+   This.renderTeapot(10.0, 17.0, 0.0, 0.0, 0.0, 0.01, 0.01, 0.01, 0.50, 0.50, 0.50, .25)
+   This.renderTeapot(10.0, 14.0, 0.0, 0.1, 0.06, 0.0, 0.50980392, 0.50980392, 0.50196078, 0.50196078, 0.50196078, .25)
+   This.renderTeapot(10.0, 11.0, 0.0, 0.0, 0.0, 0.1, 0.35, 0.1, 0.45, 0.55, 0.45, .25)
+   This.renderTeapot(10.0, 8.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.7, 0.6, 0.6, .25)
+   This.renderTeapot(10.0, 5.0, 0.0, 0.0, 0.0, 0.55, 0.55, 0.55, 0.70, 0.70, 0.70, .25)
+   This.renderTeapot(10.0, 2.0, 0.0, 0.0, 0.0, 0.5, 0.5, 0.0, 0.60, 0.60, 0.50, .25)
+   This.renderTeapot(14.0, 17.0, 0.02, 0.02, 0.02, 0.01, 0.01, 0.01, 0.4, 0.4, 0.4, .078125)
+   This.renderTeapot(14.0, 14.0, 0.0, 0.05, 0.05, 0.4, 0.5, 0.5, 0.04, 0.7, 0.7, .078125)
+   This.renderTeapot(14.0, 11.0, 0.0, 0.05, 0.0, 0.4, 0.5, 0.4, 0.04, 0.7, 0.04, .078125)
+   This.renderTeapot(14.0, 8.0, 0.05, 0.0, 0.0, 0.5, 0.4, 0.4, 0.7, 0.04, 0.04, .078125)
+   This.renderTeapot(14.0, 5.0, 0.05, 0.05, 0.05, 0.5, 0.5, 0.5, 0.7, 0.7, 0.7, .078125)
+   This.renderTeapot(14.0, 2.0, 0.05, 0.05, 0.0, 0.5, 0.5, 0.4, 0.7, 0.7, 0.04, .078125)
+   glFlush
+
+   ' // Exchange the front and back buffers
+   SwapBuffers m_hdc
+
+End Sub
+' =======================================================================================
+
+' =======================================================================================
+' Processes keystrokes
+' Parameters:
+' * uMsg = The Windows message
+' * wParam = Additional message information.
+' * lParam = Additional message information.
+' The contents of the wParam and lParam parameters depend on the value of the uMsg parameter. 
+' =======================================================================================
+Sub COGL.ProcessKeystrokes (ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam)
+
+   Select Case uMsg
+      Case WM_KEYDOWN   ' // A nonsystem key has been pressed
+         Select Case LoWord(wParam)
+            Case VK_ESCAPE
+               ' // Send a message to close the application
+               SendMessageW m_hwnd, WM_CLOSE, 0, 0
+         END SELECT
+   END SELECT
+
+END SUB
+' =======================================================================================
+
+' =======================================================================================
+' Processes mouse clicks and movement
+' Parameters:
+' * wMsg      = Windows message
+' * wKeyState = Indicates whether various virtual keys are down.
+'               MK_CONTROL    The CTRL key is down.
+'               MK_LBUTTON    The left mouse button is down.
+'               MK_MBUTTON    The middle mouse button is down.
+'               MK_RBUTTON    The right mouse button is down.
+'               MK_SHIFT      The SHIFT key is down.
+'               MK_XBUTTON1   Windows 2000/XP: The first X button is down.
+'               MK_XBUTTON2   Windows 2000/XP: The second X button is down.
+' * x         = x-coordinate of the cursor
+' * y         = y-coordinate of the cursor
+' =======================================================================================
+Sub COGL.ProcessMouse (ByVal uMsg As UINT, ByVal wKeyState As DWord, ByVal x As Long, ByVal y As Long)
+
+   Select Case uMsg
+
+      Case WM_LBUTTONDOWN   ' // Left mouse button pressed
+         ' // Put your code here
+
+      Case WM_LBUTTONUP   ' // Left mouse button releases
+         ' // Put your code here
+
+      Case WM_MOUSEMOVE   ' // Mouse has been moved
+         ' // Put your code here
+
+      End Select
+
+End Sub
+' =======================================================================================
+
+' ========================================================================================
+' Main
+' ========================================================================================
+Function WinMain (ByVal hInstance As HINSTANCE, _
+                  ByVal hPrevInstance As HINSTANCE, _
+                  ByVal szCmdLine As ZString Ptr, _
+                  ByVal nCmdShow As Long) As Long
+
+   ' // Set process DPI aware
+   ' // The recommended way is to use a manifest file
+   AfxSetProcessDPIAware
+
+   ' // Creates the main window
+   DIM pWindow AS CWindow
+   ' -or- DIM pWindow AS CWindow = "MyClassName" (use the name that you wish)
+   ' // Create the window
+   DIM hwndMain AS HWND = pWindow.Create(NULL, GL_WindowCaption, @WndProc)
+   ' // Don't erase the background
+   pWindow.ClassStyle = CS_DBLCLKS
+   ' // Use a black brush
+   pWindow.Brush = CreateSolidBrush(BGR(0, 0, 0))
+   ' // Sizes the window by setting the wanted width and height of its client area
+   pWindow.SetClientSize(GL_WINDOWWIDTH, GL_WINDOWHEIGHT)
+   ' // Centers the window
+   pWindow.Center
+
+   ' // Show the window
+   ShowWindow hwndMain, nCmdShow
+   UpdateWindow hwndMain
+ 
+   ' // Message loop
+   Dim uMsg As tagMsg
+   While GetMessageW(@uMsg, Null, 0, 0)
+      TranslateMessage @uMsg
+      DispatchMessageW @uMsg
+   Wend
+
+   Function = uMsg.wParam
+
+End Function
+' ========================================================================================
+
+' ========================================================================================
+' Main window procedure
+' ========================================================================================
+Function WndProc (ByVal hWnd As hWnd, ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam) As LRESULT
+
+   Static pCOGL As COGL Ptr   ' // Pointer to the COGL class
+
+   Select Case uMsg
+
+      Case WM_SYSCOMMAND
+         ' // Disable the Windows screensaver
+         If (wParam And &hFFF0) = SC_SCREENSAVE Then Exit Function
+         ' // Close the window
+         If (wParam And &hFFF0) = SC_CLOSE Then
+            SendMessageW hWnd, WM_CLOSE, 0, 0
+            Exit Function
+         End If
+
+      Case WM_CREATE
+         ' // Initialize the new OpenGL window
+         pCOGL = NEW COGL(hWnd)
+         ' // Retrieve the coordinates of the window's client area
+         Dim rc As RECT
+         GetClientRect hWnd, @rc
+         ' // Set up the scene
+         pCOGL->SetupScene rc.Right - rc.Left, rc.Bottom - rc.Top
+         ' // Set the timer (using a timer to trigger redrawing allows a smoother rendering)
+         SetTimer(hWnd, 1, 0, Null)
+         Exit Function
+
+       Case WM_DESTROY
+         ' // Kill the timer
+         KillTimer(hWnd, 1)
+         ' // Delete the COGL class
+         Delete pCOGL
+         ' // Ends the application by sending a WM_QUIT message
+         PostQuitMessage(0)
+         Exit Function
+
+      Case WM_TIMER
+         ' // Render the scene
+         pCOGL->RenderScene
+         Exit Function
+
+      Case WM_SIZE
+         pCOGL->ResizeScene LoWord(lParam), HiWord(lParam)
+         Exit Function
+
+      Case WM_KEYDOWN
+         ' // Process keystrokes
+         pCOGL->ProcessKeystrokes uMsg, wParam, lParam
+         Exit Function
+
+      Case WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE
+         ' // Process mouse movements
+         pCOGL->ProcessMouse uMsg, wParam, LoWord(lParam), HiWord(lParam)
+
+   End Select
+
+   ' // Default processing of Windows messages
+   Function = DefWindowProcW(hWnd, uMsg, wParam, lParam)
+
+End Function
+' ========================================================================================
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

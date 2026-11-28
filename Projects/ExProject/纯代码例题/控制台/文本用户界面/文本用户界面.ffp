@@ -1,0 +1,216 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=文本用户界面
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=文本用户界面.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=0
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|7|24
+#END_MAIN_PROPERTIES#
+
+
+[FF_APPSTART_START]
+'' 文本用户界面示例
+
+namespace tui
+
+type window
+    declare constructor _
+        ( _
+            new_x as integer = 1, new_y as integer = 1, _
+            new_w as integer = 20, new_h as integer = 5, _
+            new_title as string = "" _
+        )
+    declare destructor( )
+    declare sub show( )
+
+    '' 标题属性
+    declare property title as string
+    declare property title( new_title as string )
+
+    '' 位置属性
+    declare property x as integer
+    declare property x( new_x as integer )
+    declare property y as integer
+    declare property y( new_y as integer )
+
+private:
+    declare sub redraw( )
+    declare sub remove( )
+    declare sub drawtitle( )
+
+    dim as string mytitle
+    dim as integer posx, posy, sizew, sizeh
+end type
+
+constructor window _
+    ( _
+        new_x as integer, new_y as integer, _
+        new_w as integer, new_h as integer, _
+        new_title as string _
+    )
+
+    this.posx = new_x
+    this.posy = new_y
+    this.sizew = new_w
+    this.sizeh = new_h
+    this.mytitle = new_title
+
+    if( len( this.mytitle ) = 0 ) then
+        this.mytitle = "untitled"
+    end if
+
+end constructor
+
+destructor window( )
+    color 7, 0
+    cls
+end destructor
+
+property window.title( ) as string
+    return this.mytitle
+end property
+
+property window.title( new_title as string )
+    this.mytitle = new_title
+    this.drawtitle( )
+end property
+
+property window.x( ) as integer
+    return this.posx
+end property
+
+property window.x( new_x as integer )
+    this.remove( )
+    this.posx = new_x
+    this.redraw( )
+end property
+
+property window.y( ) as integer
+    return this.posy
+end property
+
+property window.y( new_y as integer )
+    this.remove( )
+    this.posy = new_y
+    this.redraw( )
+end property
+
+sub window.show( )
+    this.redraw( )
+end sub
+
+sub window.drawtitle( )
+    locate this.posy, this.posx
+    color 15, 1
+    print space( this.sizew );
+    locate this.posy, this.posx + (this.sizew \ 2) - (len( this.mytitle ) \ 2)
+    print this.mytitle;
+end sub
+
+sub window.remove( )
+    color 0, 0
+    var spaces = space( this.sizew )
+    for i as integer = this.posy to this.posy + this.sizeh - 1
+        locate i, this.posx
+        print spaces;
+    next
+end sub
+
+sub window.redraw( )
+    this.drawtitle( )
+    Color 8, 7
+    Var spaces = Space( This.sizew )
+    For i As Integer = This.posy + 1 To This.posy + This.sizeh - 1
+        Locate i, This.posx
+        Print spaces;
+    Next
+End Sub
+
+End Namespace
+
+    Dim win As tui.Window = tui.Window( 3, 5, 50, 15 )
+
+    win.show( )
+    Sleep 500
+
+    win.title = "Window 1"
+    Sleep 250
+    win.x = win.x + 10
+    Sleep 250
+
+    win.title = "Window 2"
+    Sleep 250
+    win.y = win.y - 2
+    Sleep 250
+
+    Locate 25, 1
+    Color 7, 0
+    Print "Press any key...";
+
+    Sleep
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

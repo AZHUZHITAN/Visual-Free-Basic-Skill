@@ -1,0 +1,153 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.2
+NumObjects=3
+ProjectName=滚动方块
+
+#END_MAIN_PROPERTIES#
+
+
+
+[FF_APPSTART_START]
+
+'------------------------------------------------------------------------
+' ########################################################################################
+' Microsoft Windows
+' File: WebGL_NeHe_05.bas
+' Contents: WebBrowser - WebGL - NeHe Lesson 5
+' Compiler: FreeBasic 32 & 64 bit
+' Copyright (c) 2017 Jos?Roca. Freeware. Use at your own risk.
+' THIS CODE AND INFORMATION IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER
+' EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF
+' MERCHANTABILITY AND/OR FITNESS FOR A PARTICULAR PURPOSE.
+' ########################################################################################
+
+#define UNICODE
+#include Once "Afx/CAxHost/CWebCtx.inc"
+#include Once "afx/CWindow.inc" 'WinFBX 库，是WIN系统增强基础库，使用窗口和控件必须要用到它。
+
+Using Afx
+
+Const IDC_WEBBROWSER = 1001
+
+Declare Function WinMain (ByVal hInstance As HINSTANCE, _
+                          ByVal hPrevInstance As HINSTANCE, _
+                          ByVal szCmdLine As ZString Ptr, _
+                          ByVal nCmdShow As Long) As Long
+
+   End WinMain(GetModuleHandleW(Null), Null, Command(), SW_NORMAL)
+
+' // Forward declaration
+Declare Function WndProc (ByVal hWnd As hWnd, ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam) As LRESULT
+
+' ========================================================================================
+' Main
+' ========================================================================================
+Function WinMain (ByVal hInstance As HINSTANCE, _
+                  ByVal hPrevInstance As HINSTANCE, _
+                  ByVal szCmdLine As ZString Ptr, _
+                  ByVal nCmdShow As Long) As Long
+
+   ' // Set process DPI aware
+   ' // The recommended way is to use a manifest file
+   AfxSetProcessDPIAware
+
+   ' // Creates the main window
+   Dim pWindow As CWindow
+   ' -or- DIM pWindow AS CWindow = "MyClassName" (use the name that you wish)
+   Dim hwndMain As hWnd = pWindow.Create(Null, "WebBrowser - WebGL - Nehe Lesson 5", @WndProc)
+   ' // Sizes it by setting the wanted width and height of its client area
+   pWindow.SetClientSize(500, 350)
+   ' // Centers the window
+   pWindow.Center
+
+   ' // Add a WebBrowser control
+   Dim pwb As CWebCtx = CWebCtx(@pWindow, IDC_WEBBROWSER, 0, 0, pWindow.ClientWidth, pWindow.ClientHeight)
+   ' // Navigate to the path
+   Dim wszPath As WString * MAX_PATH = ExePath & "\index.html"
+   pwb.Navigate(wszPath)
+   ' // Wait for page load with a timeout of 5 seconds
+   Dim lReadyState As READYSTATE = pwb.WaitForPageLoad(5)
+   ' // Kill the temporary file
+   Kill wszPath
+
+   ' // Displays the window and dispatches the Windows messages
+   Function = pWindow.DoEvents(nCmdShow)
+
+End Function
+' ========================================================================================
+
+' ========================================================================================
+' Main window procedure
+' ========================================================================================
+Function WndProc (ByVal hWnd As hWnd, ByVal uMsg As UINT, ByVal wParam As wParam, ByVal lParam As lParam) As LRESULT
+
+   Select Case uMsg
+
+      Case WM_COMMAND
+         Select Case GET_WM_COMMAND_ID(wParam, lParam)
+            Case IDCANCEL
+               ' // If ESC key pressed, close the application by sending an WM_CLOSE message
+               If GET_WM_COMMAND_CMD(wParam, lParam) = BN_CLICKED Then
+                  SendMessageW hWnd, WM_CLOSE, 0, 0
+                  Exit Function
+               End If
+         End Select
+
+      Case WM_SIZE
+         ' // Optional resizing code
+         If wParam <> SIZE_MINIMIZED Then
+            ' // Retrieve a pointer to the CWindow class
+            Dim pWindow As CWindow Ptr = AfxCWindowPtr(hWnd)
+            ' // Move the position of the control
+            If pWindow Then pWindow->MoveWindow GetDlgItem(hWnd, IDC_WEBBROWSER), _
+               0, 0, pWindow->ClientWidth, pWindow->ClientHeight, CTRUE
+         End If
+
+       Case WM_DESTROY
+         ' // Ends the application by sending a WM_QUIT message
+         PostQuitMessage(0)
+         Exit Function
+
+   End Select
+
+   ' // Default processing of Windows messages
+   Function = DefWindowProcW(hWnd, uMsg, wParam, lParam)
+
+End Function
+' ========================================================================================
+
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

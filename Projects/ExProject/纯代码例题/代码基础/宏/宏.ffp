@@ -1,0 +1,155 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=宏
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=宏.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=2
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|6|33
+#END_MAIN_PROPERTIES#
+
+
+
+
+[FF_APPSTART_START]
+''
+'' 定义/宏可用于编译时文本替换：
+''
+#include Once "afx/CWindow.inc" 'WinFBX 库，是WIN系统增强基础库，使用窗口和控件必须要用到它。
+
+    #define number 123
+    Print number
+
+    #define foo( x ) Print x, x
+    foo( number )
+
+    #macro bar( x )
+        For i As Integer = 0 To 3
+            foo( x )
+        Next
+    #endmacro
+    bar( number )
+
+    #define myMin( a, b ) IIf( a <= b, a, b )
+    #define myMax( a, b ) IIf( a >= b, a, b )
+
+    Randomize( Timer( ) )
+    Dim As Integer x = Rnd( ) * 100
+    Dim As Integer y = Rnd( ) * 100
+
+    Print "min( "; x; ", "; y; " ) ="; myMin( x, y )
+    Print "max( "; x; ", "; y; " ) ="; myMax( x, y )
+
+''
+'' 一些共同的 #defines:
+''
+    #define True (-1)
+    #define False 0
+    #define xNull Cast(Any Ptr, 0)
+
+''
+'' #if 提供条件编译代码的方法：
+''
+
+    #if defined( __FB_WIN32__ )
+        Print "compiled for Windows"
+    #elseif defined( __FB_LINUX__ )
+        Print "compiled for Linux"
+    #elseif defined( __FB_DOS__ )
+        Print "compiled for DOS"
+    #endif
+
+    #define ENABLE_FOO
+    #ifdef ENABLE_FOO
+        Print "foo was enabled at compile time!"
+    #endif
+
+    #if 1 + 1 = 2
+        #print "yes, 1 + 1 = 2"
+    #endif
+
+    #if 0
+        this text will be skipped, as if it was commented out
+    #endif
+
+    #define MY_DEBUG_MODE
+    #ifdef MY_DEBUG_MODE
+        #define myassert( condition ) _
+            If (condition) = 0 Then : _
+                Print "my example error at " & __FILE__ & "(" & __LINE__ & "): " & #condition : _
+            End If
+    #else
+        #define myassert( condition )
+    #endif
+
+    myassert( 1 = 1 )
+    myassert( 2 = 2 )
+    myassert( 1 = 2 )
+
+Sleep
+
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

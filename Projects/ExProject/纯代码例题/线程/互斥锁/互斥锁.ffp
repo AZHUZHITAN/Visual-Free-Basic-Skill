@@ -1,0 +1,126 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=互斥锁
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=互斥锁.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=0
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|1|13
+#END_MAIN_PROPERTIES#
+
+
+[FF_APPSTART_START]
+''
+'' Threaded consumer/producer example using mutexes
+''
+
+Declare Sub consumer( ByVal param As Any Ptr )
+Declare Sub producer( ByVal param As Any Ptr )
+
+   Dim Shared As Any Ptr produced, consumed 
+   Dim As Any Ptr consumer_id, producer_id
+
+   produced = MutexCreate( )
+   consumed = MutexCreate( )
+   If( (produced = 0) Or (consumed = 0) ) Then
+      Print "Error creating mutexes! Exiting..."
+      End 1
+   End If
+
+   MutexLock produced
+   MutexLock consumed
+   consumer_id = ThreadCreate( @consumer )
+   producer_id = ThreadCreate( @producer )
+   If( (producer_id = 0) Or (consumer_id = 0) ) Then
+      Print "Error creating threads! Exiting..."
+      End 1
+   End If
+
+   ThreadWait( consumer_id )
+   ThreadWait( producer_id )
+
+   MutexDestroy( consumed )
+   MutexDestroy( produced )
+
+   Sleep
+
+Sub consumer( ByVal param As Any Ptr )
+   For i As Integer = 0 To 9
+      MutexLock produced
+      Print ", consumer gets: "; i
+      MutexUnlock consumed
+   Next
+End Sub
+
+Sub producer( ByVal param As Any Ptr )
+   For i As Integer = 0 To 9
+      Print "Producer puts: "; i;
+      MutexUnlock produced
+      MutexLock consumed
+   Next
+End Sub
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+

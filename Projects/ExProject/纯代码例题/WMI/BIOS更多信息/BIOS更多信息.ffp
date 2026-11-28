@@ -1,0 +1,135 @@
+﻿#VisualFreeBasic_Project#  Version=5.0.1
+NumObjects=3
+ProjectName=BIOS更多信息
+CompilationMode=0
+CompilationDebug=0
+ProjectType=GUI
+UseGDIPlus=-1
+ShowConsole=-1
+MultiLanguage=0
+OmitInformation=0
+UseStartupIcon=-1
+StartupIcon=
+UseWinXPthemes=-1
+UseAdminPriv=0
+DeleteGeneratedCode=0
+LastRunFilename=BIOS更多信息.exe
+ImageManager=
+Major=1
+Minor=0
+Revision=0
+Build=0
+FileMajor=1
+FileMinor=0
+FileRevision=0
+FileBuild=1
+AutoIncrement=-1
+DefaultCompiler=32
+Comments=
+CompanyName=
+FileDescription=
+LegalCopyrights=
+LegalTrademarks=
+ProductName=
+
+[Objects]
+
+TopTab=#FF_AppStart#|True|0|2|15
+#END_MAIN_PROPERTIES#
+
+
+
+[FF_APPSTART_START]
+
+'#CONSOLE ON
+#include Once "windows.bi"      'WIN系统基础库，主要是WIN系统常用的API，不使用API可以不包含它。
+#include Once "win/shlobj.bi"   'WIN系统对象库，shell32.dll的头文件，主要涉及shell及通用对话框等。
+#include Once "Afx/CWmiDisp.inc"
+#include Once "afx/CWindow.inc" 'WinFBX 库，是WIN系统增强基础库，使用窗口和控件必须要用到它。
+
+Using Afx
+
+' // Connect to WMI using a moniker
+' // Note: $ is used to avoid the pedantic warning of the compiler about escape characters
+Dim pServices As CWmiServices = $"winmgmts:{impersonationLevel=impersonate}!\\.\root\cimv2"
+If pServices.ServicesPtr = Null Then End
+
+' // Execute a query
+Dim hr As HRESULT = pServices.ExecQuery("SELECT * FROM Win32_BIOS")
+If hr <> S_OK Then Print AfxWmiGetErrorCodeText(hr) : Sleep : End
+
+' // Get the number of objects retrieved
+Dim nCount As Long = pServices.ObjectsCount
+Print "计数: ", nCount
+If nCount = 0 Then Print "找不到任何对象" : Sleep : End
+
+' // Enumerate the objects using the standard IEnumVARIANT enumerator (NextObject method)
+' // and retrieve the properties using the CDispInvoke class.
+Dim pDispServ As CDispInvoke = pServices.NextObject
+If pDispServ.DispPtr Then
+   Print "BIOS 版本 : "; pDispServ.Get("BIOSVersion")
+   Print "BIOS 特征:"; pDispServ.Get("BIOSCharacteristics")
+   Print "内部编号: "; pDispServ.Get("BuildNumber")
+   Print "标题: "; pDispServ.Get("Caption")
+   Print "目前的语言: "; pDispServ.Get("CurrentLanguage")
+   Print "描述: "; pDispServ.Get("Description")
+   Print "识别码: "; pDispServ.Get("IdentificationCode")
+   Print "可安装的语言: "; pDispServ.Get("InstallableLanguages")
+   Print "安装日期: "; pDispServ.Get("InstallDate")
+   Print "语言版本: "; pDispServ.Get("LanguageEdition")
+   Print "语言清单: "; pDispServ.Get("ListOfLanguages")
+   Print "生产厂家: "; pDispServ.Get("Manufacturer")
+   Print "其他目标OS: "; pDispServ.Get("OtherTargetOS")
+   Print "主BIOS: "; pDispServ.Get("PrimaryBIOS")
+   Print "发布日期: "; pServices.WmiDateToStr(pDispServ.Get("ReleaseDate"), "dd-MM-yyyy")
+   Print "序列号: "; pDispServ.Get("SerialNumber")
+   Print "SMBIOS BIOS 版本: "; pDispServ.Get("SMBIOSBIOSVersion")
+   Print "SMBIOS 主要 版本: "; pDispServ.Get("SMBIOSMajorVersion")
+   Print "SMBIOS 次要 版本: "; pDispServ.Get("SMBIOSMinorVersion")
+   Print "SMBIOS 当前: "; pDispServ.Get("SMBIOSPresent")
+   Print "软件组成 ID: "; pDispServ.Get("SoftwareElementID")
+   Print "软件组成状态: "; pDispServ.Get("SoftwareElementState")
+   Print "目标操作系统: "; pDispServ.Get("TargetOperatingSystem")
+   Print "版本: "; pDispServ.Get("Version")
+End If
+
+Print
+Print "Press any key..."
+Sleep
+
+[FF_APPSTART_END]
+
+[FF_WINMAIN_START]
+Function FF_WINMAIN(ByVal hInstance As HINSTANCE) As Long '程序入口函数
+
+
+
+
+
+   ' 如果这个函数返回TRUE（非零），那么WinMain将退出从而结束该程序。
+   ' 您可以在此函数做程序初始化。
+
+   Function = False    '如果你想让程序结束，则函数返回 TRUE 。
+
+End Function
+Sub FF_WINEND(ByVal hInstance As HINSTANCE) '程序出口，程序终止后的最后代码。
+End Sub
+[FF_WINMAIN_END]
+
+[FF_PUMPHOOK_START]
+Function FF_PUMPHOOK( uMsg As Msg ) As Long
+
+
+   ' 如果这个函数返回 FALSE(0)，那么 VisualFreeBasic 消息泵将继续进行。
+   ' 返回 TRUE （非零）将绕过常规的消息泵。
+   ' 
+
+   Function = False    '如果你需要绕过 VisualFreeBasic 消息泵，返回 TRUE 。
+
+End Function
+[FF_PUMPHOOK_END]
+
+[PROJECTNOTES_START]
+
+[PROJECTNOTES_END]
+
