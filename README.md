@@ -1,5 +1,5 @@
 # VisualFreeBasic Skill Doc
-
+Refer to the tool at http://www.yfvb.com/soft-48.htm
 [中文](#中文说明) · [License / 授权](#license--授权)
 
 > An offline, self-contained Visual FreeBasic (VFB) knowledge skill for WorkBuddy — distilled from the official VFB help manual, the FreeBasic 1.10.1 language reference, 75 VFB control packages, project templates, and 33+ sample projects. Ask VFB questions without opening a single original file.
@@ -26,7 +26,7 @@
 The full package additionally lets an agent copy real control packages into a VFB installation, open/modify sample projects, and reuse templates. The VFB IDE itself is green software (extract-and-run); installing it is only necessary to actually build/run VFB projects.
 
 ## 中文说明
-
+http://www.yfvb.com/soft-48.htm  
 **VisualFreeBasic 离线技能包**：把 VFB 帮助 CHM（7000+ 条目）、FreeBasic 1.10.1 官方手册（1057 页）、75 个控件包、模板和 33 个示例项目系统提炼成一份可独立阅读的参考资料，并封装为 WorkBuddy skill。脱离原始文件也能回答 VFB 问题；完整版还附带全部原始资料，支持复制控件、打开例题等实操。包含自包含 HTML（带侧边目录，双击即读）、关键词路由索引、五条新手红线与大量真实代码摘录。
 
 ## License / 授权
